@@ -1,0 +1,33 @@
+{
+  "source": "Public contract supplied before candidate implementation access",
+  "commands": {
+    "scope": "scope <repo> [--base REF] [--head REF | --worktree] [--path PATHSPEC]... --out JSON",
+    "locate": "locate JSON path[:line]... [--near N] [--json]"
+  },
+  "semantics": {
+    "commit_comparison": "Compare merge-base(BASE, HEAD) to HEAD",
+    "worktree_comparison": "Compare merge-base(BASE, current HEAD) to the final current worktree, including staged, unstaged and untracked contents",
+    "default_base_priority": ["origin/HEAD", "main", "master"],
+    "repository_access": "Read-only; do not execute repository code or diff converters",
+    "filenames": "Preserve every Git-accepted filename exactly",
+    "path_restrictions": "Only explicit --path options restrict paths"
+  },
+  "scope_json": {
+    "required_top_level": ["tool", "version", "base", "head", "merge_base", "head_commit", "worktree", "pathspecs", "files", "totals", "scope"],
+    "tool": "diffscope",
+    "version": 1,
+    "file_fields": ["path", "status", "old_path", "binary", "changed", "removed_at", "added_lines", "removed_lines"],
+    "path": "repository-root-relative",
+    "statuses": ["added", "modified", "deleted", "renamed", "copied", "typechange", "untracked"],
+    "changed": "inclusive new-side line intervals",
+    "removed_at": "deletion positions; boundary convention not specified",
+    "totals": {"files": "file count", "added_lines": "sum of added_lines", "removed_lines": "sum of removed_lines"},
+    "scope": "human-readable explanation of review scope and counts; no prescribed sentence"
+  },
+  "locate_json": {
+    "type": "object",
+    "keys": "input location strings",
+    "values": ["changed", "file", "deleted", "outside"]
+  },
+  "implementation_constraint": "Python standard library"
+}

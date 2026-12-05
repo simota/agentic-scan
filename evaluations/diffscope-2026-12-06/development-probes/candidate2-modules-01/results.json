@@ -1,0 +1,83 @@
+{
+  "script_sha256": "e08f372911e48382294582fd6e50cb9954b8874e7c99cc7154d649447ea98254",
+  "cases": {
+    "submodule-split": {
+      "passed": true,
+      "files": {
+        "vendor": [
+          "modified",
+          [
+            [
+              1,
+              1
+            ]
+          ],
+          1,
+          1
+        ]
+      },
+      "metadata_changes": {
+        "/workspace/scratch/17834794a54a/implementation-dev/candidate2-modules-01/submodule-split/parent": [],
+        "/workspace/scratch/17834794a54a/implementation-dev/candidate2-modules-01/submodule-split/child-source": []
+      }
+    },
+    "submodule-sparse": {
+      "passed": true,
+      "files": {
+        "vendor": [
+          "modified",
+          [
+            [
+              1,
+              1
+            ]
+          ],
+          1,
+          1
+        ]
+      },
+      "metadata_changes": {
+        "/workspace/scratch/17834794a54a/implementation-dev/candidate2-modules-01/submodule-sparse/parent": [],
+        "/workspace/scratch/17834794a54a/implementation-dev/candidate2-modules-01/submodule-sparse/child-source": []
+      }
+    },
+    "committed-split": {
+      "passed": true,
+      "files": {
+        "included/edited.txt": [
+          "modified",
+          [
+            [
+              1,
+              1
+            ]
+          ],
+          1,
+          1
+        ]
+      },
+      "metadata_changes": {
+        "/workspace/scratch/17834794a54a/implementation-dev/candidate2-modules-01/committed-split/repo": []
+      }
+    },
+    "committed-sparse": {
+      "passed": true,
+      "files": {
+        "included/edited.txt": [
+          "modified",
+          [
+            [
+              1,
+              1
+            ]
+          ],
+          1,
+          1
+        ]
+      },
+      "metadata_changes": {
+        "/workspace/scratch/17834794a54a/implementation-dev/candidate2-modules-01/committed-sparse/repo": []
+      }
+    }
+  }
+}

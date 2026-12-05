@@ -1,0 +1,124 @@
+{
+  "source_sha256": "bf2c2860ef50fe95bbcf8929c42008724b43cc1661e18a02a83ebe8e63d834e3",
+  "observations": [
+    {
+      "case": "flags-with-restoration",
+      "exit_code": 0,
+      "expected_paths": [
+        "restore.txt"
+      ],
+      "actual_paths": [
+        "restore.txt"
+      ],
+      "matching_paths": true,
+      "index_and_git_mtime_unchanged": true,
+      "flags_unchanged": true,
+      "files": [
+        {
+          "path": "restore.txt",
+          "status": "modified",
+          "old_path": null,
+          "binary": false,
+          "changed": [
+            [
+              1,
+              1
+            ]
+          ],
+          "removed_at": [],
+          "added_lines": 1,
+          "removed_lines": 1
+        }
+      ],
+      "stderr": ""
+    },
+    {
+      "case": "stat-and-real",
+      "exit_code": 0,
+      "expected_paths": [
+        "real.txt"
+      ],
+      "actual_paths": [
+        "real.txt"
+      ],
+      "matching_paths": true,
+      "index_and_git_mtime_unchanged": true,
+      "flags_unchanged": true,
+      "files": [
+        {
+          "path": "real.txt",
+          "status": "modified",
+          "old_path": null,
+          "binary": false,
+          "changed": [
+            [
+              1,
+              1
+            ]
+          ],
+          "removed_at": [],
+          "added_lines": 1,
+          "removed_lines": 1
+        }
+      ],
+      "stderr": ""
+    },
+    {
+      "case": "binary-mode-type",
+      "exit_code": 0,
+      "expected_paths": [
+        "binary.dat",
+        "mode.txt",
+        "type.txt"
+      ],
+      "actual_paths": [
+        "binary.dat",
+        "mode.txt",
+        "type.txt"
+      ],
+      "matching_paths": true,
+      "index_and_git_mtime_unchanged": true,
+      "flags_unchanged": true,
+      "files": [
+        {
+          "path": "binary.dat",
+          "status": "modified",
+          "old_path": null,
+          "binary": true,
+          "changed": [],
+          "removed_at": [],
+          "added_lines": 0,
+          "removed_lines": 0
+        },
+        {
+          "path": "mode.txt",
+          "status": "modified",
+          "old_path": null,
+          "binary": false,
+          "changed": [],
+          "removed_at": [],
+          "added_lines": 0,
+          "removed_lines": 0
+        },
+        {
+          "path": "type.txt",
+          "status": "typechange",
+          "old_path": null,
+          "binary": false,
+          "changed": [
+            [
+              1,
+              1
+            ]
+          ],
+          "removed_at": [
+            0
+          ],
+          "added_lines": 1,
+          "removed_lines": 1
+        }
+      ],
+      "stderr": ""
+    }
+  ]
+}

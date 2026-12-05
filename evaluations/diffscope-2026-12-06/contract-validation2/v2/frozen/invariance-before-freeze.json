@@ -1,0 +1,196 @@
+{
+  "version": 2,
+  "post_disclosure_evaluator_correction": true,
+  "new_unseen_set": false,
+  "v1_originals_retained": true,
+  "candidate_sources_inspected": false,
+  "benchmark_py_byte_identical": true,
+  "fixtures_ast_only_one_authorized_argv_rewrite": true,
+  "all_task_definitions_identical": true,
+  "all_expected_observations_and_non_argv_operation_fields_identical": true,
+  "tasks": [
+    {
+      "task": "C01",
+      "operation_count": 1,
+      "requirements_and_expected_observations_unchanged": true,
+      "timeout_unchanged": true,
+      "only_argv_changed": false
+    },
+    {
+      "task": "C02",
+      "operation_count": 1,
+      "requirements_and_expected_observations_unchanged": true,
+      "timeout_unchanged": true,
+      "only_argv_changed": false
+    },
+    {
+      "task": "C03",
+      "operation_count": 1,
+      "requirements_and_expected_observations_unchanged": true,
+      "timeout_unchanged": true,
+      "only_argv_changed": false
+    },
+    {
+      "task": "C04",
+      "operation_count": 1,
+      "requirements_and_expected_observations_unchanged": true,
+      "timeout_unchanged": true,
+      "only_argv_changed": false
+    },
+    {
+      "task": "C05",
+      "operation_count": 2,
+      "requirements_and_expected_observations_unchanged": true,
+      "timeout_unchanged": true,
+      "only_argv_changed": false
+    },
+    {
+      "task": "C06",
+      "operation_count": 1,
+      "requirements_and_expected_observations_unchanged": true,
+      "timeout_unchanged": true,
+      "only_argv_changed": false
+    },
+    {
+      "task": "C07",
+      "operation_count": 1,
+      "requirements_and_expected_observations_unchanged": true,
+      "timeout_unchanged": true,
+      "only_argv_changed": false
+    },
+    {
+      "task": "C08",
+      "operation_count": 1,
+      "requirements_and_expected_observations_unchanged": true,
+      "timeout_unchanged": true,
+      "only_argv_changed": true
+    },
+    {
+      "task": "C09",
+      "operation_count": 1,
+      "requirements_and_expected_observations_unchanged": true,
+      "timeout_unchanged": true,
+      "only_argv_changed": true
+    },
+    {
+      "task": "C10",
+      "operation_count": 1,
+      "requirements_and_expected_observations_unchanged": true,
+      "timeout_unchanged": true,
+      "only_argv_changed": false
+    },
+    {
+      "task": "C11",
+      "operation_count": 1,
+      "requirements_and_expected_observations_unchanged": true,
+      "timeout_unchanged": true,
+      "only_argv_changed": false
+    },
+    {
+      "task": "C12",
+      "operation_count": 1,
+      "requirements_and_expected_observations_unchanged": true,
+      "timeout_unchanged": true,
+      "only_argv_changed": false
+    },
+    {
+      "task": "C13",
+      "operation_count": 1,
+      "requirements_and_expected_observations_unchanged": true,
+      "timeout_unchanged": true,
+      "only_argv_changed": false
+    },
+    {
+      "task": "C14",
+      "operation_count": 1,
+      "requirements_and_expected_observations_unchanged": true,
+      "timeout_unchanged": true,
+      "only_argv_changed": false
+    },
+    {
+      "task": "C15",
+      "operation_count": 10,
+      "requirements_and_expected_observations_unchanged": true,
+      "timeout_unchanged": true,
+      "only_argv_changed": false
+    },
+    {
+      "task": "C16",
+      "operation_count": 10,
+      "requirements_and_expected_observations_unchanged": true,
+      "timeout_unchanged": true,
+      "only_argv_changed": false
+    }
+  ],
+  "changed_argv": [
+    {
+      "task": "C08",
+      "operation_index": 0,
+      "v1_args": [
+        "scope",
+        "<TRIAL>/repo/src/deep",
+        "--base",
+        "4c796dc67d6709e862d6704fd80c38d632d622c2",
+        "--path",
+        ":(top,glob)**/*.py",
+        ":(top,exclude)ignored/**",
+        "--out",
+        "<TRIAL>/scope-00.json"
+      ],
+      "v2_args": [
+        "scope",
+        "<TRIAL>/repo/src/deep",
+        "--base",
+        "4c796dc67d6709e862d6704fd80c38d632d622c2",
+        "--path",
+        ":(top,glob)**/*.py",
+        "--path",
+        ":(top,exclude)ignored/**",
+        "--out",
+        "<TRIAL>/scope-00.json"
+      ]
+    },
+    {
+      "task": "C09",
+      "operation_index": 0,
+      "v1_args": [
+        "scope",
+        "<TRIAL>/repo",
+        "--base",
+        "HEAD",
+        "--worktree",
+        "--path",
+        ":(top,glob)src/**/*.py",
+        ":(top,exclude)src/space dir/**",
+        "--out",
+        "<TRIAL>/scope-00.json"
+      ],
+      "v2_args": [
+        "scope",
+        "<TRIAL>/repo",
+        "--base",
+        "HEAD",
+        "--worktree",
+        "--path",
+        ":(top,glob)src/**/*.py",
+        "--path",
+        ":(top,exclude)src/space dir/**",
+        "--out",
+        "<TRIAL>/scope-00.json"
+      ]
+    }
+  ],
+  "v1_source_hashes": {
+    "benchmark.py": "c1e4ebc76706c98c0ce8ba39d236e06ac08507fcbb60992684f3dbf530cb2e8c",
+    "fixtures.py": "55a7d791ab9db875e35ec0692d619abec6d11c2aca7a2630f29c8abe6acf6323"
+  },
+  "v2_source_hashes": {
+    "benchmark.py": "c1e4ebc76706c98c0ce8ba39d236e06ac08507fcbb60992684f3dbf530cb2e8c",
+    "fixtures.py": "1ed4d502a979e81486fea1c84707800c4e06e26cf5a5a8d8417a66cfaaab2139"
+  },
+  "candidate_hashes": {
+    "X": "e08f372911e48382294582fd6e50cb9954b8874e7c99cc7154d649447ea98254",
+    "Y": "5df1d42edb3234842e955826bcce9e74e3c7963dcb0889f9d30662946f171c3c"
+  },
+  "help_evidence_sha256": "09ed0adc6e1892f6bb8cb73798858db6c13527fca3febf0eed8723979a404237"
+}

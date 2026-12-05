@@ -1,0 +1,298 @@
+{
+  "p17": {
+    "cases": {
+      "c01": {
+        "passed": 3,
+        "repeat_outcomes_consistent": true,
+        "scope_max_seconds": 0.099683377,
+        "scope_median_seconds": 0.069398589,
+        "scope_min_seconds": 0.067610589,
+        "total": 3
+      },
+      "c02": {
+        "passed": 3,
+        "repeat_outcomes_consistent": true,
+        "scope_max_seconds": 0.071681091,
+        "scope_median_seconds": 0.069783031,
+        "scope_min_seconds": 0.069684228,
+        "total": 3
+      },
+      "c03": {
+        "passed": 0,
+        "repeat_outcomes_consistent": true,
+        "scope_max_seconds": 0.134183775,
+        "scope_median_seconds": 0.071872794,
+        "scope_min_seconds": 0.07070933,
+        "total": 3
+      },
+      "c04": {
+        "passed": 0,
+        "repeat_outcomes_consistent": true,
+        "scope_max_seconds": 0.106733728,
+        "scope_median_seconds": 0.0988267,
+        "scope_min_seconds": 0.087039211,
+        "total": 3
+      },
+      "c05": {
+        "passed": 3,
+        "repeat_outcomes_consistent": true,
+        "scope_max_seconds": 0.081173134,
+        "scope_median_seconds": 0.062020826,
+        "scope_min_seconds": 0.059268139,
+        "total": 3
+      },
+      "c06": {
+        "passed": 3,
+        "repeat_outcomes_consistent": true,
+        "scope_max_seconds": 0.137657491,
+        "scope_median_seconds": 0.088653317,
+        "scope_min_seconds": 0.085648578,
+        "total": 3
+      },
+      "c07": {
+        "passed": 3,
+        "repeat_outcomes_consistent": true,
+        "scope_max_seconds": 0.083980219,
+        "scope_median_seconds": 0.077279783,
+        "scope_min_seconds": 0.072331866,
+        "total": 3
+      },
+      "c08": {
+        "passed": 3,
+        "repeat_outcomes_consistent": true,
+        "scope_max_seconds": 0.06695306,
+        "scope_median_seconds": 0.066517379,
+        "scope_min_seconds": 0.062578431,
+        "total": 3
+      },
+      "c09": {
+        "passed": 3,
+        "repeat_outcomes_consistent": true,
+        "scope_max_seconds": 0.101738323,
+        "scope_median_seconds": 0.100433847,
+        "scope_min_seconds": 0.08635981,
+        "total": 3
+      },
+      "c10": {
+        "passed": 3,
+        "repeat_outcomes_consistent": true,
+        "scope_max_seconds": 0.067594603,
+        "scope_median_seconds": 0.065215192,
+        "scope_min_seconds": 0.065024276,
+        "total": 3
+      },
+      "c11": {
+        "passed": 3,
+        "repeat_outcomes_consistent": true,
+        "scope_max_seconds": 0.084020703,
+        "scope_median_seconds": 0.07317813,
+        "scope_min_seconds": 0.062133499,
+        "total": 3
+      },
+      "c12": {
+        "passed": 3,
+        "repeat_outcomes_consistent": true,
+        "scope_max_seconds": 0.077436395,
+        "scope_median_seconds": 0.066108735,
+        "scope_min_seconds": 0.061008768,
+        "total": 3
+      },
+      "c13": {
+        "passed": 3,
+        "repeat_outcomes_consistent": true,
+        "scope_max_seconds": 0.067797969,
+        "scope_median_seconds": 0.060246116,
+        "scope_min_seconds": 0.058772167,
+        "total": 3
+      },
+      "c14": {
+        "passed": 0,
+        "repeat_outcomes_consistent": true,
+        "scope_max_seconds": 0.071518037,
+        "scope_median_seconds": 0.06706688,
+        "scope_min_seconds": 0.061761101,
+        "total": 3
+      },
+      "c15": {
+        "passed": 0,
+        "repeat_outcomes_consistent": true,
+        "scope_max_seconds": 0.350608466,
+        "scope_median_seconds": 0.179515483,
+        "scope_min_seconds": 0.15798584,
+        "total": 3
+      },
+      "c16": {
+        "passed": 0,
+        "repeat_outcomes_consistent": true,
+        "scope_max_seconds": 0.072839434,
+        "scope_median_seconds": 0.058696115,
+        "scope_min_seconds": 0.058572616,
+        "total": 3
+      },
+      "c17": {
+        "passed": 3,
+        "repeat_outcomes_consistent": true,
+        "scope_max_seconds": 0.093888098,
+        "scope_median_seconds": 0.066088926,
+        "scope_min_seconds": 0.057207458,
+        "total": 3
+      }
+    },
+    "failed": 15,
+    "locate_passed": 36,
+    "passed": 36,
+    "repository_unchanged": 42,
+    "runs": 51,
+    "scope_median_seconds": 0.071518037,
+    "scope_passed": 36,
+    "scope_total_seconds": 4.354085653
+  },
+  "r42": {
+    "cases": {
+      "c01": {
+        "passed": 3,
+        "repeat_outcomes_consistent": true,
+        "scope_max_seconds": 0.09411071,
+        "scope_median_seconds": 0.077998986,
+        "scope_min_seconds": 0.072831153,
+        "total": 3
+      },
+      "c02": {
+        "passed": 3,
+        "repeat_outcomes_consistent": true,
+        "scope_max_seconds": 0.080624794,
+        "scope_median_seconds": 0.078116149,
+        "scope_min_seconds": 0.072914192,
+        "total": 3
+      },
+      "c03": {
+        "passed": 0,
+        "repeat_outcomes_consistent": true,
+        "scope_max_seconds": 0.085848094,
+        "scope_median_seconds": 0.075355689,
+        "scope_min_seconds": 0.069781795,
+        "total": 3
+      },
+      "c04": {
+        "passed": 0,
+        "repeat_outcomes_consistent": true,
+        "scope_max_seconds": 0.08956286,
+        "scope_median_seconds": 0.083551791,
+        "scope_min_seconds": 0.06791745,
+        "total": 3
+      },
+      "c05": {
+        "passed": 3,
+        "repeat_outcomes_consistent": true,
+        "scope_max_seconds": 0.189869604,
+        "scope_median_seconds": 0.079694216,
+        "scope_min_seconds": 0.067087771,
+        "total": 3
+      },
+      "c06": {
+        "passed": 3,
+        "repeat_outcomes_consistent": true,
+        "scope_max_seconds": 0.078390282,
+        "scope_median_seconds": 0.073788725,
+        "scope_min_seconds": 0.064071869,
+        "total": 3
+      },
+      "c07": {
+        "passed": 3,
+        "repeat_outcomes_consistent": true,
+        "scope_max_seconds": 0.135413361,
+        "scope_median_seconds": 0.078843861,
+        "scope_min_seconds": 0.072524487,
+        "total": 3
+      },
+      "c08": {
+        "passed": 3,
+        "repeat_outcomes_consistent": true,
+        "scope_max_seconds": 0.075411136,
+        "scope_median_seconds": 0.069509041,
+        "scope_min_seconds": 0.066062536,
+        "total": 3
+      },
+      "c09": {
+        "passed": 3,
+        "repeat_outcomes_consistent": true,
+        "scope_max_seconds": 0.071227364,
+        "scope_median_seconds": 0.069825525,
+        "scope_min_seconds": 0.068155935,
+        "total": 3
+      },
+      "c10": {
+        "passed": 3,
+        "repeat_outcomes_consistent": true,
+        "scope_max_seconds": 0.095310253,
+        "scope_median_seconds": 0.07972714,
+        "scope_min_seconds": 0.067722577,
+        "total": 3
+      },
+      "c11": {
+        "passed": 3,
+        "repeat_outcomes_consistent": true,
+        "scope_max_seconds": 0.08230588,
+        "scope_median_seconds": 0.075858504,
+        "scope_min_seconds": 0.072122554,
+        "total": 3
+      },
+      "c12": {
+        "passed": 3,
+        "repeat_outcomes_consistent": true,
+        "scope_max_seconds": 0.082962367,
+        "scope_median_seconds": 0.080599372,
+        "scope_min_seconds": 0.070249406,
+        "total": 3
+      },
+      "c13": {
+        "passed": 3,
+        "repeat_outcomes_consistent": true,
+        "scope_max_seconds": 0.308923355,
+        "scope_median_seconds": 0.241528447,
+        "scope_min_seconds": 0.087885234,
+        "total": 3
+      },
+      "c14": {
+        "passed": 3,
+        "repeat_outcomes_consistent": true,
+        "scope_max_seconds": 0.086728596,
+        "scope_median_seconds": 0.0696018,
+        "scope_min_seconds": 0.063181326,
+        "total": 3
+      },
+      "c15": {
+        "passed": 0,
+        "repeat_outcomes_consistent": true,
+        "scope_max_seconds": 0.096668456,
+        "scope_median_seconds": 0.09144537,
+        "scope_min_seconds": 0.079846968,
+        "total": 3
+      },
+      "c16": {
+        "passed": 0,
+        "repeat_outcomes_consistent": true,
+        "scope_max_seconds": 0.212895429,
+        "scope_median_seconds": 0.078024016,
+        "scope_min_seconds": 0.076842629,
+        "total": 3
+      },
+      "c17": {
+        "passed": 3,
+        "repeat_outcomes_consistent": true,
+        "scope_max_seconds": 0.095227561,
+        "scope_median_seconds": 0.084338494,
+        "scope_min_seconds": 0.076299792,
+        "total": 3
+      }
+    },
+    "failed": 12,
+    "locate_passed": 42,
+    "passed": 39,
+    "repository_unchanged": 42,
+    "runs": 51,
+    "scope_median_seconds": 0.078116149,
+    "scope_passed": 42,
+    "scope_total_seconds": 4.664784902
+  }
+}

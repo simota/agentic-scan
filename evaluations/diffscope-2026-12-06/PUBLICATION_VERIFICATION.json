@@ -1,0 +1,103 @@
+{
+  "checked_at_utc": "2026-12-05T17:24:40.515608+00:00",
+  "relative_report_links_checked": 37,
+  "links_exist": true,
+  "archives": [
+    {
+      "path": "contract-evaluation/index-probe-v1/raw-results.tar.gz",
+      "sha256": "1e9a3eb7fb0c529ae1426f4a13167d80574359f697f4798674d1fbe167923425",
+      "members": 10
+    },
+    {
+      "path": "contract-evaluation/results-v1/raw-results.tar.gz",
+      "sha256": "3e0ce5655204baf16f164bb1455a081bbb7754b5de656cced2644f7bef6e8c2c",
+      "members": 108
+    },
+    {
+      "path": "contract-evaluation/v2/results/raw-results.tar.gz",
+      "sha256": "5c13aa3e8a155dbee934cfdb0785150f22c163bd0b9a61ae7382aaebc7b3e5c1",
+      "members": 108
+    },
+    {
+      "path": "contract-evaluation/v2/results-candidate2/raw-results.tar.gz",
+      "sha256": "9bcf1ea43aad5971c4f5aab012f476e459abe369cb37b69a27471998656d2c31",
+      "members": 109
+    },
+    {
+      "path": "contract-validation2/archives/v1-trials.tar.gz",
+      "sha256": "3f69cfabc87d10d4e0ee9066c467791b1c0aedaa9e2ce3db902510c02efd7d44",
+      "members": 591
+    },
+    {
+      "path": "contract-validation2/archives/v2-trials.tar.gz",
+      "sha256": "647b8f3b1a2a340b76f8441961aedeaff789852de6e05893f6a564e98fcbffbb",
+      "members": 603
+    },
+    {
+      "path": "inventory/original-inventory-snapshot.tar.gz",
+      "sha256": "24b6f8106497702f15f9d8def09a9efd04b67b2ae21e37691e211b6d4d0ad998",
+      "members": 4
+    },
+    {
+      "path": "llm-prepared/bundle.tar.gz",
+      "sha256": "873f659615e0a4f97d5135106ee733ca4ada6c1a591563bdb7393c6ea7144ced",
+      "members": 256
+    },
+    {
+      "path": "results/baseline-checks/raw-results.tar.gz",
+      "sha256": "33abca9079886c9cd4cc095bfe1a7e43d17818dbb3950e46b9e434f6d6c82552",
+      "members": 12
+    },
+    {
+      "path": "results/development-comparison/raw-results.tar.gz",
+      "sha256": "873a8714680afdb3e81d265bf7f7dd0364f92ca6e69e6ffc8247ea77be4092f6",
+      "members": 273
+    },
+    {
+      "path": "results/development-comparison-v3-candidate1/raw-results.tar.gz",
+      "sha256": "75edea1e6161c1edcdde404bfaddaf174fa49c4379b92e9bc83c7da79098a7a7",
+      "members": 273
+    },
+    {
+      "path": "results/development-comparison-v3-candidate2/raw-results.tar.gz",
+      "sha256": "652372d7a8b6e3be6ae1ac99920a2922c4fb7a74f15173f21fd317d05f10936b",
+      "members": 273
+    },
+    {
+      "path": "results/documented-command/raw-results.tar.gz",
+      "sha256": "13ec697fe5aee33a49ecbbdd592e5cc64cbf1893a43255a24c0946697fa079af",
+      "members": 18
+    },
+    {
+      "path": "results/final-checks/raw-results.tar.gz",
+      "sha256": "1d3b4f34041af4d4de209054275d5fb0b359fca6c757eb8e8fa3574000654a7b",
+      "members": 13
+    },
+    {
+      "path": "results/installation-candidate2/raw-results.tar.gz",
+      "sha256": "b282b679035ea41add864e96b773c30bdac59223c064e809c3c05490a3fc3c97",
+      "members": 24
+    },
+    {
+      "path": "results/performance-candidate2/raw-results.tar.gz",
+      "sha256": "ded8f235d3e5b35e2fa0be80c5b51a91a36286183dd9ab74120ca3b0d47cc25f",
+      "members": 48
+    },
+    {
+      "path": "results/performance-comparison/raw-results.tar.gz",
+      "sha256": "7ee5eeb1df8e7378bed1e319b38f180170cb1f5a79cc0547bf204bdb6f4470c6",
+      "members": 48
+    },
+    {
+      "path": "results/regressions-candidate2/raw-results.tar.gz",
+      "sha256": "611c5a4d54ffde267d349e883c3125f68af55a6d48618c6c55790f25f89a2239",
+      "members": 6
+    }
+  ],
+  "archive_integrity_passed": true,
+  "registration_original_assets_verified": 5,
+  "candidate_components_match_frozen": true,
+  "corrected_contract2_summary_matches_metrics": true,
+  "independent_contract2_packaging_verification": "contract-validation2/VERIFICATION.json",
+  "evidence_checksum_note": "EVIDENCE.sha256 is generated after this record and verified before commit; it excludes itself."
+}

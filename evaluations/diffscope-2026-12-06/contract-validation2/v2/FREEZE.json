@@ -1,0 +1,12 @@
+{
+  "manifest_sha256": "9e60e33fbf091115ac7fc71386109095cb340de75a72414dc74c82213afaa513",
+  "task_count": 16,
+  "repetitions": 3,
+  "seed": 20261207,
+  "trials_per_candidate": 48,
+  "total_trials": 96,
+  "selftests": 435,
+  "all_selftests_pass": true,
+  "timeout_seconds": 30,
+  "fifo_timeout_seconds": 2
+}

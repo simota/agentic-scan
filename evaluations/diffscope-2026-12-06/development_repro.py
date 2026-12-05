@@ -23,6 +23,8 @@ GIT_TEMP.mkdir(parents=True, exist_ok=True)
 ENV = {**os.environ, "GIT_CONFIG_GLOBAL": os.devnull, "GIT_CONFIG_NOSYSTEM": "1",
        "GIT_AUTHOR_NAME": "Audit Fixture", "GIT_AUTHOR_EMAIL": "audit@example.invalid",
        "GIT_COMMITTER_NAME": "Audit Fixture", "GIT_COMMITTER_EMAIL": "audit@example.invalid",
+       "GIT_AUTHOR_DATE": "2001-01-01T00:00:00+00:00",
+       "GIT_COMMITTER_DATE": "2001-01-01T00:00:00+00:00",
        "PYTHONDONTWRITEBYTECODE": "1", "TMPDIR": str(GIT_TEMP)}
 ENV.pop("GIT_DIFF_OPTS", None)
 SUMMARY = json.loads((ROOT / "summary.json").read_text()) if (ROOT / "summary.json").exists() else {}

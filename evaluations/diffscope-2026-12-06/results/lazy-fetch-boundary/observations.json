@@ -1,0 +1,128 @@
+{
+  "source_sha256": "bf2c2860ef50fe95bbcf8929c42008724b43cc1661e18a02a83ebe8e63d834e3",
+  "git_version": "git version 2.56.1",
+  "missing_blob": "1523f2885e163cc42476113a185b33b5c5153793",
+  "fixture_commands": [
+    {
+      "args": [
+        "init",
+        "-q",
+        "-b",
+        "main"
+      ],
+      "returncode": 0
+    },
+    {
+      "args": [
+        "add",
+        "a.txt"
+      ],
+      "returncode": 0
+    },
+    {
+      "args": [
+        "commit",
+        "-qm",
+        "base"
+      ],
+      "returncode": 0
+    },
+    {
+      "args": [
+        "rev-parse",
+        "main:a.txt"
+      ],
+      "returncode": 0
+    },
+    {
+      "args": [
+        "checkout",
+        "-qb",
+        "feature"
+      ],
+      "returncode": 0
+    },
+    {
+      "args": [
+        "add",
+        "a.txt"
+      ],
+      "returncode": 0
+    },
+    {
+      "args": [
+        "commit",
+        "-qm",
+        "change"
+      ],
+      "returncode": 0
+    },
+    {
+      "args": [
+        "config",
+        "extensions.partialClone",
+        "probe"
+      ],
+      "returncode": 0
+    },
+    {
+      "args": [
+        "config",
+        "remote.probe.promisor",
+        "true"
+      ],
+      "returncode": 0
+    },
+    {
+      "args": [
+        "config",
+        "remote.probe.partialclonefilter",
+        "blob:none"
+      ],
+      "returncode": 0
+    },
+    {
+      "args": [
+        "config",
+        "remote.probe.url",
+        "inventoryprobe8f45::fixture"
+      ],
+      "returncode": 0
+    },
+    {
+      "args": [
+        "config",
+        "protocol.inventoryprobe8f45.allow",
+        "always"
+      ],
+      "returncode": 0
+    }
+  ],
+  "helper_transport": "inventoryprobe8f45::fixture",
+  "helper_contents": "#!/bin/sh\nprintf \"%s\\n\" \"$@\" >> \"$DIFFSCOPE_LAZY_MARKER\"\nexit 7\n",
+  "observations": [
+    {
+      "condition": "default",
+      "env_overrides": {},
+      "returncode": 2,
+      "helper_marker_created": true,
+      "helper_arguments": "probe\nfixture\nprobe\nfixture\n",
+      "stdout": "",
+      "stderr": "diffscope: git diff failed: fatal: remote helper 'inventoryprobe8f45' aborted session\nfatal: remote helper 'inventoryprobe8f45' aborted session\nfatal: unable to read 1523f2885e163cc42476113a185b33b5c5153793\n",
+      "output_created": false
+    },
+    {
+      "condition": "no_lazy_fetch",
+      "env_overrides": {
+        "GIT_NO_LAZY_FETCH": "1"
+      },
+      "returncode": 2,
+      "helper_marker_created": false,
+      "helper_arguments": null,
+      "stdout": "",
+      "stderr": "diffscope: git diff failed: warning: lazy fetching disabled; some objects may not be available\nfatal: unable to read 1523f2885e163cc42476113a185b33b5c5153793\n",
+      "output_created": false
+    }
+  ],
+  "network": "No network endpoint or network call: fixture URL routes only to the supplied helper, which writes a marker and exits 7."
+}

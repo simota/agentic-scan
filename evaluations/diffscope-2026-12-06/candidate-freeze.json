@@ -1,0 +1,15 @@
+{
+  "frozen_at_utc": "2026-12-05T16:11:59.713553+00:00",
+  "baseline_commit": "e2c07bc40d0d4370cc0b0d5aeb785418f2d631f5",
+  "registration_remote_commit": "1d4f75acf5ec6cf5834d98383df6f86955a23b28",
+  "candidate_local_commit": "f47d3f6e4611c9a5775152673326f926d4a8b3ff",
+  "candidate_tree": "a035d7506788cca5c217da90b753f520697091b9",
+  "candidate_script_sha256": "e5a5729701eeb7f07903ffbe65aa0f64c58804b0bd637567db6dc132145dc2a1",
+  "independent_evaluator_manifest_sha256": "0c2cc497dbc7bd31fd488fc6f8123fc45caaaee3849bac27be8b566926b2abd8",
+  "independent_evaluator_runner_sha256": "584eaf3246f0289e56cc531d13e0a27edc5fed7d585823c7598347cbcc215dda",
+  "payload_manifest_sha256": "815e0042a7b4b7d65f84669b2d2e48f26f08f1fda0595a756d26d3fab2e3ec3e",
+  "names_descriptions_SKILL_md_changed": false,
+  "adoption_status": "not_adopted_pending_evaluation_and_llm_requirements",
+  "candidate_remote_commit": "050b2322cda5f8bd00ccb08b53deda944b065707",
+  "remote_tree_matches_frozen_local_tree": true
+}

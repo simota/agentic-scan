@@ -1,0 +1,253 @@
+[
+  {
+    "suite": "root",
+    "command": [
+      "make",
+      "--no-print-directory",
+      "-C",
+      "/workspace/scratch/17834794a54a/agentic-scan",
+      "test-root",
+      "PYTHON=/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3"
+    ],
+    "exit_code": 0,
+    "timed_out": false,
+    "elapsed_seconds": 6.442151688999729,
+    "unittest_count": 51,
+    "unittest_summaries": [
+      "OK"
+    ],
+    "failure_test_names": []
+  },
+  {
+    "suite": "architecture-scan",
+    "command": [
+      "make",
+      "--no-print-directory",
+      "-C",
+      "/workspace/scratch/17834794a54a/agentic-scan/architecture-scan",
+      "check",
+      "PYTHON=/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3"
+    ],
+    "exit_code": 2,
+    "timed_out": false,
+    "elapsed_seconds": 40.4262713650005,
+    "unittest_count": 493,
+    "unittest_summaries": [
+      "FAILED (failures=1, skipped=2)"
+    ],
+    "failure_test_names": [
+      "test_a_severity_facet_clears_an_excluded_verdict (test_render_link_and_facet_edges.FacetTests.test_a_severity_facet_clears_an_excluded_verdict)"
+    ]
+  },
+  {
+    "suite": "bug-scan",
+    "command": [
+      "make",
+      "--no-print-directory",
+      "-C",
+      "/workspace/scratch/17834794a54a/agentic-scan/bug-scan",
+      "check",
+      "PYTHON=/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3"
+    ],
+    "exit_code": 0,
+    "timed_out": false,
+    "elapsed_seconds": 5.187088454999866,
+    "unittest_count": 99,
+    "unittest_summaries": [
+      "OK (skipped=2)"
+    ],
+    "failure_test_names": []
+  },
+  {
+    "suite": "data-integrity-scan",
+    "command": [
+      "make",
+      "--no-print-directory",
+      "-C",
+      "/workspace/scratch/17834794a54a/agentic-scan/data-integrity-scan",
+      "check",
+      "PYTHON=/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3"
+    ],
+    "exit_code": 0,
+    "timed_out": false,
+    "elapsed_seconds": 9.25518545399973,
+    "unittest_count": 287,
+    "unittest_summaries": [
+      "OK (skipped=6)"
+    ],
+    "failure_test_names": []
+  },
+  {
+    "suite": "infra-security-scan",
+    "command": [
+      "make",
+      "--no-print-directory",
+      "-C",
+      "/workspace/scratch/17834794a54a/agentic-scan/infra-security-scan",
+      "check",
+      "PYTHON=/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3"
+    ],
+    "exit_code": 0,
+    "timed_out": false,
+    "elapsed_seconds": 16.62001032599983,
+    "unittest_count": 858,
+    "unittest_summaries": [
+      "OK (skipped=2)"
+    ],
+    "failure_test_names": []
+  },
+  {
+    "suite": "logic-scan",
+    "command": [
+      "make",
+      "--no-print-directory",
+      "-C",
+      "/workspace/scratch/17834794a54a/agentic-scan/logic-scan",
+      "check",
+      "PYTHON=/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3"
+    ],
+    "exit_code": 0,
+    "timed_out": false,
+    "elapsed_seconds": 12.399219107000135,
+    "unittest_count": 298,
+    "unittest_summaries": [
+      "OK (skipped=6)"
+    ],
+    "failure_test_names": []
+  },
+  {
+    "suite": "performance-scan",
+    "command": [
+      "make",
+      "--no-print-directory",
+      "-C",
+      "/workspace/scratch/17834794a54a/agentic-scan/performance-scan",
+      "check",
+      "PYTHON=/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3"
+    ],
+    "exit_code": 0,
+    "timed_out": false,
+    "elapsed_seconds": 17.64906485499978,
+    "unittest_count": 285,
+    "unittest_summaries": [
+      "OK (skipped=1)"
+    ],
+    "failure_test_names": []
+  },
+  {
+    "suite": "privacy-scan",
+    "command": [
+      "make",
+      "--no-print-directory",
+      "-C",
+      "/workspace/scratch/17834794a54a/agentic-scan/privacy-scan",
+      "check",
+      "PYTHON=/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3"
+    ],
+    "exit_code": 2,
+    "timed_out": false,
+    "elapsed_seconds": 17.813466405000327,
+    "unittest_count": 384,
+    "unittest_summaries": [
+      "FAILED (failures=1, skipped=1)"
+    ],
+    "failure_test_names": [
+      "test_output_directory_of_another_user_is_refused (test_install_aliases_demo.DemoTests.test_output_directory_of_another_user_is_refused)"
+    ]
+  },
+  {
+    "suite": "prompt-scan",
+    "command": [
+      "make",
+      "--no-print-directory",
+      "-C",
+      "/workspace/scratch/17834794a54a/agentic-scan/prompt-scan",
+      "check",
+      "PYTHON=/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3"
+    ],
+    "exit_code": 0,
+    "timed_out": false,
+    "elapsed_seconds": 6.142357658000037,
+    "unittest_count": 179,
+    "unittest_summaries": [
+      "OK (skipped=2)"
+    ],
+    "failure_test_names": []
+  },
+  {
+    "suite": "prune-scan",
+    "command": [
+      "make",
+      "--no-print-directory",
+      "-C",
+      "/workspace/scratch/17834794a54a/agentic-scan/prune-scan",
+      "check",
+      "PYTHON=/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3"
+    ],
+    "exit_code": 0,
+    "timed_out": false,
+    "elapsed_seconds": 51.97363852400031,
+    "unittest_count": 651,
+    "unittest_summaries": [
+      "OK (skipped=3)"
+    ],
+    "failure_test_names": []
+  },
+  {
+    "suite": "security-scan",
+    "command": [
+      "make",
+      "--no-print-directory",
+      "-C",
+      "/workspace/scratch/17834794a54a/agentic-scan/security-scan",
+      "check",
+      "PYTHON=/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3"
+    ],
+    "exit_code": 0,
+    "timed_out": false,
+    "elapsed_seconds": 100.1428344599999,
+    "unittest_count": 1204,
+    "unittest_summaries": [
+      "OK (skipped=29)"
+    ],
+    "failure_test_names": []
+  },
+  {
+    "suite": "test-gap-scan",
+    "command": [
+      "make",
+      "--no-print-directory",
+      "-C",
+      "/workspace/scratch/17834794a54a/agentic-scan/test-gap-scan",
+      "check",
+      "PYTHON=/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3"
+    ],
+    "exit_code": 0,
+    "timed_out": false,
+    "elapsed_seconds": 9.358903413000007,
+    "unittest_count": 280,
+    "unittest_summaries": [
+      "OK (skipped=5)"
+    ],
+    "failure_test_names": []
+  },
+  {
+    "suite": "ux-scan",
+    "command": [
+      "make",
+      "--no-print-directory",
+      "-C",
+      "/workspace/scratch/17834794a54a/agentic-scan/ux-scan",
+      "check",
+      "PYTHON=/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3"
+    ],
+    "exit_code": 0,
+    "timed_out": false,
+    "elapsed_seconds": 65.04176482900039,
+    "unittest_count": 437,
+    "unittest_summaries": [
+      "OK (skipped=4)"
+    ],
+    "failure_test_names": []
+  }
+]

@@ -1,0 +1,131 @@
+[
+  {
+    "label": "Y",
+    "task": "C06",
+    "repetition": 2,
+    "index_before": {
+      "mode": 420,
+      "type": 32768,
+      "size": 383,
+      "mtime_ns": 1796489876872914006,
+      "sha256": "7c2a9f27d762ed15117188f5ebf964d5425538b5856eb28ef83be013bdd0e2d3"
+    },
+    "index_after": {
+      "mode": 420,
+      "type": 32768,
+      "size": 383,
+      "mtime_ns": 1796489876928913711,
+      "sha256": "7c2a9f27d762ed15117188f5ebf964d5425538b5856eb28ef83be013bdd0e2d3"
+    },
+    "operation_record": "/workspace/scratch/17834794a54a/contract-validation2/results/011-Y-C06-r2/operation-00.json"
+  },
+  {
+    "label": "Y",
+    "task": "C15",
+    "repetition": 3,
+    "operation": {
+      "kind": "locate",
+      "args": [
+        "locate",
+        "/workspace/scratch/17834794a54a/contract-validation2/results/013-Y-C15-r3/scope-00.json",
+        "report:12",
+        "--json"
+      ],
+      "expected_category": "file",
+      "location": "report:12",
+      "near": null
+    },
+    "actual": {
+      "report:12": "outside"
+    },
+    "failures": [
+      "locate category values ['outside']; expected 'file'"
+    ]
+  },
+  {
+    "label": "Y",
+    "task": "C06",
+    "repetition": 1,
+    "index_before": {
+      "mode": 420,
+      "type": 32768,
+      "size": 383,
+      "mtime_ns": 1796489878016907980,
+      "sha256": "e1f1f74d7ab69687b6ae8678d74fee13c9e02cb01ac089a7282e1aa454653c4d"
+    },
+    "index_after": {
+      "mode": 420,
+      "type": 32768,
+      "size": 383,
+      "mtime_ns": 1796489878084907622,
+      "sha256": "e1f1f74d7ab69687b6ae8678d74fee13c9e02cb01ac089a7282e1aa454653c4d"
+    },
+    "operation_record": "/workspace/scratch/17834794a54a/contract-validation2/results/016-Y-C06-r1/operation-00.json"
+  },
+  {
+    "label": "Y",
+    "task": "C15",
+    "repetition": 2,
+    "operation": {
+      "kind": "locate",
+      "args": [
+        "locate",
+        "/workspace/scratch/17834794a54a/contract-validation2/results/033-Y-C15-r2/scope-00.json",
+        "report:12",
+        "--json"
+      ],
+      "expected_category": "file",
+      "location": "report:12",
+      "near": null
+    },
+    "actual": {
+      "report:12": "outside"
+    },
+    "failures": [
+      "locate category values ['outside']; expected 'file'"
+    ]
+  },
+  {
+    "label": "Y",
+    "task": "C06",
+    "repetition": 3,
+    "index_before": {
+      "mode": 420,
+      "type": 32768,
+      "size": 383,
+      "mtime_ns": 1796489886924867961,
+      "sha256": "cc8259eda087d7cf9c10e932e4c8ab9baa5350f53ae240cf04cdc63d316007d4"
+    },
+    "index_after": {
+      "mode": 420,
+      "type": 32768,
+      "size": 383,
+      "mtime_ns": 1796489886988867623,
+      "sha256": "cc8259eda087d7cf9c10e932e4c8ab9baa5350f53ae240cf04cdc63d316007d4"
+    },
+    "operation_record": "/workspace/scratch/17834794a54a/contract-validation2/results/053-Y-C06-r3/operation-00.json"
+  },
+  {
+    "label": "Y",
+    "task": "C15",
+    "repetition": 1,
+    "operation": {
+      "kind": "locate",
+      "args": [
+        "locate",
+        "/workspace/scratch/17834794a54a/contract-validation2/results/067-Y-C15-r1/scope-00.json",
+        "report:12",
+        "--json"
+      ],
+      "expected_category": "file",
+      "location": "report:12",
+      "near": null
+    },
+    "actual": {
+      "report:12": "outside"
+    },
+    "failures": [
+      "locate category values ['outside']; expected 'file'"
+    ]
+  }
+]

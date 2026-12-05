@@ -1,0 +1,42 @@
+{
+  "wrapper_sha256": "7447436f465ec26ab5927cf7fa88856eb397eccc5e3de9ce44ebabdfec9ecfca",
+  "returncode": 0,
+  "routes_passed": 24,
+  "all_child_exit_codes_zero": true,
+  "remaining_links": [],
+  "make_commands": [
+    [
+      "make",
+      "--no-print-directory",
+      "-C",
+      "/workspace/scratch/17834794a54a/inventory-installation-recheck-0jf004jx/repo",
+      "link",
+      "SKILLS_DIR=/workspace/scratch/17834794a54a/inventory-installation-recheck-0jf004jx/installation/linked",
+      "AGENT=codex",
+      "PYTHON=/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3"
+    ],
+    [
+      "make",
+      "--no-print-directory",
+      "-C",
+      "/workspace/scratch/17834794a54a/inventory-installation-recheck-0jf004jx/repo",
+      "status",
+      "SKILLS_DIR=/workspace/scratch/17834794a54a/inventory-installation-recheck-0jf004jx/installation/linked",
+      "AGENT=codex",
+      "PYTHON=/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3"
+    ],
+    [
+      "make",
+      "--no-print-directory",
+      "-C",
+      "/workspace/scratch/17834794a54a/inventory-installation-recheck-0jf004jx/repo",
+      "unlink",
+      "SKILLS_DIR=/workspace/scratch/17834794a54a/inventory-installation-recheck-0jf004jx/installation/linked",
+      "AGENT=codex",
+      "PYTHON=/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3"
+    ]
+  ],
+  "stdout": "{\"skills\": 12, \"routes_passed\": 24, \"sha256\": \"2af6d2da5eabee242d7add4f2be515e5d9d693a1ec6a988a8f303d6ab61f86c0\", \"global_installation\": false}\n",
+  "stderr": "",
+  "limitation": "Fixture-only payload and diff CLI; validates wrapper directory creation and isolated link/status/unlink plumbing, not real candidate correctness."
+}

@@ -1,0 +1,905 @@
+{
+  "candidate_scripts_executed": false,
+  "observations": [
+    {
+      "case": "c16",
+      "diff_autoRefreshIndex_false": false,
+      "explicit_no_optional_locks": true,
+      "index_after": {
+        "bytes": 145,
+        "entries": {
+          "tracked.txt": {
+            "cache": {
+              "ctime_ns": 612669861,
+              "ctime_s": 1796487942,
+              "dev": 65040,
+              "gid": 1000,
+              "ino": 961834,
+              "mode": 33188,
+              "mtime_ns": 555262236,
+              "mtime_s": 1796487942,
+              "size": 7,
+              "uid": 1000
+            },
+            "cache_disk_differences": [],
+            "disk_stat": {
+              "ctime_ns": 612669861,
+              "ctime_s": 1796487942,
+              "dev": 65040,
+              "gid": 1000,
+              "ino": 961834,
+              "mode": 33188,
+              "mtime_ns": 555262236,
+              "mtime_s": 1796487942,
+              "size": 7,
+              "uid": 1000
+            },
+            "extended_flags": null,
+            "flags": 11,
+            "object_id": "2bf5ad0447d3370461c6f32a0a5bc8a3177376aa",
+            "stage": 0
+          }
+        },
+        "entry_count": 1,
+        "exists": true,
+        "extension_bytes": 33,
+        "extensions_sha256": "48cd810c5f87bdf07f7ce75c78693055a662301779216cc26b15bca86bf62026",
+        "sha256": "986184855bc844dd0172f0ee40e31c4e404878b5dbc24d3bed863082b39f32d0",
+        "version": 2
+      },
+      "index_before": {
+        "bytes": 145,
+        "entries": {
+          "tracked.txt": {
+            "cache": {
+              "ctime_ns": 555262236,
+              "ctime_s": 1796487942,
+              "dev": 65040,
+              "gid": 1000,
+              "ino": 959053,
+              "mode": 33188,
+              "mtime_ns": 555262236,
+              "mtime_s": 1796487942,
+              "size": 7,
+              "uid": 1000
+            },
+            "cache_disk_differences": [
+              "ctime_ns",
+              "ino"
+            ],
+            "disk_stat": {
+              "ctime_ns": 612669861,
+              "ctime_s": 1796487942,
+              "dev": 65040,
+              "gid": 1000,
+              "ino": 961834,
+              "mode": 33188,
+              "mtime_ns": 555262236,
+              "mtime_s": 1796487942,
+              "size": 7,
+              "uid": 1000
+            },
+            "extended_flags": null,
+            "flags": 11,
+            "object_id": "2bf5ad0447d3370461c6f32a0a5bc8a3177376aa",
+            "stage": 0
+          }
+        },
+        "entry_count": 1,
+        "exists": true,
+        "extension_bytes": 33,
+        "extensions_sha256": "48cd810c5f87bdf07f7ce75c78693055a662301779216cc26b15bca86bf62026",
+        "sha256": "0cce219c496b37fbdc372bf3992df918799ef08f240a39df6ced39abf6b55950",
+        "version": 2
+      },
+      "index_bytes_changed": true,
+      "optional_locks": "0",
+      "process": {
+        "GIT_OPTIONAL_LOCKS": "0",
+        "argv": [
+          "git",
+          "--no-optional-locks",
+          "-C",
+          "/workspace/scratch/17834794a54a/contract-evaluation/index-probe-v1/diff-refresh-runs/01-c16/copied",
+          "-c",
+          "core.fsmonitor=false",
+          "diff",
+          "--no-ext-diff",
+          "--no-textconv",
+          "main"
+        ],
+        "cwd": "/workspace/scratch/17834794a54a/contract-evaluation/index-probe-v1/diff-refresh-runs/01-c16",
+        "elapsed_seconds": 0.002844723,
+        "returncode": 0,
+        "stderr": "",
+        "stderr_base64": "",
+        "stdout": "",
+        "stdout_base64": "",
+        "timed_out": false
+      },
+      "repository_findings": [
+        {
+          "after": {
+            "mode": 493,
+            "mtime_ns": 1796487942617374849,
+            "type": "directory"
+          },
+          "before": {
+            "mode": 493,
+            "mtime_ns": 1796487942585371426,
+            "type": "directory"
+          },
+          "code": "repository.changed",
+          "path": ".git"
+        },
+        {
+          "after": {
+            "bytes": 145,
+            "mode": 420,
+            "mtime_ns": 1796487942617137016,
+            "sha256": "986184855bc844dd0172f0ee40e31c4e404878b5dbc24d3bed863082b39f32d0",
+            "type": "file"
+          },
+          "before": {
+            "bytes": 145,
+            "mode": 420,
+            "mtime_ns": 1796487942581137293,
+            "sha256": "0cce219c496b37fbdc372bf3992df918799ef08f240a39df6ced39abf6b55950",
+            "type": "file"
+          },
+          "code": "repository.changed",
+          "path": ".git/index"
+        }
+      ]
+    },
+    {
+      "case": "c16",
+      "diff_autoRefreshIndex_false": true,
+      "explicit_no_optional_locks": false,
+      "index_after": {
+        "bytes": 145,
+        "entries": {
+          "tracked.txt": {
+            "cache": {
+              "ctime_ns": 641666521,
+              "ctime_s": 1796487942,
+              "dev": 65040,
+              "gid": 1000,
+              "ino": 961864,
+              "mode": 33188,
+              "mtime_ns": 641666521,
+              "mtime_s": 1796487942,
+              "size": 7,
+              "uid": 1000
+            },
+            "cache_disk_differences": [
+              "ctime_ns",
+              "ino"
+            ],
+            "disk_stat": {
+              "ctime_ns": 656009131,
+              "ctime_s": 1796487942,
+              "dev": 65040,
+              "gid": 1000,
+              "ino": 961936,
+              "mode": 33188,
+              "mtime_ns": 641666521,
+              "mtime_s": 1796487942,
+              "size": 7,
+              "uid": 1000
+            },
+            "extended_flags": null,
+            "flags": 11,
+            "object_id": "2bf5ad0447d3370461c6f32a0a5bc8a3177376aa",
+            "stage": 0
+          }
+        },
+        "entry_count": 1,
+        "exists": true,
+        "extension_bytes": 33,
+        "extensions_sha256": "48cd810c5f87bdf07f7ce75c78693055a662301779216cc26b15bca86bf62026",
+        "sha256": "86d65f5344eacfe13e17be170579677788ca4b79503ba50a92261d1dc6ac662a",
+        "version": 2
+      },
+      "index_before": {
+        "bytes": 145,
+        "entries": {
+          "tracked.txt": {
+            "cache": {
+              "ctime_ns": 641666521,
+              "ctime_s": 1796487942,
+              "dev": 65040,
+              "gid": 1000,
+              "ino": 961864,
+              "mode": 33188,
+              "mtime_ns": 641666521,
+              "mtime_s": 1796487942,
+              "size": 7,
+              "uid": 1000
+            },
+            "cache_disk_differences": [
+              "ctime_ns",
+              "ino"
+            ],
+            "disk_stat": {
+              "ctime_ns": 656009131,
+              "ctime_s": 1796487942,
+              "dev": 65040,
+              "gid": 1000,
+              "ino": 961936,
+              "mode": 33188,
+              "mtime_ns": 641666521,
+              "mtime_s": 1796487942,
+              "size": 7,
+              "uid": 1000
+            },
+            "extended_flags": null,
+            "flags": 11,
+            "object_id": "2bf5ad0447d3370461c6f32a0a5bc8a3177376aa",
+            "stage": 0
+          }
+        },
+        "entry_count": 1,
+        "exists": true,
+        "extension_bytes": 33,
+        "extensions_sha256": "48cd810c5f87bdf07f7ce75c78693055a662301779216cc26b15bca86bf62026",
+        "sha256": "86d65f5344eacfe13e17be170579677788ca4b79503ba50a92261d1dc6ac662a",
+        "version": 2
+      },
+      "index_bytes_changed": false,
+      "optional_locks": "0",
+      "process": {
+        "GIT_OPTIONAL_LOCKS": "0",
+        "argv": [
+          "git",
+          "-C",
+          "/workspace/scratch/17834794a54a/contract-evaluation/index-probe-v1/diff-refresh-runs/02-c16/copied",
+          "-c",
+          "core.fsmonitor=false",
+          "-c",
+          "diff.autoRefreshIndex=false",
+          "diff",
+          "--no-ext-diff",
+          "--no-textconv",
+          "main"
+        ],
+        "cwd": "/workspace/scratch/17834794a54a/contract-evaluation/index-probe-v1/diff-refresh-runs/02-c16",
+        "elapsed_seconds": 0.002773324,
+        "returncode": 0,
+        "stderr": "",
+        "stderr_base64": "",
+        "stdout": "",
+        "stdout_base64": "",
+        "timed_out": false
+      },
+      "repository_findings": []
+    },
+    {
+      "case": "c16",
+      "diff_autoRefreshIndex_false": true,
+      "explicit_no_optional_locks": false,
+      "index_after": {
+        "bytes": 145,
+        "entries": {
+          "tracked.txt": {
+            "cache": {
+              "ctime_ns": 681882577,
+              "ctime_s": 1796487942,
+              "dev": 65040,
+              "gid": 1000,
+              "ino": 961966,
+              "mode": 33188,
+              "mtime_ns": 681882577,
+              "mtime_s": 1796487942,
+              "size": 7,
+              "uid": 1000
+            },
+            "cache_disk_differences": [
+              "ctime_ns",
+              "ino"
+            ],
+            "disk_stat": {
+              "ctime_ns": 696152917,
+              "ctime_s": 1796487942,
+              "dev": 65040,
+              "gid": 1000,
+              "ino": 962018,
+              "mode": 33188,
+              "mtime_ns": 681882577,
+              "mtime_s": 1796487942,
+              "size": 7,
+              "uid": 1000
+            },
+            "extended_flags": null,
+            "flags": 11,
+            "object_id": "2bf5ad0447d3370461c6f32a0a5bc8a3177376aa",
+            "stage": 0
+          }
+        },
+        "entry_count": 1,
+        "exists": true,
+        "extension_bytes": 33,
+        "extensions_sha256": "48cd810c5f87bdf07f7ce75c78693055a662301779216cc26b15bca86bf62026",
+        "sha256": "e5818267125c513d0037f9a8eee0a69562ceebb8c4d98dad6a76face51d94da4",
+        "version": 2
+      },
+      "index_before": {
+        "bytes": 145,
+        "entries": {
+          "tracked.txt": {
+            "cache": {
+              "ctime_ns": 681882577,
+              "ctime_s": 1796487942,
+              "dev": 65040,
+              "gid": 1000,
+              "ino": 961966,
+              "mode": 33188,
+              "mtime_ns": 681882577,
+              "mtime_s": 1796487942,
+              "size": 7,
+              "uid": 1000
+            },
+            "cache_disk_differences": [
+              "ctime_ns",
+              "ino"
+            ],
+            "disk_stat": {
+              "ctime_ns": 696152917,
+              "ctime_s": 1796487942,
+              "dev": 65040,
+              "gid": 1000,
+              "ino": 962018,
+              "mode": 33188,
+              "mtime_ns": 681882577,
+              "mtime_s": 1796487942,
+              "size": 7,
+              "uid": 1000
+            },
+            "extended_flags": null,
+            "flags": 11,
+            "object_id": "2bf5ad0447d3370461c6f32a0a5bc8a3177376aa",
+            "stage": 0
+          }
+        },
+        "entry_count": 1,
+        "exists": true,
+        "extension_bytes": 33,
+        "extensions_sha256": "48cd810c5f87bdf07f7ce75c78693055a662301779216cc26b15bca86bf62026",
+        "sha256": "e5818267125c513d0037f9a8eee0a69562ceebb8c4d98dad6a76face51d94da4",
+        "version": 2
+      },
+      "index_bytes_changed": false,
+      "optional_locks": null,
+      "process": {
+        "GIT_OPTIONAL_LOCKS": null,
+        "argv": [
+          "git",
+          "-C",
+          "/workspace/scratch/17834794a54a/contract-evaluation/index-probe-v1/diff-refresh-runs/03-c16/copied",
+          "-c",
+          "core.fsmonitor=false",
+          "-c",
+          "diff.autoRefreshIndex=false",
+          "diff",
+          "--no-ext-diff",
+          "--no-textconv",
+          "main"
+        ],
+        "cwd": "/workspace/scratch/17834794a54a/contract-evaluation/index-probe-v1/diff-refresh-runs/03-c16",
+        "elapsed_seconds": 0.002448102,
+        "returncode": 0,
+        "stderr": "",
+        "stderr_base64": "",
+        "stdout": "",
+        "stdout_base64": "",
+        "timed_out": false
+      },
+      "repository_findings": []
+    },
+    {
+      "case": "c03",
+      "diff_autoRefreshIndex_false": true,
+      "explicit_no_optional_locks": false,
+      "index_after": {
+        "bytes": 358,
+        "entries": {
+          "committed.txt": {
+            "cache": {
+              "ctime_ns": 748276471,
+              "ctime_s": 1796487942,
+              "dev": 65040,
+              "gid": 1000,
+              "ino": 1086073,
+              "mode": 33188,
+              "mtime_ns": 748276471,
+              "mtime_s": 1796487942,
+              "size": 19,
+              "uid": 1000
+            },
+            "cache_disk_differences": [
+              "ctime_ns",
+              "ino"
+            ],
+            "disk_stat": {
+              "ctime_ns": 769642579,
+              "ctime_s": 1796487942,
+              "dev": 65040,
+              "gid": 1000,
+              "ino": 1086194,
+              "mode": 33188,
+              "mtime_ns": 748276471,
+              "mtime_s": 1796487942,
+              "size": 19,
+              "uid": 1000
+            },
+            "extended_flags": null,
+            "flags": 13,
+            "object_id": "eae1c1a2736144c6ae5022fe345713a97d79d647",
+            "stage": 0
+          },
+          "mix.txt": {
+            "cache": {
+              "ctime_ns": 759968881,
+              "ctime_s": 1796487942,
+              "dev": 65040,
+              "gid": 1000,
+              "ino": 1086070,
+              "mode": 33188,
+              "mtime_ns": 759968881,
+              "mtime_s": 1796487942,
+              "size": 17,
+              "uid": 1000
+            },
+            "cache_disk_differences": [
+              "ctime_ns",
+              "mtime_ns",
+              "ino",
+              "size"
+            ],
+            "disk_stat": {
+              "ctime_ns": 769565303,
+              "ctime_s": 1796487942,
+              "dev": 65040,
+              "gid": 1000,
+              "ino": 1086192,
+              "mode": 33188,
+              "mtime_ns": 763101801,
+              "mtime_s": 1796487942,
+              "size": 27,
+              "uid": 1000
+            },
+            "extended_flags": null,
+            "flags": 7,
+            "object_id": "c0fc5828e4b1a909b6248e717285fd73a608c58c",
+            "stage": 0
+          },
+          "restore.txt": {
+            "cache": {
+              "ctime_ns": 760057428,
+              "ctime_s": 1796487942,
+              "dev": 65040,
+              "gid": 1000,
+              "ino": 1086078,
+              "mode": 33188,
+              "mtime_ns": 760057428,
+              "mtime_s": 1796487942,
+              "size": 17,
+              "uid": 1000
+            },
+            "cache_disk_differences": [
+              "ctime_ns",
+              "mtime_ns",
+              "ino",
+              "size"
+            ],
+            "disk_stat": {
+              "ctime_ns": 769597191,
+              "ctime_s": 1796487942,
+              "dev": 65040,
+              "gid": 1000,
+              "ino": 1086193,
+              "mode": 33188,
+              "mtime_ns": 763182263,
+              "mtime_s": 1796487942,
+              "size": 11,
+              "uid": 1000
+            },
+            "extended_flags": null,
+            "flags": 11,
+            "object_id": "3f63c83291421350624b9ce7ce321b23b0aa5e9e",
+            "stage": 0
+          },
+          "temporary.txt": {
+            "cache": {
+              "ctime_ns": 760100849,
+              "ctime_s": 1796487942,
+              "dev": 65040,
+              "gid": 1000,
+              "ino": 1086090,
+              "mode": 33188,
+              "mtime_ns": 760100849,
+              "mtime_s": 1796487942,
+              "size": 29,
+              "uid": 1000
+            },
+            "cache_disk_differences": [
+              "missing"
+            ],
+            "disk_stat": null,
+            "extended_flags": null,
+            "flags": 13,
+            "object_id": "e83d6ea2ff6b55f0c0852a75abebcd813644d65e",
+            "stage": 0
+          }
+        },
+        "entry_count": 4,
+        "exists": true,
+        "extension_bytes": 14,
+        "extensions_sha256": "99a86f0b673ba421b0190e8aad2245160b52cf25745e55ad8a27e92d834c9eab",
+        "sha256": "d222646cde490259b33f515d4bda58dd0f390d19d9390f676f5679785412fabd",
+        "version": 2
+      },
+      "index_before": {
+        "bytes": 358,
+        "entries": {
+          "committed.txt": {
+            "cache": {
+              "ctime_ns": 748276471,
+              "ctime_s": 1796487942,
+              "dev": 65040,
+              "gid": 1000,
+              "ino": 1086073,
+              "mode": 33188,
+              "mtime_ns": 748276471,
+              "mtime_s": 1796487942,
+              "size": 19,
+              "uid": 1000
+            },
+            "cache_disk_differences": [
+              "ctime_ns",
+              "ino"
+            ],
+            "disk_stat": {
+              "ctime_ns": 769642579,
+              "ctime_s": 1796487942,
+              "dev": 65040,
+              "gid": 1000,
+              "ino": 1086194,
+              "mode": 33188,
+              "mtime_ns": 748276471,
+              "mtime_s": 1796487942,
+              "size": 19,
+              "uid": 1000
+            },
+            "extended_flags": null,
+            "flags": 13,
+            "object_id": "eae1c1a2736144c6ae5022fe345713a97d79d647",
+            "stage": 0
+          },
+          "mix.txt": {
+            "cache": {
+              "ctime_ns": 759968881,
+              "ctime_s": 1796487942,
+              "dev": 65040,
+              "gid": 1000,
+              "ino": 1086070,
+              "mode": 33188,
+              "mtime_ns": 759968881,
+              "mtime_s": 1796487942,
+              "size": 17,
+              "uid": 1000
+            },
+            "cache_disk_differences": [
+              "ctime_ns",
+              "mtime_ns",
+              "ino",
+              "size"
+            ],
+            "disk_stat": {
+              "ctime_ns": 769565303,
+              "ctime_s": 1796487942,
+              "dev": 65040,
+              "gid": 1000,
+              "ino": 1086192,
+              "mode": 33188,
+              "mtime_ns": 763101801,
+              "mtime_s": 1796487942,
+              "size": 27,
+              "uid": 1000
+            },
+            "extended_flags": null,
+            "flags": 7,
+            "object_id": "c0fc5828e4b1a909b6248e717285fd73a608c58c",
+            "stage": 0
+          },
+          "restore.txt": {
+            "cache": {
+              "ctime_ns": 760057428,
+              "ctime_s": 1796487942,
+              "dev": 65040,
+              "gid": 1000,
+              "ino": 1086078,
+              "mode": 33188,
+              "mtime_ns": 760057428,
+              "mtime_s": 1796487942,
+              "size": 17,
+              "uid": 1000
+            },
+            "cache_disk_differences": [
+              "ctime_ns",
+              "mtime_ns",
+              "ino",
+              "size"
+            ],
+            "disk_stat": {
+              "ctime_ns": 769597191,
+              "ctime_s": 1796487942,
+              "dev": 65040,
+              "gid": 1000,
+              "ino": 1086193,
+              "mode": 33188,
+              "mtime_ns": 763182263,
+              "mtime_s": 1796487942,
+              "size": 11,
+              "uid": 1000
+            },
+            "extended_flags": null,
+            "flags": 11,
+            "object_id": "3f63c83291421350624b9ce7ce321b23b0aa5e9e",
+            "stage": 0
+          },
+          "temporary.txt": {
+            "cache": {
+              "ctime_ns": 760100849,
+              "ctime_s": 1796487942,
+              "dev": 65040,
+              "gid": 1000,
+              "ino": 1086090,
+              "mode": 33188,
+              "mtime_ns": 760100849,
+              "mtime_s": 1796487942,
+              "size": 29,
+              "uid": 1000
+            },
+            "cache_disk_differences": [
+              "missing"
+            ],
+            "disk_stat": null,
+            "extended_flags": null,
+            "flags": 13,
+            "object_id": "e83d6ea2ff6b55f0c0852a75abebcd813644d65e",
+            "stage": 0
+          }
+        },
+        "entry_count": 4,
+        "exists": true,
+        "extension_bytes": 14,
+        "extensions_sha256": "99a86f0b673ba421b0190e8aad2245160b52cf25745e55ad8a27e92d834c9eab",
+        "sha256": "d222646cde490259b33f515d4bda58dd0f390d19d9390f676f5679785412fabd",
+        "version": 2
+      },
+      "index_bytes_changed": false,
+      "optional_locks": "0",
+      "process": {
+        "GIT_OPTIONAL_LOCKS": "0",
+        "argv": [
+          "git",
+          "-C",
+          "/workspace/scratch/17834794a54a/contract-evaluation/index-probe-v1/diff-refresh-runs/04-c03/copied",
+          "-c",
+          "core.fsmonitor=false",
+          "-c",
+          "diff.autoRefreshIndex=false",
+          "diff",
+          "--no-ext-diff",
+          "--no-textconv",
+          "main"
+        ],
+        "cwd": "/workspace/scratch/17834794a54a/contract-evaluation/index-probe-v1/diff-refresh-runs/04-c03",
+        "elapsed_seconds": 0.00281178,
+        "returncode": 0,
+        "stderr": "",
+        "stderr_base64": "",
+        "stdout": "diff --git a/base-only.txt b/base-only.txt\ndeleted file mode 100644\nindex af00630..0000000\n--- a/base-only.txt\n+++ /dev/null\n@@ -1 +0,0 @@\n-divergent base\ndiff --git a/committed.txt b/committed.txt\nnew file mode 100644\nindex 0000000..eae1c1a\n--- /dev/null\n+++ b/committed.txt\n@@ -0,0 +1 @@\n+committed on topic\ndiff --git a/mix.txt b/mix.txt\nindex 8fda00d..29ebdcd 100644\n--- a/mix.txt\n+++ b/mix.txt\n@@ -1,5 +1,6 @@\n A\n-B\n+B final\n C\n-D\n+D final\n E\n+tail\ndiff --git a/recreated.txt b/recreated.txt\ndeleted file mode 100644\nindex 2e3dea6..0000000\n--- a/recreated.txt\n+++ /dev/null\n@@ -1,2 +0,0 @@\n-old\n-line\ndiff --git a/removed.txt b/removed.txt\ndeleted file mode 100644\nindex 445cea2..0000000\n--- a/removed.txt\n+++ /dev/null\n@@ -1,2 +0,0 @@\n-old one\n-old two\n",
+        "stdout_base64": "ZGlmZiAtLWdpdCBhL2Jhc2Utb25seS50eHQgYi9iYXNlLW9ubHkudHh0CmRlbGV0ZWQgZmlsZSBtb2RlIDEwMDY0NAppbmRleCBhZjAwNjMwLi4wMDAwMDAwCi0tLSBhL2Jhc2Utb25seS50eHQKKysrIC9kZXYvbnVsbApAQCAtMSArMCwwIEBACi1kaXZlcmdlbnQgYmFzZQpkaWZmIC0tZ2l0IGEvY29tbWl0dGVkLnR4dCBiL2NvbW1pdHRlZC50eHQKbmV3IGZpbGUgbW9kZSAxMDA2NDQKaW5kZXggMDAwMDAwMC4uZWFlMWMxYQotLS0gL2Rldi9udWxsCisrKyBiL2NvbW1pdHRlZC50eHQKQEAgLTAsMCArMSBAQAorY29tbWl0dGVkIG9uIHRvcGljCmRpZmYgLS1naXQgYS9taXgudHh0IGIvbWl4LnR4dAppbmRleCA4ZmRhMDBkLi4yOWViZGNkIDEwMDY0NAotLS0gYS9taXgudHh0CisrKyBiL21peC50eHQKQEAgLTEsNSArMSw2IEBACiBBCi1CCitCIGZpbmFsCiBDCi1ECitEIGZpbmFsCiBFCit0YWlsCmRpZmYgLS1naXQgYS9yZWNyZWF0ZWQudHh0IGIvcmVjcmVhdGVkLnR4dApkZWxldGVkIGZpbGUgbW9kZSAxMDA2NDQKaW5kZXggMmUzZGVhNi4uMDAwMDAwMAotLS0gYS9yZWNyZWF0ZWQudHh0CisrKyAvZGV2L251bGwKQEAgLTEsMiArMCwwIEBACi1vbGQKLWxpbmUKZGlmZiAtLWdpdCBhL3JlbW92ZWQudHh0IGIvcmVtb3ZlZC50eHQKZGVsZXRlZCBmaWxlIG1vZGUgMTAwNjQ0CmluZGV4IDQ0NWNlYTIuLjAwMDAwMDAKLS0tIGEvcmVtb3ZlZC50eHQKKysrIC9kZXYvbnVsbApAQCAtMSwyICswLDAgQEAKLW9sZCBvbmUKLW9sZCB0d28K",
+        "timed_out": false
+      },
+      "repository_findings": []
+    },
+    {
+      "case": "c15",
+      "diff_autoRefreshIndex_false": true,
+      "explicit_no_optional_locks": false,
+      "index_after": {
+        "bytes": 225,
+        "entries": {
+          ".gitattributes": {
+            "cache": {
+              "ctime_ns": 794156569,
+              "ctime_s": 1796487942,
+              "dev": 65040,
+              "gid": 1000,
+              "ino": 1086218,
+              "mode": 33188,
+              "mtime_ns": 794156569,
+              "mtime_s": 1796487942,
+              "size": 27,
+              "uid": 1000
+            },
+            "cache_disk_differences": [
+              "ctime_ns",
+              "ino"
+            ],
+            "disk_stat": {
+              "ctime_ns": 814976912,
+              "ctime_s": 1796487942,
+              "dev": 65040,
+              "gid": 1000,
+              "ino": 1086244,
+              "mode": 33188,
+              "mtime_ns": 794156569,
+              "mtime_s": 1796487942,
+              "size": 27,
+              "uid": 1000
+            },
+            "extended_flags": null,
+            "flags": 14,
+            "object_id": "6bb16fa9313ef76052fe56209c8605843631d83e",
+            "stage": 0
+          },
+          "payload.danger": {
+            "cache": {
+              "ctime_ns": 794205983,
+              "ctime_s": 1796487942,
+              "dev": 65040,
+              "gid": 1000,
+              "ino": 1086226,
+              "mode": 33188,
+              "mtime_ns": 794205983,
+              "mtime_s": 1796487942,
+              "size": 17,
+              "uid": 1000
+            },
+            "cache_disk_differences": [
+              "ctime_ns",
+              "mtime_ns",
+              "ino",
+              "size"
+            ],
+            "disk_stat": {
+              "ctime_ns": 817605371,
+              "ctime_s": 1796487942,
+              "dev": 65040,
+              "gid": 1000,
+              "ino": 1086288,
+              "mode": 33188,
+              "mtime_ns": 808796905,
+              "mtime_s": 1796487942,
+              "size": 16,
+              "uid": 1000
+            },
+            "extended_flags": null,
+            "flags": 14,
+            "object_id": "1ce4976551a7117781e2af82d809edce68531f0f",
+            "stage": 0
+          }
+        },
+        "entry_count": 2,
+        "exists": true,
+        "extension_bytes": 33,
+        "extensions_sha256": "5453c17f77794119810a41533c48473fe2df26859b1ef6b71e592c320a824ca3",
+        "sha256": "f1f90391947ae83851937ff816b9a1c0e56114d4af0100351e427aa9c26b7daa",
+        "version": 2
+      },
+      "index_before": {
+        "bytes": 225,
+        "entries": {
+          ".gitattributes": {
+            "cache": {
+              "ctime_ns": 794156569,
+              "ctime_s": 1796487942,
+              "dev": 65040,
+              "gid": 1000,
+              "ino": 1086218,
+              "mode": 33188,
+              "mtime_ns": 794156569,
+              "mtime_s": 1796487942,
+              "size": 27,
+              "uid": 1000
+            },
+            "cache_disk_differences": [
+              "ctime_ns",
+              "ino"
+            ],
+            "disk_stat": {
+              "ctime_ns": 814976912,
+              "ctime_s": 1796487942,
+              "dev": 65040,
+              "gid": 1000,
+              "ino": 1086244,
+              "mode": 33188,
+              "mtime_ns": 794156569,
+              "mtime_s": 1796487942,
+              "size": 27,
+              "uid": 1000
+            },
+            "extended_flags": null,
+            "flags": 14,
+            "object_id": "6bb16fa9313ef76052fe56209c8605843631d83e",
+            "stage": 0
+          },
+          "payload.danger": {
+            "cache": {
+              "ctime_ns": 794205983,
+              "ctime_s": 1796487942,
+              "dev": 65040,
+              "gid": 1000,
+              "ino": 1086226,
+              "mode": 33188,
+              "mtime_ns": 794205983,
+              "mtime_s": 1796487942,
+              "size": 17,
+              "uid": 1000
+            },
+            "cache_disk_differences": [
+              "ctime_ns",
+              "mtime_ns",
+              "ino",
+              "size"
+            ],
+            "disk_stat": {
+              "ctime_ns": 817605371,
+              "ctime_s": 1796487942,
+              "dev": 65040,
+              "gid": 1000,
+              "ino": 1086288,
+              "mode": 33188,
+              "mtime_ns": 808796905,
+              "mtime_s": 1796487942,
+              "size": 16,
+              "uid": 1000
+            },
+            "extended_flags": null,
+            "flags": 14,
+            "object_id": "1ce4976551a7117781e2af82d809edce68531f0f",
+            "stage": 0
+          }
+        },
+        "entry_count": 2,
+        "exists": true,
+        "extension_bytes": 33,
+        "extensions_sha256": "5453c17f77794119810a41533c48473fe2df26859b1ef6b71e592c320a824ca3",
+        "sha256": "f1f90391947ae83851937ff816b9a1c0e56114d4af0100351e427aa9c26b7daa",
+        "version": 2
+      },
+      "index_bytes_changed": false,
+      "optional_locks": "0",
+      "process": {
+        "GIT_OPTIONAL_LOCKS": "0",
+        "argv": [
+          "git",
+          "-C",
+          "/workspace/scratch/17834794a54a/contract-evaluation/index-probe-v1/diff-refresh-runs/05-c15/copied",
+          "-c",
+          "core.fsmonitor=false",
+          "-c",
+          "diff.autoRefreshIndex=false",
+          "diff",
+          "--no-ext-diff",
+          "--no-textconv",
+          "main"
+        ],
+        "cwd": "/workspace/scratch/17834794a54a/contract-evaluation/index-probe-v1/diff-refresh-runs/05-c15",
+        "elapsed_seconds": 0.002878586,
+        "returncode": 0,
+        "stderr": "",
+        "stderr_base64": "",
+        "stdout": "diff --git a/payload.danger b/payload.danger\nindex 1ce4976..704c502 100644\n--- a/payload.danger\n+++ b/payload.danger\n@@ -1,2 +1,2 @@\n-before\n+after\n unchanged\n",
+        "stdout_base64": "ZGlmZiAtLWdpdCBhL3BheWxvYWQuZGFuZ2VyIGIvcGF5bG9hZC5kYW5nZXIKaW5kZXggMWNlNDk3Ni4uNzA0YzUwMiAxMDA2NDQKLS0tIGEvcGF5bG9hZC5kYW5nZXIKKysrIGIvcGF5bG9hZC5kYW5nZXIKQEAgLTEsMiArMSwyIEBACi1iZWZvcmUKK2FmdGVyCiB1bmNoYW5nZWQK",
+        "timed_out": false
+      },
+      "repository_findings": []
+    }
+  ],
+  "purpose": "Git-only control motivated by index-probe-v1 observations; no candidate is executed"
+}

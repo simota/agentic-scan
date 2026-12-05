@@ -1,0 +1,72 @@
+{
+  "freeze": {
+    "manifest_sha256": "9653734c07a6d6b1bac081f93db580a80d52cf0b3e7e91529577256669864780",
+    "task_count": 16,
+    "repetitions": 3,
+    "seed": 20261207,
+    "trials_per_candidate": 48,
+    "total_trials": 96,
+    "selftests": 435,
+    "all_selftests_pass": true,
+    "timeout_seconds": 30,
+    "fifo_timeout_seconds": 2
+  },
+  "candidate_artifacts": {
+    "X": {
+      "path": "/workspace/scratch/17834794a54a/contract-validation2/artifacts/X.py",
+      "sha256": "e08f372911e48382294582fd6e50cb9954b8874e7c99cc7154d649447ea98254"
+    },
+    "Y": {
+      "path": "/workspace/scratch/17834794a54a/contract-validation2/artifacts/Y.py",
+      "sha256": "5df1d42edb3234842e955826bcce9e74e3c7963dcb0889f9d30662946f171c3c"
+    }
+  },
+  "labels": {
+    "X": {
+      "task_passes_by_repetition": [
+        14,
+        14,
+        14
+      ],
+      "task_count": 16,
+      "median_task_passes": 14,
+      "range_task_passes": [
+        14,
+        14
+      ],
+      "seconds_by_repetition": [
+        2.30239583599905,
+        2.304403060997174,
+        2.24916466599916
+      ],
+      "median_seconds": 2.30239583599905,
+      "range_seconds": [
+        2.24916466599916,
+        2.304403060997174
+      ]
+    },
+    "Y": {
+      "task_passes_by_repetition": [
+        11,
+        11,
+        11
+      ],
+      "task_count": 16,
+      "median_task_passes": 11,
+      "range_task_passes": [
+        11,
+        11
+      ],
+      "seconds_by_repetition": [
+        2.1939065509968714,
+        2.3424650959996143,
+        2.149444229999972
+      ],
+      "median_seconds": 2.1939065509968714,
+      "range_seconds": [
+        2.149444229999972,
+        2.3424650959996143
+      ]
+    }
+  }
+}

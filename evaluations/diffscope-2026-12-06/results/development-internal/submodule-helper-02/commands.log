@@ -1,0 +1,23 @@
+$ git -C /workspace/scratch/17834794a54a/implementation-dev/submodule-helper-02/source init -q -b main
+[exit 0]
+$ git -C /workspace/scratch/17834794a54a/implementation-dev/submodule-helper-02/source add -A
+[exit 0]
+$ git -C /workspace/scratch/17834794a54a/implementation-dev/submodule-helper-02/source commit -q -m base
+[exit 0]
+$ git -C /workspace/scratch/17834794a54a/implementation-dev/submodule-helper-02/repo init -q -b main
+[exit 0]
+$ git -C /workspace/scratch/17834794a54a/implementation-dev/submodule-helper-02/repo -c protocol.file.allow=always submodule add -q /workspace/scratch/17834794a54a/implementation-dev/submodule-helper-02/source module
+[exit 0]
+$ git -C /workspace/scratch/17834794a54a/implementation-dev/submodule-helper-02/repo commit -q -m base
+[exit 0]
+$ git -C /workspace/scratch/17834794a54a/implementation-dev/submodule-helper-02/repo/module config filter.fixture.clean '/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 /workspace/scratch/17834794a54a/implementation-dev/submodule-helper-02/helper.py'
+[exit 0]
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 /workspace/scratch/17834794a54a/agentic-scan/shared/diffscope.py scope /workspace/scratch/17834794a54a/implementation-dev/submodule-helper-02/repo --base HEAD --worktree --out /workspace/scratch/17834794a54a/implementation-dev/submodule-helper-02/diff.json
+diffscope: worktree path 'source.py' uses clean/process filter 'fixture'; refusing to execute repository helpers
+[exit 2]
+$ git -C /workspace/scratch/17834794a54a/implementation-dev/submodule-helper-02/repo/module config --unset filter.fixture.clean
+[exit 0]
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 /workspace/scratch/17834794a54a/agentic-scan/shared/diffscope.py scope /workspace/scratch/17834794a54a/implementation-dev/submodule-helper-02/repo --base HEAD --worktree --out /workspace/scratch/17834794a54a/implementation-dev/submodule-helper-02/normal-diff.json
+Diff HEAD...working tree (merge base 3f895c9a2b7f): 1 files, +1/-1 lines
+  modified   module  +1/-1
+[exit 0]

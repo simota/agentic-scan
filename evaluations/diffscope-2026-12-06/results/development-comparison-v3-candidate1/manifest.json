@@ -1,0 +1,42 @@
+{
+  "seed": 20261206,
+  "repeats": 3,
+  "order": [
+    [
+      "B",
+      3
+    ],
+    [
+      "A",
+      2
+    ],
+    [
+      "B",
+      1
+    ],
+    [
+      "A",
+      3
+    ],
+    [
+      "A",
+      1
+    ],
+    [
+      "B",
+      2
+    ]
+  ],
+  "evaluator_sha256": "56949e6c3e57a74b94c63a6f7602e083e8e73efa614f4d42da1b7a4bae759263",
+  "expectations_sha256": "ec4670b64a5701c7784c9ba8d087d1ca0eaaf43176ec8b21af0020a2b53dafd1",
+  "scripts": {
+    "A": {
+      "path": "/workspace/scratch/17834794a54a/evaluation-work/anonymous-inputs/p17/scope.py",
+      "sha256": "5df1d42edb3234842e955826bcce9e74e3c7963dcb0889f9d30662946f171c3c"
+    },
+    "B": {
+      "path": "/workspace/scratch/17834794a54a/evaluation-work/anonymous-inputs/r42/scope.py",
+      "sha256": "e5a5729701eeb7f07903ffbe65aa0f64c58804b0bd637567db6dc132145dc2a1"
+    }
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "candidate_local_commit": "4e5073c505ae4a8f99b3a241ccb9f0d3782706d5",
+  "candidate_tree": "c5f6536b156b88425f0c4f2acad7805a81db367f",
+  "candidate_script_sha256": "e08f372911e48382294582fd6e50cb9954b8874e7c99cc7154d649447ea98254",
+  "script_bytes": 43207,
+  "frozen_at_utc": "2026-12-05T16:57:07.909958+00:00",
+  "baseline_commit": "e2c07bc40d0d4370cc0b0d5aeb785418f2d631f5",
+  "registration_remote_commit": "1d4f75acf5ec6cf5834d98383df6f86955a23b28",
+  "independent_evaluator_manifest_sha256": "9653734c07a6d6b1bac081f93db580a80d52cf0b3e7e91529577256669864780",
+  "candidate_number": 2,
+  "candidate_limit": 2,
+  "heldout_tasks_not_read_before_freeze": true,
+  "names_descriptions_SKILL_md_changed": false,
+  "adoption_status": "not_adopted_pending_evaluation_and_llm_requirements",
+  "component_sha256": {
+    "shared/diffscope.py": "e08f372911e48382294582fd6e50cb9954b8874e7c99cc7154d649447ea98254",
+    "tests/test_diffscope_contract.py": "cdb08ef0bf25ed38d1f2536854e9ac4d6122dedd3cad355ad7eac9a454156e96",
+    "tests/test_diffscope_distribution.py": "0ab05631f42fb84666040abd1b126005a2302dff88c2adc3e257e857a2360f39",
+    "scripts/sync_diffscope.py": "956886fac7dcf6c005073e5cf65f4449f1397c895568d173fb110a4126495ead",
+    "Makefile": "4f5f063829f481d56e336f131262de3690166d7eb1d73e7188b0dd34d52a17b3",
+    "README.md": "54317e466cb5616ecfdd897821a38d7afccebf9279fce8df9e5f3e1ded839d89"
+  },
+  "candidate_remote_commit": "7afd6953a59b805efaacadc727e9c6bbadca560d",
+  "remote_tree_matches_frozen_local_tree": true,
+  "payload_manifest_sha256": "3827b39f9f73fe92501b37216834509ef1595130485b0d8207c5f59d64f6cfd9"
+}

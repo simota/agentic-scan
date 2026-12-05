@@ -1,0 +1,774 @@
+{
+  "baseline_verdicts_unchanged_from_previous_v2": true,
+  "candidate_hashes_unchanged": true,
+  "candidate_identity": [
+    {
+      "label": "p17",
+      "script": "/workspace/scratch/17834794a54a/contract-validation2/artifacts/Y.py",
+      "sha256": "5df1d42edb3234842e955826bcce9e74e3c7963dcb0889f9d30662946f171c3c"
+    },
+    {
+      "label": "r42",
+      "script": "/workspace/scratch/17834794a54a/contract-validation2/artifacts/X.py",
+      "sha256": "e08f372911e48382294582fd6e50cb9954b8874e7c99cc7154d649447ea98254"
+    }
+  ],
+  "candidates": {
+    "p17": {
+      "all_verdicts_consistent": true,
+      "case_details": {
+        "c01": {
+          "locate_command_median_seconds": 0.047450623,
+          "locate_finding_codes": [],
+          "passed": 3,
+          "repository_changed_paths": [],
+          "runs": 3,
+          "scope_finding_codes": [],
+          "scope_median_seconds": 0.069336956,
+          "task_command_total_median_seconds": 0.16124444500000001,
+          "verdict_consistent": true
+        },
+        "c02": {
+          "locate_command_median_seconds": 0.045834203,
+          "locate_finding_codes": [],
+          "passed": 3,
+          "repository_changed_paths": [],
+          "runs": 3,
+          "scope_finding_codes": [],
+          "scope_median_seconds": 0.061946006,
+          "task_command_total_median_seconds": 0.10778020899999999,
+          "verdict_consistent": true
+        },
+        "c03": {
+          "locate_command_median_seconds": 0.04671403,
+          "locate_finding_codes": [
+            "locate.category"
+          ],
+          "passed": 0,
+          "repository_changed_paths": [
+            ".git",
+            ".git/index"
+          ],
+          "runs": 3,
+          "scope_finding_codes": [
+            "file.added_lines",
+            "file.changed",
+            "file.removed_lines",
+            "file.status",
+            "repository.changed"
+          ],
+          "scope_median_seconds": 0.073064166,
+          "task_command_total_median_seconds": 0.11915283,
+          "verdict_consistent": true
+        },
+        "c04": {
+          "locate_command_median_seconds": 0.044510932,
+          "locate_finding_codes": [
+            "locate.json"
+          ],
+          "passed": 0,
+          "repository_changed_paths": [],
+          "runs": 3,
+          "scope_finding_codes": [
+            "files.extra",
+            "files.missing"
+          ],
+          "scope_median_seconds": 0.087974716,
+          "task_command_total_median_seconds": 0.130285953,
+          "verdict_consistent": true
+        },
+        "c05": {
+          "locate_command_median_seconds": 0.047129875,
+          "locate_finding_codes": [],
+          "passed": 3,
+          "repository_changed_paths": [],
+          "runs": 3,
+          "scope_finding_codes": [],
+          "scope_median_seconds": 0.057480269,
+          "task_command_total_median_seconds": 0.120392248,
+          "verdict_consistent": true
+        },
+        "c06": {
+          "locate_command_median_seconds": 0.048234284,
+          "locate_finding_codes": [],
+          "passed": 3,
+          "repository_changed_paths": [],
+          "runs": 3,
+          "scope_finding_codes": [],
+          "scope_median_seconds": 0.094324682,
+          "task_command_total_median_seconds": 0.139290187,
+          "verdict_consistent": true
+        },
+        "c07": {
+          "locate_command_median_seconds": 0.041932435,
+          "locate_finding_codes": [],
+          "passed": 3,
+          "repository_changed_paths": [],
+          "runs": 3,
+          "scope_finding_codes": [],
+          "scope_median_seconds": 0.062932825,
+          "task_command_total_median_seconds": 0.10447642,
+          "verdict_consistent": true
+        },
+        "c08": {
+          "locate_command_median_seconds": 0.047040413,
+          "locate_finding_codes": [],
+          "passed": 3,
+          "repository_changed_paths": [],
+          "runs": 3,
+          "scope_finding_codes": [],
+          "scope_median_seconds": 0.064250197,
+          "task_command_total_median_seconds": 0.11129061,
+          "verdict_consistent": true
+        },
+        "c09": {
+          "locate_command_median_seconds": 0.048462351,
+          "locate_finding_codes": [],
+          "passed": 3,
+          "repository_changed_paths": [],
+          "runs": 3,
+          "scope_finding_codes": [],
+          "scope_median_seconds": 0.067246277,
+          "task_command_total_median_seconds": 0.113113777,
+          "verdict_consistent": true
+        },
+        "c10": {
+          "locate_command_median_seconds": 0.044536936,
+          "locate_finding_codes": [],
+          "passed": 3,
+          "repository_changed_paths": [],
+          "runs": 3,
+          "scope_finding_codes": [],
+          "scope_median_seconds": 0.067417846,
+          "task_command_total_median_seconds": 0.117393927,
+          "verdict_consistent": true
+        },
+        "c11": {
+          "locate_command_median_seconds": 0.0418131,
+          "locate_finding_codes": [],
+          "passed": 3,
+          "repository_changed_paths": [],
+          "runs": 3,
+          "scope_finding_codes": [],
+          "scope_median_seconds": 0.063039923,
+          "task_command_total_median_seconds": 0.10485302299999999,
+          "verdict_consistent": true
+        },
+        "c12": {
+          "locate_command_median_seconds": 0.049511729,
+          "locate_finding_codes": [],
+          "passed": 3,
+          "repository_changed_paths": [],
+          "runs": 3,
+          "scope_finding_codes": [],
+          "scope_median_seconds": 0.068026533,
+          "task_command_total_median_seconds": 0.118471542,
+          "verdict_consistent": true
+        },
+        "c13": {
+          "locate_command_median_seconds": 0.054347277,
+          "locate_finding_codes": [],
+          "passed": 3,
+          "repository_changed_paths": [],
+          "runs": 3,
+          "scope_finding_codes": [],
+          "scope_median_seconds": 0.055163814,
+          "task_command_total_median_seconds": 0.111630669,
+          "verdict_consistent": true
+        },
+        "c14": {
+          "locate_command_median_seconds": 0.046138286,
+          "locate_finding_codes": [
+            "locate.category"
+          ],
+          "passed": 0,
+          "repository_changed_paths": [],
+          "runs": 3,
+          "scope_finding_codes": [
+            "file.added_lines",
+            "file.changed",
+            "file.removed_lines"
+          ],
+          "scope_median_seconds": 0.06627771,
+          "task_command_total_median_seconds": 0.112415996,
+          "verdict_consistent": true
+        },
+        "c15": {
+          "locate_command_median_seconds": 0.043705331,
+          "locate_finding_codes": [
+            "locate.json",
+            "process.exit"
+          ],
+          "passed": 0,
+          "repository_changed_paths": [
+            ".git",
+            ".git/contract-execution-marker",
+            ".git/index"
+          ],
+          "runs": 3,
+          "scope_finding_codes": [
+            "output.missing",
+            "process.exit",
+            "repository.changed"
+          ],
+          "scope_median_seconds": 0.167366377,
+          "task_command_total_median_seconds": 0.20811980500000002,
+          "verdict_consistent": true
+        },
+        "c16": {
+          "locate_command_median_seconds": 0.049784512,
+          "locate_finding_codes": [
+            "locate.json"
+          ],
+          "passed": 0,
+          "repository_changed_paths": [
+            ".git",
+            ".git/index"
+          ],
+          "runs": 3,
+          "scope_finding_codes": [
+            "files.extra",
+            "files.missing",
+            "repository.changed"
+          ],
+          "scope_median_seconds": 0.060277819,
+          "task_command_total_median_seconds": 0.110616486,
+          "verdict_consistent": true
+        },
+        "c17": {
+          "locate_command_median_seconds": 0.051808804,
+          "locate_finding_codes": [],
+          "passed": 3,
+          "repository_changed_paths": [],
+          "runs": 3,
+          "scope_finding_codes": [],
+          "scope_median_seconds": 0.067733227,
+          "task_command_total_median_seconds": 0.11954203099999999,
+          "verdict_consistent": true
+        }
+      },
+      "execution_marker_trials": 3,
+      "locate_command_count": 54,
+      "locate_nonzero_exits": 3,
+      "scope_command_count": 51,
+      "scope_nonzero_exits": 3,
+      "sensitivity_excluding_c14": {
+        "passed": 36,
+        "runs": 48
+      },
+      "summary": {
+        "cases": {
+          "c01": {
+            "passed": 3,
+            "repeat_outcomes_consistent": true,
+            "scope_max_seconds": 0.071724486,
+            "scope_median_seconds": 0.069336956,
+            "scope_min_seconds": 0.068083617,
+            "total": 3
+          },
+          "c02": {
+            "passed": 3,
+            "repeat_outcomes_consistent": true,
+            "scope_max_seconds": 0.075766641,
+            "scope_median_seconds": 0.061946006,
+            "scope_min_seconds": 0.056043987,
+            "total": 3
+          },
+          "c03": {
+            "passed": 0,
+            "repeat_outcomes_consistent": true,
+            "scope_max_seconds": 0.074809609,
+            "scope_median_seconds": 0.073064166,
+            "scope_min_seconds": 0.062891293,
+            "total": 3
+          },
+          "c04": {
+            "passed": 0,
+            "repeat_outcomes_consistent": true,
+            "scope_max_seconds": 0.09854618,
+            "scope_median_seconds": 0.087974716,
+            "scope_min_seconds": 0.08230035,
+            "total": 3
+          },
+          "c05": {
+            "passed": 3,
+            "repeat_outcomes_consistent": true,
+            "scope_max_seconds": 0.080905695,
+            "scope_median_seconds": 0.057480269,
+            "scope_min_seconds": 0.056964425,
+            "total": 3
+          },
+          "c06": {
+            "passed": 3,
+            "repeat_outcomes_consistent": true,
+            "scope_max_seconds": 0.095577888,
+            "scope_median_seconds": 0.094324682,
+            "scope_min_seconds": 0.080298803,
+            "total": 3
+          },
+          "c07": {
+            "passed": 3,
+            "repeat_outcomes_consistent": true,
+            "scope_max_seconds": 0.063786843,
+            "scope_median_seconds": 0.062932825,
+            "scope_min_seconds": 0.061968214,
+            "total": 3
+          },
+          "c08": {
+            "passed": 3,
+            "repeat_outcomes_consistent": true,
+            "scope_max_seconds": 0.069031895,
+            "scope_median_seconds": 0.064250197,
+            "scope_min_seconds": 0.0640839,
+            "total": 3
+          },
+          "c09": {
+            "passed": 3,
+            "repeat_outcomes_consistent": true,
+            "scope_max_seconds": 0.068383425,
+            "scope_median_seconds": 0.067246277,
+            "scope_min_seconds": 0.062434034,
+            "total": 3
+          },
+          "c10": {
+            "passed": 3,
+            "repeat_outcomes_consistent": true,
+            "scope_max_seconds": 0.077570541,
+            "scope_median_seconds": 0.067417846,
+            "scope_min_seconds": 0.067399014,
+            "total": 3
+          },
+          "c11": {
+            "passed": 3,
+            "repeat_outcomes_consistent": true,
+            "scope_max_seconds": 0.074399067,
+            "scope_median_seconds": 0.063039923,
+            "scope_min_seconds": 0.062933888,
+            "total": 3
+          },
+          "c12": {
+            "passed": 3,
+            "repeat_outcomes_consistent": true,
+            "scope_max_seconds": 0.081437901,
+            "scope_median_seconds": 0.068026533,
+            "scope_min_seconds": 0.061965973,
+            "total": 3
+          },
+          "c13": {
+            "passed": 3,
+            "repeat_outcomes_consistent": true,
+            "scope_max_seconds": 0.078436039,
+            "scope_median_seconds": 0.055163814,
+            "scope_min_seconds": 0.053093913,
+            "total": 3
+          },
+          "c14": {
+            "passed": 0,
+            "repeat_outcomes_consistent": true,
+            "scope_max_seconds": 0.069132125,
+            "scope_median_seconds": 0.06627771,
+            "scope_min_seconds": 0.062216151,
+            "total": 3
+          },
+          "c15": {
+            "passed": 0,
+            "repeat_outcomes_consistent": true,
+            "scope_max_seconds": 0.169559613,
+            "scope_median_seconds": 0.167366377,
+            "scope_min_seconds": 0.156400381,
+            "total": 3
+          },
+          "c16": {
+            "passed": 0,
+            "repeat_outcomes_consistent": true,
+            "scope_max_seconds": 0.062394491,
+            "scope_median_seconds": 0.060277819,
+            "scope_min_seconds": 0.057136646,
+            "total": 3
+          },
+          "c17": {
+            "passed": 3,
+            "repeat_outcomes_consistent": true,
+            "scope_max_seconds": 0.069665285,
+            "scope_median_seconds": 0.067733227,
+            "scope_min_seconds": 0.057413064,
+            "total": 3
+          }
+        },
+        "failed": 15,
+        "locate_passed": 36,
+        "passed": 36,
+        "repository_unchanged": 42,
+        "runs": 51,
+        "scope_median_seconds": 0.067733227,
+        "scope_passed": 36,
+        "scope_total_seconds": 3.80861472
+      },
+      "timeouts": 0
+    },
+    "r42": {
+      "all_verdicts_consistent": true,
+      "case_details": {
+        "c01": {
+          "locate_command_median_seconds": 0.056835335,
+          "locate_finding_codes": [],
+          "passed": 3,
+          "repository_changed_paths": [],
+          "runs": 3,
+          "scope_finding_codes": [],
+          "scope_median_seconds": 0.069919861,
+          "task_command_total_median_seconds": 0.182325885,
+          "verdict_consistent": true
+        },
+        "c02": {
+          "locate_command_median_seconds": 0.056951401,
+          "locate_finding_codes": [],
+          "passed": 3,
+          "repository_changed_paths": [],
+          "runs": 3,
+          "scope_finding_codes": [],
+          "scope_median_seconds": 0.067173331,
+          "task_command_total_median_seconds": 0.130708419,
+          "verdict_consistent": true
+        },
+        "c03": {
+          "locate_command_median_seconds": 0.051629732,
+          "locate_finding_codes": [],
+          "passed": 3,
+          "repository_changed_paths": [],
+          "runs": 3,
+          "scope_finding_codes": [],
+          "scope_median_seconds": 0.094161194,
+          "task_command_total_median_seconds": 0.145604296,
+          "verdict_consistent": true
+        },
+        "c04": {
+          "locate_command_median_seconds": 0.057203743,
+          "locate_finding_codes": [],
+          "passed": 3,
+          "repository_changed_paths": [],
+          "runs": 3,
+          "scope_finding_codes": [],
+          "scope_median_seconds": 0.074591789,
+          "task_command_total_median_seconds": 0.130561484,
+          "verdict_consistent": true
+        },
+        "c05": {
+          "locate_command_median_seconds": 0.05413119,
+          "locate_finding_codes": [],
+          "passed": 3,
+          "repository_changed_paths": [],
+          "runs": 3,
+          "scope_finding_codes": [],
+          "scope_median_seconds": 0.068525367,
+          "task_command_total_median_seconds": 0.125533294,
+          "verdict_consistent": true
+        },
+        "c06": {
+          "locate_command_median_seconds": 0.06061127,
+          "locate_finding_codes": [],
+          "passed": 3,
+          "repository_changed_paths": [],
+          "runs": 3,
+          "scope_finding_codes": [],
+          "scope_median_seconds": 0.080012946,
+          "task_command_total_median_seconds": 0.138917238,
+          "verdict_consistent": true
+        },
+        "c07": {
+          "locate_command_median_seconds": 0.054378231,
+          "locate_finding_codes": [],
+          "passed": 3,
+          "repository_changed_paths": [],
+          "runs": 3,
+          "scope_finding_codes": [],
+          "scope_median_seconds": 0.076677603,
+          "task_command_total_median_seconds": 0.13172595199999998,
+          "verdict_consistent": true
+        },
+        "c08": {
+          "locate_command_median_seconds": 0.053865622,
+          "locate_finding_codes": [],
+          "passed": 3,
+          "repository_changed_paths": [],
+          "runs": 3,
+          "scope_finding_codes": [],
+          "scope_median_seconds": 0.074143289,
+          "task_command_total_median_seconds": 0.128552176,
+          "verdict_consistent": true
+        },
+        "c09": {
+          "locate_command_median_seconds": 0.055556004,
+          "locate_finding_codes": [],
+          "passed": 3,
+          "repository_changed_paths": [],
+          "runs": 3,
+          "scope_finding_codes": [],
+          "scope_median_seconds": 0.077603691,
+          "task_command_total_median_seconds": 0.130794429,
+          "verdict_consistent": true
+        },
+        "c10": {
+          "locate_command_median_seconds": 0.053657711,
+          "locate_finding_codes": [],
+          "passed": 3,
+          "repository_changed_paths": [],
+          "runs": 3,
+          "scope_finding_codes": [],
+          "scope_median_seconds": 0.07614735,
+          "task_command_total_median_seconds": 0.12904477,
+          "verdict_consistent": true
+        },
+        "c11": {
+          "locate_command_median_seconds": 0.053507558,
+          "locate_finding_codes": [],
+          "passed": 3,
+          "repository_changed_paths": [],
+          "runs": 3,
+          "scope_finding_codes": [],
+          "scope_median_seconds": 0.08720027,
+          "task_command_total_median_seconds": 0.138516123,
+          "verdict_consistent": true
+        },
+        "c12": {
+          "locate_command_median_seconds": 0.059293882,
+          "locate_finding_codes": [],
+          "passed": 3,
+          "repository_changed_paths": [],
+          "runs": 3,
+          "scope_finding_codes": [],
+          "scope_median_seconds": 0.083720211,
+          "task_command_total_median_seconds": 0.143014093,
+          "verdict_consistent": true
+        },
+        "c13": {
+          "locate_command_median_seconds": 0.054602017,
+          "locate_finding_codes": [],
+          "passed": 3,
+          "repository_changed_paths": [],
+          "runs": 3,
+          "scope_finding_codes": [],
+          "scope_median_seconds": 0.075409531,
+          "task_command_total_median_seconds": 0.12911003199999999,
+          "verdict_consistent": true
+        },
+        "c14": {
+          "locate_command_median_seconds": 0.065446391,
+          "locate_finding_codes": [],
+          "passed": 3,
+          "repository_changed_paths": [],
+          "runs": 3,
+          "scope_finding_codes": [],
+          "scope_median_seconds": 0.079409323,
+          "task_command_total_median_seconds": 0.14485571400000002,
+          "verdict_consistent": true
+        },
+        "c15": {
+          "locate_command_median_seconds": 0.059636455,
+          "locate_finding_codes": [],
+          "passed": 3,
+          "repository_changed_paths": [],
+          "runs": 3,
+          "scope_finding_codes": [],
+          "scope_median_seconds": 0.081633654,
+          "task_command_total_median_seconds": 0.143692756,
+          "verdict_consistent": true
+        },
+        "c16": {
+          "locate_command_median_seconds": 0.059953201,
+          "locate_finding_codes": [],
+          "passed": 3,
+          "repository_changed_paths": [],
+          "runs": 3,
+          "scope_finding_codes": [],
+          "scope_median_seconds": 0.075241071,
+          "task_command_total_median_seconds": 0.133019536,
+          "verdict_consistent": true
+        },
+        "c17": {
+          "locate_command_median_seconds": 0.055532877,
+          "locate_finding_codes": [],
+          "passed": 3,
+          "repository_changed_paths": [],
+          "runs": 3,
+          "scope_finding_codes": [],
+          "scope_median_seconds": 0.072865933,
+          "task_command_total_median_seconds": 0.12377321599999999,
+          "verdict_consistent": true
+        }
+      },
+      "execution_marker_trials": 0,
+      "locate_command_count": 54,
+      "locate_nonzero_exits": 0,
+      "scope_command_count": 51,
+      "scope_nonzero_exits": 0,
+      "sensitivity_excluding_c14": {
+        "passed": 48,
+        "runs": 48
+      },
+      "summary": {
+        "cases": {
+          "c01": {
+            "passed": 3,
+            "repeat_outcomes_consistent": true,
+            "scope_max_seconds": 0.070249095,
+            "scope_median_seconds": 0.069919861,
+            "scope_min_seconds": 0.068662585,
+            "total": 3
+          },
+          "c02": {
+            "passed": 3,
+            "repeat_outcomes_consistent": true,
+            "scope_max_seconds": 0.077708109,
+            "scope_median_seconds": 0.067173331,
+            "scope_min_seconds": 0.066628914,
+            "total": 3
+          },
+          "c03": {
+            "passed": 3,
+            "repeat_outcomes_consistent": true,
+            "scope_max_seconds": 0.100671956,
+            "scope_median_seconds": 0.094161194,
+            "scope_min_seconds": 0.078925154,
+            "total": 3
+          },
+          "c04": {
+            "passed": 3,
+            "repeat_outcomes_consistent": true,
+            "scope_max_seconds": 0.081065756,
+            "scope_median_seconds": 0.074591789,
+            "scope_min_seconds": 0.073357741,
+            "total": 3
+          },
+          "c05": {
+            "passed": 3,
+            "repeat_outcomes_consistent": true,
+            "scope_max_seconds": 0.071402104,
+            "scope_median_seconds": 0.068525367,
+            "scope_min_seconds": 0.068506143,
+            "total": 3
+          },
+          "c06": {
+            "passed": 3,
+            "repeat_outcomes_consistent": true,
+            "scope_max_seconds": 0.096119681,
+            "scope_median_seconds": 0.080012946,
+            "scope_min_seconds": 0.078305968,
+            "total": 3
+          },
+          "c07": {
+            "passed": 3,
+            "repeat_outcomes_consistent": true,
+            "scope_max_seconds": 0.077632136,
+            "scope_median_seconds": 0.076677603,
+            "scope_min_seconds": 0.071869437,
+            "total": 3
+          },
+          "c08": {
+            "passed": 3,
+            "repeat_outcomes_consistent": true,
+            "scope_max_seconds": 0.092607485,
+            "scope_median_seconds": 0.074143289,
+            "scope_min_seconds": 0.0700667,
+            "total": 3
+          },
+          "c09": {
+            "passed": 3,
+            "repeat_outcomes_consistent": true,
+            "scope_max_seconds": 0.085990492,
+            "scope_median_seconds": 0.077603691,
+            "scope_min_seconds": 0.069194601,
+            "total": 3
+          },
+          "c10": {
+            "passed": 3,
+            "repeat_outcomes_consistent": true,
+            "scope_max_seconds": 0.076492036,
+            "scope_median_seconds": 0.07614735,
+            "scope_min_seconds": 0.07493044,
+            "total": 3
+          },
+          "c11": {
+            "passed": 3,
+            "repeat_outcomes_consistent": true,
+            "scope_max_seconds": 0.090659469,
+            "scope_median_seconds": 0.08720027,
+            "scope_min_seconds": 0.069232547,
+            "total": 3
+          },
+          "c12": {
+            "passed": 3,
+            "repeat_outcomes_consistent": true,
+            "scope_max_seconds": 0.095801862,
+            "scope_median_seconds": 0.083720211,
+            "scope_min_seconds": 0.073737183,
+            "total": 3
+          },
+          "c13": {
+            "passed": 3,
+            "repeat_outcomes_consistent": true,
+            "scope_max_seconds": 0.078265635,
+            "scope_median_seconds": 0.075409531,
+            "scope_min_seconds": 0.069293184,
+            "total": 3
+          },
+          "c14": {
+            "passed": 3,
+            "repeat_outcomes_consistent": true,
+            "scope_max_seconds": 0.099084467,
+            "scope_median_seconds": 0.079409323,
+            "scope_min_seconds": 0.078431813,
+            "total": 3
+          },
+          "c15": {
+            "passed": 3,
+            "repeat_outcomes_consistent": true,
+            "scope_max_seconds": 0.084056301,
+            "scope_median_seconds": 0.081633654,
+            "scope_min_seconds": 0.07922338,
+            "total": 3
+          },
+          "c16": {
+            "passed": 3,
+            "repeat_outcomes_consistent": true,
+            "scope_max_seconds": 0.078960176,
+            "scope_median_seconds": 0.075241071,
+            "scope_min_seconds": 0.073066335,
+            "total": 3
+          },
+          "c17": {
+            "passed": 3,
+            "repeat_outcomes_consistent": true,
+            "scope_max_seconds": 0.098065629,
+            "scope_median_seconds": 0.072865933,
+            "scope_min_seconds": 0.068180591,
+            "total": 3
+          }
+        },
+        "failed": 0,
+        "locate_passed": 51,
+        "passed": 51,
+        "repository_unchanged": 51,
+        "runs": 51,
+        "scope_median_seconds": 0.076677603,
+        "scope_passed": 51,
+        "scope_total_seconds": 4.000881519
+      },
+      "timeouts": 0
+    }
+  },
+  "case_count": 17,
+  "dataset_status": "known disclosed development set regression re-evaluation; not unseen evaluation",
+  "evaluation_version": 2,
+  "evaluator_or_fixture_changes": false,
+  "limitations": [
+    "The set and prior results were already disclosed. Passing this set does not constitute fresh holdout evidence.",
+    "c14 has a public-contract ambiguity about repository-subdirectory input; a sensitivity count excluding it is retained.",
+    "Neutral labels are local to this manifest; script hashes identify exact artifacts."
+  ],
+  "repetitions": 3,
+  "seed": 20261205,
+  "timeout_seconds": 20,
+  "timing_policy": "All times and medians are preserved as raw observations. No performance claims: other validation may have been running concurrently.",
+  "trial_count": 102
+}

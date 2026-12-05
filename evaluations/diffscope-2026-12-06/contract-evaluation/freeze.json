@@ -1,0 +1,16 @@
+{
+  "assets": {
+    "README.private.md": "20dc1c1e26277d1f0e0d427405e4723b0a13a62641984bc75226c437adcf93fd",
+    "evaluation.py": "584eaf3246f0289e56cc531d13e0a27edc5fed7d585823c7598347cbcc215dda",
+    "public_contract.json": "075d2aaefd6c8f10068b6d0b6bc126b1b084cf06218c9a366bdf787d6ef0775a",
+    "selfcheck.json": "f4a6fea04163404768b67eb06c2819f5ac7dd95edee3bdfa9daead79f867ffd8",
+    "test_evaluator.py": "ad2ccf3419c9baf269a38de380440d06636226421f648819add48bb21ad0975a"
+  },
+  "environment": {
+    "git": "git version 2.56.1",
+    "python": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]"
+  },
+  "evaluation_asset_version": 1,
+  "frozen_at_utc": "2026-12-05T15:59:33.925214+00:00",
+  "frozen_without_candidate_access": true
+}

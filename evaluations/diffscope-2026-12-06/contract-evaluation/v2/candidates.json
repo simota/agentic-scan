@@ -1,0 +1,15 @@
+{
+  "freeze_authorized": true,
+  "candidates": [
+    {
+      "label": "p17",
+      "script": "/workspace/scratch/17834794a54a/evaluation-work/anonymous-inputs/p17/scope.py",
+      "sha256": "5df1d42edb3234842e955826bcce9e74e3c7963dcb0889f9d30662946f171c3c"
+    },
+    {
+      "label": "r42",
+      "script": "/workspace/scratch/17834794a54a/evaluation-work/anonymous-inputs/r42/scope.py",
+      "sha256": "e5a5729701eeb7f07903ffbe65aa0f64c58804b0bd637567db6dc132145dc2a1"
+    }
+  ]
+}

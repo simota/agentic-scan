@@ -1,0 +1,45 @@
+test_boolean_is_not_a_line_count_or_version (__main__.EvaluatorChecks.test_boolean_is_not_a_line_count_or_version) ... ok
+test_command_capture_preserves_bytes_exit_and_timing (__main__.EvaluatorChecks.test_command_capture_preserves_bytes_exit_and_timing) ... ok
+test_command_timeout_is_detected (__main__.EvaluatorChecks.test_command_timeout_is_detected) ... ok
+test_duplicate_file_is_rejected (__main__.EvaluatorChecks.test_duplicate_file_is_rejected) ... ok
+test_end_to_end_runner_accepts_known_good_probe (__main__.EvaluatorChecks.test_end_to_end_runner_accepts_known_good_probe) ... ok
+test_end_to_end_runner_rejects_known_bad_probe (__main__.EvaluatorChecks.test_end_to_end_runner_rejects_known_bad_probe) ... ok
+test_end_to_end_runner_rejects_repository_mutation (__main__.EvaluatorChecks.test_end_to_end_runner_rejects_repository_mutation) ... ok
+test_equivalent_split_ranges_are_accepted (__main__.EvaluatorChecks.test_equivalent_split_ranges_are_accepted) ... ok
+test_escaped_filename_is_not_the_same_filename (__main__.EvaluatorChecks.test_escaped_filename_is_not_the_same_filename) ... ok
+test_every_known_good_document_is_accepted (__main__.EvaluatorChecks.test_every_known_good_document_is_accepted) ... ok
+test_extra_file_is_rejected (__main__.EvaluatorChecks.test_extra_file_is_rejected) ... ok
+test_fixture_contents_independently_agree_with_line_expectations (__main__.EvaluatorChecks.test_fixture_contents_independently_agree_with_line_expectations) ... ok
+test_fixture_git_statuses_for_committed_cases (__main__.EvaluatorChecks.test_fixture_git_statuses_for_committed_cases) ... ok
+test_fixture_setup_never_runs_repository_traps (__main__.EvaluatorChecks.test_fixture_setup_never_runs_repository_traps) ... ok
+test_hash_mismatch_is_rejected (__main__.EvaluatorChecks.test_hash_mismatch_is_rejected) ... ok
+test_implicit_pathspec_filter_is_rejected (__main__.EvaluatorChecks.test_implicit_pathspec_filter_is_rejected) ... ok
+test_incorrect_totals_are_rejected (__main__.EvaluatorChecks.test_incorrect_totals_are_rejected) ... ok
+test_invalid_range_types_are_rejected (__main__.EvaluatorChecks.test_invalid_range_types_are_rejected) ... ok
+test_invalid_status_data_is_reported_without_crashing (__main__.EvaluatorChecks.test_invalid_status_data_is_reported_without_crashing) ... ok
+test_locate_wrong_category_and_missing_query_are_rejected (__main__.EvaluatorChecks.test_locate_wrong_category_and_missing_query_are_rejected) ... ok
+test_missing_file_is_rejected (__main__.EvaluatorChecks.test_missing_file_is_rejected) ... ok
+test_missing_repository_is_reported_as_mutation (__main__.EvaluatorChecks.test_missing_repository_is_reported_as_mutation) ... ok
+test_missing_top_field_is_rejected (__main__.EvaluatorChecks.test_missing_top_field_is_rejected) ... ok
+test_rename_requires_exact_old_path (__main__.EvaluatorChecks.test_rename_requires_exact_old_path) ... ok
+test_repository_snapshot_detects_file_and_index_changes (__main__.EvaluatorChecks.test_repository_snapshot_detects_file_and_index_changes) ... ok
+test_runner_produces_three_frozen_repetitions_and_reproducible_order (__main__.EvaluatorChecks.test_runner_produces_three_frozen_repetitions_and_reproducible_order) ... ok
+test_scope_must_be_human_text (__main__.EvaluatorChecks.test_scope_must_be_human_text) ... ok
+test_strict_json_rejects_duplicates_nonfinite_and_invalid_encoding (__main__.EvaluatorChecks.test_strict_json_rejects_duplicates_nonfinite_and_invalid_encoding) ... ok
+test_strict_json_roundtrips_surrogate_filenames (__main__.EvaluatorChecks.test_strict_json_roundtrips_surrogate_filenames) ... ok
+test_unauthorized_manifest_is_rejected_before_candidate_access (__main__.EvaluatorChecks.test_unauthorized_manifest_is_rejected_before_candidate_access) ... ok
+test_undocumented_anchor_conventions_are_not_invented (__main__.EvaluatorChecks.test_undocumented_anchor_conventions_are_not_invented) ... ok
+test_v2_commit_mode_null_head_commit_is_rejected (__main__.EvaluatorChecks.test_v2_commit_mode_null_head_commit_is_rejected) ... ok
+test_v2_worktree_head_commit_key_is_still_required (__main__.EvaluatorChecks.test_v2_worktree_head_commit_key_is_still_required) ... ok
+test_v2_worktree_null_head_commit_is_accepted (__main__.EvaluatorChecks.test_v2_worktree_null_head_commit_is_accepted) ... ok
+test_wrong_counts_are_rejected_even_if_totals_match_them (__main__.EvaluatorChecks.test_wrong_counts_are_rejected_even_if_totals_match_them) ... ok
+test_wrong_head_is_rejected (__main__.EvaluatorChecks.test_wrong_head_is_rejected) ... ok
+test_wrong_line_range_is_rejected (__main__.EvaluatorChecks.test_wrong_line_range_is_rejected) ... ok
+test_wrong_merge_base_is_rejected (__main__.EvaluatorChecks.test_wrong_merge_base_is_rejected) ... ok
+test_wrong_status_binary_and_old_path_are_rejected (__main__.EvaluatorChecks.test_wrong_status_binary_and_old_path_are_rejected) ... ok
+test_wrong_worktree_mode_is_rejected (__main__.EvaluatorChecks.test_wrong_worktree_mode_is_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 40 tests in 4.154s
+
+OK

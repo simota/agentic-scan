@@ -1,0 +1,582 @@
+{
+  "seed": 20261207,
+  "repetitions": 3,
+  "entries": [
+    {
+      "candidate": "Y",
+      "repetition": 1,
+      "task": "C07",
+      "order": 1
+    },
+    {
+      "candidate": "X",
+      "repetition": 1,
+      "task": "C10",
+      "order": 2
+    },
+    {
+      "candidate": "Y",
+      "repetition": 2,
+      "task": "C07",
+      "order": 3
+    },
+    {
+      "candidate": "Y",
+      "repetition": 2,
+      "task": "C03",
+      "order": 4
+    },
+    {
+      "candidate": "X",
+      "repetition": 2,
+      "task": "C12",
+      "order": 5
+    },
+    {
+      "candidate": "Y",
+      "repetition": 1,
+      "task": "C11",
+      "order": 6
+    },
+    {
+      "candidate": "X",
+      "repetition": 3,
+      "task": "C06",
+      "order": 7
+    },
+    {
+      "candidate": "X",
+      "repetition": 3,
+      "task": "C13",
+      "order": 8
+    },
+    {
+      "candidate": "X",
+      "repetition": 1,
+      "task": "C12",
+      "order": 9
+    },
+    {
+      "candidate": "X",
+      "repetition": 2,
+      "task": "C13",
+      "order": 10
+    },
+    {
+      "candidate": "Y",
+      "repetition": 2,
+      "task": "C06",
+      "order": 11
+    },
+    {
+      "candidate": "Y",
+      "repetition": 1,
+      "task": "C09",
+      "order": 12
+    },
+    {
+      "candidate": "Y",
+      "repetition": 3,
+      "task": "C15",
+      "order": 13
+    },
+    {
+      "candidate": "Y",
+      "repetition": 2,
+      "task": "C04",
+      "order": 14
+    },
+    {
+      "candidate": "X",
+      "repetition": 2,
+      "task": "C07",
+      "order": 15
+    },
+    {
+      "candidate": "Y",
+      "repetition": 1,
+      "task": "C06",
+      "order": 16
+    },
+    {
+      "candidate": "Y",
+      "repetition": 1,
+      "task": "C03",
+      "order": 17
+    },
+    {
+      "candidate": "X",
+      "repetition": 1,
+      "task": "C09",
+      "order": 18
+    },
+    {
+      "candidate": "X",
+      "repetition": 3,
+      "task": "C12",
+      "order": 19
+    },
+    {
+      "candidate": "X",
+      "repetition": 1,
+      "task": "C03",
+      "order": 20
+    },
+    {
+      "candidate": "X",
+      "repetition": 3,
+      "task": "C04",
+      "order": 21
+    },
+    {
+      "candidate": "Y",
+      "repetition": 3,
+      "task": "C16",
+      "order": 22
+    },
+    {
+      "candidate": "X",
+      "repetition": 1,
+      "task": "C13",
+      "order": 23
+    },
+    {
+      "candidate": "Y",
+      "repetition": 1,
+      "task": "C12",
+      "order": 24
+    },
+    {
+      "candidate": "X",
+      "repetition": 1,
+      "task": "C16",
+      "order": 25
+    },
+    {
+      "candidate": "X",
+      "repetition": 3,
+      "task": "C03",
+      "order": 26
+    },
+    {
+      "candidate": "Y",
+      "repetition": 3,
+      "task": "C08",
+      "order": 27
+    },
+    {
+      "candidate": "Y",
+      "repetition": 2,
+      "task": "C02",
+      "order": 28
+    },
+    {
+      "candidate": "Y",
+      "repetition": 3,
+      "task": "C04",
+      "order": 29
+    },
+    {
+      "candidate": "X",
+      "repetition": 2,
+      "task": "C05",
+      "order": 30
+    },
+    {
+      "candidate": "X",
+      "repetition": 2,
+      "task": "C06",
+      "order": 31
+    },
+    {
+      "candidate": "X",
+      "repetition": 2,
+      "task": "C16",
+      "order": 32
+    },
+    {
+      "candidate": "Y",
+      "repetition": 2,
+      "task": "C15",
+      "order": 33
+    },
+    {
+      "candidate": "X",
+      "repetition": 1,
+      "task": "C06",
+      "order": 34
+    },
+    {
+      "candidate": "X",
+      "repetition": 3,
+      "task": "C14",
+      "order": 35
+    },
+    {
+      "candidate": "X",
+      "repetition": 1,
+      "task": "C05",
+      "order": 36
+    },
+    {
+      "candidate": "Y",
+      "repetition": 3,
+      "task": "C11",
+      "order": 37
+    },
+    {
+      "candidate": "X",
+      "repetition": 2,
+      "task": "C09",
+      "order": 38
+    },
+    {
+      "candidate": "X",
+      "repetition": 1,
+      "task": "C01",
+      "order": 39
+    },
+    {
+      "candidate": "X",
+      "repetition": 3,
+      "task": "C01",
+      "order": 40
+    },
+    {
+      "candidate": "X",
+      "repetition": 1,
+      "task": "C08",
+      "order": 41
+    },
+    {
+      "candidate": "X",
+      "repetition": 2,
+      "task": "C08",
+      "order": 42
+    },
+    {
+      "candidate": "X",
+      "repetition": 1,
+      "task": "C15",
+      "order": 43
+    },
+    {
+      "candidate": "Y",
+      "repetition": 2,
+      "task": "C13",
+      "order": 44
+    },
+    {
+      "candidate": "X",
+      "repetition": 3,
+      "task": "C16",
+      "order": 45
+    },
+    {
+      "candidate": "Y",
+      "repetition": 3,
+      "task": "C05",
+      "order": 46
+    },
+    {
+      "candidate": "X",
+      "repetition": 3,
+      "task": "C05",
+      "order": 47
+    },
+    {
+      "candidate": "Y",
+      "repetition": 1,
+      "task": "C02",
+      "order": 48
+    },
+    {
+      "candidate": "Y",
+      "repetition": 1,
+      "task": "C10",
+      "order": 49
+    },
+    {
+      "candidate": "X",
+      "repetition": 1,
+      "task": "C07",
+      "order": 50
+    },
+    {
+      "candidate": "Y",
+      "repetition": 1,
+      "task": "C14",
+      "order": 51
+    },
+    {
+      "candidate": "Y",
+      "repetition": 3,
+      "task": "C14",
+      "order": 52
+    },
+    {
+      "candidate": "Y",
+      "repetition": 3,
+      "task": "C06",
+      "order": 53
+    },
+    {
+      "candidate": "Y",
+      "repetition": 2,
+      "task": "C10",
+      "order": 54
+    },
+    {
+      "candidate": "Y",
+      "repetition": 1,
+      "task": "C16",
+      "order": 55
+    },
+    {
+      "candidate": "X",
+      "repetition": 3,
+      "task": "C10",
+      "order": 56
+    },
+    {
+      "candidate": "Y",
+      "repetition": 3,
+      "task": "C01",
+      "order": 57
+    },
+    {
+      "candidate": "Y",
+      "repetition": 3,
+      "task": "C09",
+      "order": 58
+    },
+    {
+      "candidate": "X",
+      "repetition": 2,
+      "task": "C02",
+      "order": 59
+    },
+    {
+      "candidate": "X",
+      "repetition": 3,
+      "task": "C15",
+      "order": 60
+    },
+    {
+      "candidate": "Y",
+      "repetition": 2,
+      "task": "C01",
+      "order": 61
+    },
+    {
+      "candidate": "Y",
+      "repetition": 3,
+      "task": "C02",
+      "order": 62
+    },
+    {
+      "candidate": "Y",
+      "repetition": 1,
+      "task": "C05",
+      "order": 63
+    },
+    {
+      "candidate": "Y",
+      "repetition": 2,
+      "task": "C09",
+      "order": 64
+    },
+    {
+      "candidate": "Y",
+      "repetition": 2,
+      "task": "C11",
+      "order": 65
+    },
+    {
+      "candidate": "X",
+      "repetition": 3,
+      "task": "C02",
+      "order": 66
+    },
+    {
+      "candidate": "Y",
+      "repetition": 1,
+      "task": "C15",
+      "order": 67
+    },
+    {
+      "candidate": "Y",
+      "repetition": 1,
+      "task": "C13",
+      "order": 68
+    },
+    {
+      "candidate": "Y",
+      "repetition": 1,
+      "task": "C01",
+      "order": 69
+    },
+    {
+      "candidate": "X",
+      "repetition": 2,
+      "task": "C15",
+      "order": 70
+    },
+    {
+      "candidate": "Y",
+      "repetition": 2,
+      "task": "C08",
+      "order": 71
+    },
+    {
+      "candidate": "X",
+      "repetition": 2,
+      "task": "C11",
+      "order": 72
+    },
+    {
+      "candidate": "X",
+      "repetition": 2,
+      "task": "C01",
+      "order": 73
+    },
+    {
+      "candidate": "Y",
+      "repetition": 1,
+      "task": "C08",
+      "order": 74
+    },
+    {
+      "candidate": "Y",
+      "repetition": 1,
+      "task": "C04",
+      "order": 75
+    },
+    {
+      "candidate": "X",
+      "repetition": 2,
+      "task": "C10",
+      "order": 76
+    },
+    {
+      "candidate": "X",
+      "repetition": 1,
+      "task": "C02",
+      "order": 77
+    },
+    {
+      "candidate": "X",
+      "repetition": 2,
+      "task": "C14",
+      "order": 78
+    },
+    {
+      "candidate": "Y",
+      "repetition": 2,
+      "task": "C16",
+      "order": 79
+    },
+    {
+      "candidate": "Y",
+      "repetition": 2,
+      "task": "C05",
+      "order": 80
+    },
+    {
+      "candidate": "Y",
+      "repetition": 3,
+      "task": "C12",
+      "order": 81
+    },
+    {
+      "candidate": "X",
+      "repetition": 3,
+      "task": "C09",
+      "order": 82
+    },
+    {
+      "candidate": "Y",
+      "repetition": 2,
+      "task": "C12",
+      "order": 83
+    },
+    {
+      "candidate": "Y",
+      "repetition": 2,
+      "task": "C14",
+      "order": 84
+    },
+    {
+      "candidate": "Y",
+      "repetition": 3,
+      "task": "C07",
+      "order": 85
+    },
+    {
+      "candidate": "X",
+      "repetition": 1,
+      "task": "C04",
+      "order": 86
+    },
+    {
+      "candidate": "X",
+      "repetition": 1,
+      "task": "C11",
+      "order": 87
+    },
+    {
+      "candidate": "X",
+      "repetition": 3,
+      "task": "C07",
+      "order": 88
+    },
+    {
+      "candidate": "X",
+      "repetition": 3,
+      "task": "C08",
+      "order": 89
+    },
+    {
+      "candidate": "X",
+      "repetition": 3,
+      "task": "C11",
+      "order": 90
+    },
+    {
+      "candidate": "Y",
+      "repetition": 3,
+      "task": "C03",
+      "order": 91
+    },
+    {
+      "candidate": "Y",
+      "repetition": 3,
+      "task": "C13",
+      "order": 92
+    },
+    {
+      "candidate": "X",
+      "repetition": 2,
+      "task": "C03",
+      "order": 93
+    },
+    {
+      "candidate": "Y",
+      "repetition": 3,
+      "task": "C10",
+      "order": 94
+    },
+    {
+      "candidate": "X",
+      "repetition": 1,
+      "task": "C14",
+      "order": 95
+    },
+    {
+      "candidate": "X",
+      "repetition": 2,
+      "task": "C04",
+      "order": 96
+    }
+  ]
+}

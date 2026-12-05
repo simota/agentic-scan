@@ -1,0 +1,15 @@
+{
+  "README.md": "aba37d336f6f3f5a9402ff4e7b36f9b2227e27c6a77370fa4b02f082f88e35bf",
+  "candidate2-flags-stat.json": "8fbf67023f5aa38a5b4035394fd761e6f08dfe73f076853896641d7a310ba6e1",
+  "candidate2-gitlink-to-directory.json": "23da73899160ebf314d1aa1ad04274185d8a475dac39fa8565ac144ca9e82b04",
+  "candidate2-sparse-trace.json": "2c4a13d984992fdb95210b45e35295a9394fb23e9c84ec82ce131a2b6a20edf9",
+  "candidate2-sparse.json": "348d6f10e06c6b2214ae50a1d94b1b028fe8318a84dd846a88bb67a8aebeebcb",
+  "checks-empty-repository.json": "cf62cf095d63075dc6e6c5b44739d8010811ce2145cf182e7297e502fbc0ec4a",
+  "comparison-failed-runner.json": "b3bc96128a71bd20c61ae59279a02f02dd4a5659b5baa9994a4d1596b1216b81",
+  "fake_development_repro.py": "931e7d6387b796fb7dba765c7433607bbac336bd45d94d4ab1bb5835d9a14555",
+  "installation-links-directory.json": "7c496c5d982a9b9698c7214815abd80dcc0cfa9f2c1553425100ce7326cfe850",
+  "run_checks.py": "a30fee3a581fe54a56ef95c014afe6bc03d7d8153df31993b945e6922d2cab28",
+  "run_development_comparison.py": "7535a7a229f68791ce9bd81379bf6250440e2b686fc530b05ab4cfa1c8c14e6a",
+  "shared-bf2c2860ef50.py": "bf2c2860ef50fe95bbcf8929c42008724b43cc1661e18a02a83ebe8e63d834e3",
+  "verify_installation.py": "7447436f465ec26ab5927cf7fa88856eb397eccc5e3de9ce44ebabdfec9ecfca"
+}

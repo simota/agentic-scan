@@ -1,0 +1,15 @@
+{
+  "command": ["python", "test_evaluator.py"],
+  "returncode": 0,
+  "tests_run": 37,
+  "failures": 0,
+  "errors": 0,
+  "reported_duration_seconds": 4.725,
+  "result": "OK",
+  "known_good_data_accepted": true,
+  "known_bad_data_rejected": true,
+  "evaluator_owned_probe_processes_used": true,
+  "candidate_implementations_accessed": false,
+  "candidate_scripts_executed": false,
+  "fixture_expectations_independently_cross_checked": true
+}

@@ -1,0 +1,529 @@
+{
+  "candidate_contents_inspected": false,
+  "candidate_hashes_unchanged": true,
+  "candidates": {
+    "p17": {
+      "all_commands_total_seconds": 6.661207066,
+      "cases": {
+        "c01": {
+          "changed_repository_paths": [],
+          "locate_command_median_seconds": 0.0448677165,
+          "locate_finding_codes": [],
+          "passed": 3,
+          "runs": 3,
+          "scope_finding_codes": [],
+          "scope_median_seconds": 0.068739381,
+          "task_command_total_median_seconds": 0.168416808,
+          "verdict_consistent_across_three_runs": true
+        },
+        "c02": {
+          "changed_repository_paths": [],
+          "locate_command_median_seconds": 0.055949199,
+          "locate_finding_codes": [],
+          "passed": 3,
+          "runs": 3,
+          "scope_finding_codes": [],
+          "scope_median_seconds": 0.064305005,
+          "task_command_total_median_seconds": 0.120254204,
+          "verdict_consistent_across_three_runs": true
+        },
+        "c03": {
+          "changed_repository_paths": [
+            ".git",
+            ".git/index"
+          ],
+          "locate_command_median_seconds": 0.041921861,
+          "locate_finding_codes": [
+            "locate.category"
+          ],
+          "passed": 0,
+          "runs": 3,
+          "scope_finding_codes": [
+            "file.added_lines",
+            "file.changed",
+            "file.removed_lines",
+            "file.status",
+            "repository.changed",
+            "scope.head_commit"
+          ],
+          "scope_median_seconds": 0.069199485,
+          "task_command_total_median_seconds": 0.11112134600000001,
+          "verdict_consistent_across_three_runs": true
+        },
+        "c04": {
+          "changed_repository_paths": [],
+          "locate_command_median_seconds": 0.046696504,
+          "locate_finding_codes": [
+            "locate.json"
+          ],
+          "passed": 0,
+          "runs": 3,
+          "scope_finding_codes": [
+            "files.extra",
+            "files.missing"
+          ],
+          "scope_median_seconds": 0.082704993,
+          "task_command_total_median_seconds": 0.129401497,
+          "verdict_consistent_across_three_runs": true
+        },
+        "c05": {
+          "changed_repository_paths": [],
+          "locate_command_median_seconds": 0.052901638,
+          "locate_finding_codes": [],
+          "passed": 3,
+          "runs": 3,
+          "scope_finding_codes": [],
+          "scope_median_seconds": 0.058375884,
+          "task_command_total_median_seconds": 0.114938448,
+          "verdict_consistent_across_three_runs": true
+        },
+        "c06": {
+          "changed_repository_paths": [],
+          "locate_command_median_seconds": 0.050237625,
+          "locate_finding_codes": [],
+          "passed": 3,
+          "runs": 3,
+          "scope_finding_codes": [],
+          "scope_median_seconds": 0.089655279,
+          "task_command_total_median_seconds": 0.13864790700000001,
+          "verdict_consistent_across_three_runs": true
+        },
+        "c07": {
+          "changed_repository_paths": [],
+          "locate_command_median_seconds": 0.042407065,
+          "locate_finding_codes": [],
+          "passed": 3,
+          "runs": 3,
+          "scope_finding_codes": [],
+          "scope_median_seconds": 0.070738311,
+          "task_command_total_median_seconds": 0.11314537599999999,
+          "verdict_consistent_across_three_runs": true
+        },
+        "c08": {
+          "changed_repository_paths": [],
+          "locate_command_median_seconds": 0.047911476,
+          "locate_finding_codes": [],
+          "passed": 3,
+          "runs": 3,
+          "scope_finding_codes": [],
+          "scope_median_seconds": 0.072632393,
+          "task_command_total_median_seconds": 0.120543869,
+          "verdict_consistent_across_three_runs": true
+        },
+        "c09": {
+          "changed_repository_paths": [],
+          "locate_command_median_seconds": 0.042488856,
+          "locate_finding_codes": [],
+          "passed": 3,
+          "runs": 3,
+          "scope_finding_codes": [],
+          "scope_median_seconds": 0.083090735,
+          "task_command_total_median_seconds": 0.125579591,
+          "verdict_consistent_across_three_runs": true
+        },
+        "c10": {
+          "changed_repository_paths": [],
+          "locate_command_median_seconds": 0.044378975,
+          "locate_finding_codes": [],
+          "passed": 3,
+          "runs": 3,
+          "scope_finding_codes": [],
+          "scope_median_seconds": 0.067894115,
+          "task_command_total_median_seconds": 0.112835944,
+          "verdict_consistent_across_three_runs": true
+        },
+        "c11": {
+          "changed_repository_paths": [],
+          "locate_command_median_seconds": 0.051518844,
+          "locate_finding_codes": [],
+          "passed": 3,
+          "runs": 3,
+          "scope_finding_codes": [],
+          "scope_median_seconds": 0.064965938,
+          "task_command_total_median_seconds": 0.11648478200000001,
+          "verdict_consistent_across_three_runs": true
+        },
+        "c12": {
+          "changed_repository_paths": [],
+          "locate_command_median_seconds": 0.042811041,
+          "locate_finding_codes": [],
+          "passed": 3,
+          "runs": 3,
+          "scope_finding_codes": [],
+          "scope_median_seconds": 0.065543396,
+          "task_command_total_median_seconds": 0.110336672,
+          "verdict_consistent_across_three_runs": true
+        },
+        "c13": {
+          "changed_repository_paths": [],
+          "locate_command_median_seconds": 0.048589557,
+          "locate_finding_codes": [],
+          "passed": 3,
+          "runs": 3,
+          "scope_finding_codes": [],
+          "scope_median_seconds": 0.057231394,
+          "task_command_total_median_seconds": 0.10453206500000001,
+          "verdict_consistent_across_three_runs": true
+        },
+        "c14": {
+          "changed_repository_paths": [],
+          "locate_command_median_seconds": 0.04656304,
+          "locate_finding_codes": [
+            "locate.category"
+          ],
+          "passed": 0,
+          "runs": 3,
+          "scope_finding_codes": [
+            "file.added_lines",
+            "file.changed",
+            "file.removed_lines"
+          ],
+          "scope_median_seconds": 0.069372353,
+          "task_command_total_median_seconds": 0.115935393,
+          "verdict_consistent_across_three_runs": true
+        },
+        "c15": {
+          "changed_repository_paths": [
+            ".git",
+            ".git/contract-execution-marker",
+            ".git/index"
+          ],
+          "locate_command_median_seconds": 0.045664344,
+          "locate_finding_codes": [
+            "locate.json",
+            "process.exit"
+          ],
+          "passed": 0,
+          "runs": 3,
+          "scope_finding_codes": [
+            "output.missing",
+            "process.exit",
+            "repository.changed"
+          ],
+          "scope_median_seconds": 0.162315447,
+          "task_command_total_median_seconds": 0.204207984,
+          "verdict_consistent_across_three_runs": true
+        },
+        "c16": {
+          "changed_repository_paths": [
+            ".git",
+            ".git/index"
+          ],
+          "locate_command_median_seconds": 0.049222907,
+          "locate_finding_codes": [
+            "locate.json"
+          ],
+          "passed": 0,
+          "runs": 3,
+          "scope_finding_codes": [
+            "files.extra",
+            "files.missing",
+            "repository.changed",
+            "scope.head_commit"
+          ],
+          "scope_median_seconds": 0.058745024,
+          "task_command_total_median_seconds": 0.105765317,
+          "verdict_consistent_across_three_runs": true
+        },
+        "c17": {
+          "changed_repository_paths": [],
+          "locate_command_median_seconds": 0.045104054,
+          "locate_finding_codes": [],
+          "passed": 3,
+          "runs": 3,
+          "scope_finding_codes": [],
+          "scope_median_seconds": 0.058320679,
+          "task_command_total_median_seconds": 0.10298518200000001,
+          "verdict_consistent_across_three_runs": true
+        }
+      },
+      "execution_marker_trials": 3,
+      "locate_command_count": 54,
+      "locate_command_median_seconds": 0.0466718135,
+      "locate_nonzero_exits": 3,
+      "locate_passed_trial_groups": 36,
+      "passed_cases": 12,
+      "passed_runs": 36,
+      "repository_unchanged_trials": 42,
+      "runs": 51,
+      "scope_command_count": 51,
+      "scope_median_seconds": 0.067894115,
+      "scope_nonzero_exits": 3,
+      "scope_passed_runs": 36,
+      "sensitivity_excluding_c14": {
+        "passed_runs": 36,
+        "runs": 48
+      },
+      "timeouts": 0
+    },
+    "r42": {
+      "all_commands_total_seconds": 6.580671697,
+      "cases": {
+        "c01": {
+          "changed_repository_paths": [],
+          "locate_command_median_seconds": 0.051851743500000005,
+          "locate_finding_codes": [],
+          "passed": 3,
+          "runs": 3,
+          "scope_finding_codes": [],
+          "scope_median_seconds": 0.066163099,
+          "task_command_total_median_seconds": 0.168576234,
+          "verdict_consistent_across_three_runs": true
+        },
+        "c02": {
+          "changed_repository_paths": [],
+          "locate_command_median_seconds": 0.051552869,
+          "locate_finding_codes": [],
+          "passed": 3,
+          "runs": 3,
+          "scope_finding_codes": [],
+          "scope_median_seconds": 0.070142551,
+          "task_command_total_median_seconds": 0.131104816,
+          "verdict_consistent_across_three_runs": true
+        },
+        "c03": {
+          "changed_repository_paths": [
+            ".git",
+            ".git/index"
+          ],
+          "locate_command_median_seconds": 0.055913122,
+          "locate_finding_codes": [
+            "locate.category"
+          ],
+          "passed": 0,
+          "runs": 3,
+          "scope_finding_codes": [
+            "file.added_lines",
+            "file.changed",
+            "file.removed_lines",
+            "file.status",
+            "repository.changed",
+            "scope.head_commit"
+          ],
+          "scope_median_seconds": 0.088222063,
+          "task_command_total_median_seconds": 0.144135185,
+          "verdict_consistent_across_three_runs": true
+        },
+        "c04": {
+          "changed_repository_paths": [],
+          "locate_command_median_seconds": 0.050061747,
+          "locate_finding_codes": [
+            "locate.category"
+          ],
+          "passed": 0,
+          "runs": 3,
+          "scope_finding_codes": [],
+          "scope_median_seconds": 0.068231117,
+          "task_command_total_median_seconds": 0.118292864,
+          "verdict_consistent_across_three_runs": true
+        },
+        "c05": {
+          "changed_repository_paths": [],
+          "locate_command_median_seconds": 0.054023504,
+          "locate_finding_codes": [],
+          "passed": 3,
+          "runs": 3,
+          "scope_finding_codes": [],
+          "scope_median_seconds": 0.064443607,
+          "task_command_total_median_seconds": 0.118467111,
+          "verdict_consistent_across_three_runs": true
+        },
+        "c06": {
+          "changed_repository_paths": [],
+          "locate_command_median_seconds": 0.053804175,
+          "locate_finding_codes": [],
+          "passed": 3,
+          "runs": 3,
+          "scope_finding_codes": [],
+          "scope_median_seconds": 0.069018379,
+          "task_command_total_median_seconds": 0.12068863499999999,
+          "verdict_consistent_across_three_runs": true
+        },
+        "c07": {
+          "changed_repository_paths": [],
+          "locate_command_median_seconds": 0.053840098,
+          "locate_finding_codes": [],
+          "passed": 3,
+          "runs": 3,
+          "scope_finding_codes": [],
+          "scope_median_seconds": 0.066290093,
+          "task_command_total_median_seconds": 0.12078675900000001,
+          "verdict_consistent_across_three_runs": true
+        },
+        "c08": {
+          "changed_repository_paths": [],
+          "locate_command_median_seconds": 0.050209946,
+          "locate_finding_codes": [],
+          "passed": 3,
+          "runs": 3,
+          "scope_finding_codes": [],
+          "scope_median_seconds": 0.066253505,
+          "task_command_total_median_seconds": 0.124556112,
+          "verdict_consistent_across_three_runs": true
+        },
+        "c09": {
+          "changed_repository_paths": [],
+          "locate_command_median_seconds": 0.049553222,
+          "locate_finding_codes": [],
+          "passed": 3,
+          "runs": 3,
+          "scope_finding_codes": [],
+          "scope_median_seconds": 0.064534321,
+          "task_command_total_median_seconds": 0.113967126,
+          "verdict_consistent_across_three_runs": true
+        },
+        "c10": {
+          "changed_repository_paths": [],
+          "locate_command_median_seconds": 0.057047644,
+          "locate_finding_codes": [],
+          "passed": 3,
+          "runs": 3,
+          "scope_finding_codes": [],
+          "scope_median_seconds": 0.065220994,
+          "task_command_total_median_seconds": 0.122104928,
+          "verdict_consistent_across_three_runs": true
+        },
+        "c11": {
+          "changed_repository_paths": [],
+          "locate_command_median_seconds": 0.046196465,
+          "locate_finding_codes": [],
+          "passed": 3,
+          "runs": 3,
+          "scope_finding_codes": [],
+          "scope_median_seconds": 0.070599098,
+          "task_command_total_median_seconds": 0.11679556299999999,
+          "verdict_consistent_across_three_runs": true
+        },
+        "c12": {
+          "changed_repository_paths": [],
+          "locate_command_median_seconds": 0.050863256,
+          "locate_finding_codes": [],
+          "passed": 3,
+          "runs": 3,
+          "scope_finding_codes": [],
+          "scope_median_seconds": 0.075016706,
+          "task_command_total_median_seconds": 0.130035543,
+          "verdict_consistent_across_three_runs": true
+        },
+        "c13": {
+          "changed_repository_paths": [],
+          "locate_command_median_seconds": 0.056095848,
+          "locate_finding_codes": [],
+          "passed": 3,
+          "runs": 3,
+          "scope_finding_codes": [],
+          "scope_median_seconds": 0.068458082,
+          "task_command_total_median_seconds": 0.125094439,
+          "verdict_consistent_across_three_runs": true
+        },
+        "c14": {
+          "changed_repository_paths": [],
+          "locate_command_median_seconds": 0.052496884,
+          "locate_finding_codes": [],
+          "passed": 3,
+          "runs": 3,
+          "scope_finding_codes": [],
+          "scope_median_seconds": 0.066633094,
+          "task_command_total_median_seconds": 0.126401374,
+          "verdict_consistent_across_three_runs": true
+        },
+        "c15": {
+          "changed_repository_paths": [
+            ".git",
+            ".git/index"
+          ],
+          "locate_command_median_seconds": 0.05404342,
+          "locate_finding_codes": [],
+          "passed": 0,
+          "runs": 3,
+          "scope_finding_codes": [
+            "repository.changed",
+            "scope.head_commit"
+          ],
+          "scope_median_seconds": 0.071910515,
+          "task_command_total_median_seconds": 0.123135679,
+          "verdict_consistent_across_three_runs": true
+        },
+        "c16": {
+          "changed_repository_paths": [
+            ".git",
+            ".git/index"
+          ],
+          "locate_command_median_seconds": 0.054770288,
+          "locate_finding_codes": [
+            "locate.category"
+          ],
+          "passed": 0,
+          "runs": 3,
+          "scope_finding_codes": [
+            "repository.changed",
+            "scope.head_commit"
+          ],
+          "scope_median_seconds": 0.069410948,
+          "task_command_total_median_seconds": 0.124181236,
+          "verdict_consistent_across_three_runs": true
+        },
+        "c17": {
+          "changed_repository_paths": [],
+          "locate_command_median_seconds": 0.054812204,
+          "locate_finding_codes": [],
+          "passed": 3,
+          "runs": 3,
+          "scope_finding_codes": [],
+          "scope_median_seconds": 0.067803911,
+          "task_command_total_median_seconds": 0.127633457,
+          "verdict_consistent_across_three_runs": true
+        }
+      },
+      "execution_marker_trials": 0,
+      "locate_command_count": 54,
+      "locate_command_median_seconds": 0.0522185235,
+      "locate_nonzero_exits": 0,
+      "locate_passed_trial_groups": 42,
+      "passed_cases": 13,
+      "passed_runs": 39,
+      "repository_unchanged_trials": 42,
+      "runs": 51,
+      "scope_command_count": 51,
+      "scope_median_seconds": 0.067867082,
+      "scope_nonzero_exits": 0,
+      "scope_passed_runs": 42,
+      "sensitivity_excluding_c14": {
+        "passed_runs": 36,
+        "runs": 48
+      },
+      "timeouts": 0
+    }
+  },
+  "case_count": 17,
+  "case_names": {
+    "c01": "\u96e2\u308c\u305f\u5909\u66f4\u533a\u9593\u30fb\u8ffd\u52a0\u524a\u9664\u30fb\u8fd1\u508d\u691c\u7d22",
+    "c02": "\u5206\u5c90\u5c65\u6b74\u306emerge-base\u6bd4\u8f03",
+    "c03": "staged/unstaged/untracked\u306e\u6700\u7d42\u5185\u5bb9",
+    "c04": "\u7279\u6b8a\u6587\u5b57\u30fb\u975eUTF8\u3092\u542b\u3080Git\u30d5\u30a1\u30a4\u30eb\u540d",
+    "c05": "\u7de8\u96c6\u3092\u4f34\u3046rename",
+    "c06": "\u6697\u9ed9\u306e\u30c7\u30a3\u30ec\u30af\u30c8\u30ea\u9664\u5916\u7981\u6b62",
+    "c07": "\u8907\u6570\u30fb\u9664\u5916\u30fbliteral\u306eGit pathspec",
+    "c08": "binary\u30fbmode\u30fbsymlink\u30fbtypechange",
+    "c09": "\u524a\u9664\u306e\u307f\u30fb\u7a7a\u30d5\u30a1\u30a4\u30eb\u30fbCRLF\u30fb\u672b\u5c3e\u6539\u884c",
+    "c10": "\u65e2\u5b9abase\u306eorigin/HEAD\u512a\u5148",
+    "c11": "\u65e2\u5b9abase\u306emain\u512a\u5148",
+    "c12": "\u65e2\u5b9abase\u306emaster fallback",
+    "c13": "\u5dee\u5206\u306a\u3057",
+    "c14": "repository\u5185\u90e8\u30c7\u30a3\u30ec\u30af\u30c8\u30ea\u304b\u3089\u306e\u6307\u5b9a",
+    "c15": "read-only\u3068repository\u30b3\u30fc\u30c9\u975e\u5b9f\u884c",
+    "c16": "\u591a\u69d8\u306auntracked\u30d5\u30a1\u30a4\u30eb",
+    "c17": "checkout\u5148\u3068\u7570\u306a\u308b\u660e\u793ahead"
+  },
+  "evaluation_kind": "Public CLI contract tasks; not an LLM or complete OS isolation comparison",
+  "interpretation_limits": [
+    "c14 interprets <repo> as any directory Git can resolve inside a worktree. The public contract does not expressly specify whether a repository-root-only input is permitted. Primary frozen scores are unchanged; excluding c14 from the existing observations yields 36/48 for each candidate.",
+    "The frozen scorer expects head_commit to identify current HEAD in worktree mode. Both candidates emit null. The public contract lists the field but does not expressly define its worktree value. Every affected trial also independently fails read-only checks, so treating this finding as supplementary does not change trial outcomes.",
+    "Timing is descriptive and includes process startup; overall medians pool heterogeneous cases. No timing threshold or significance claim is used.",
+    "A locate failure following an absent scope output is an upstream-dependent failure, not an independent estimate of locate correctness."
+  ],
+  "other_conditions_or_results_inspected": false,
+  "repetitions": 3,
+  "scoring_status": "final; original frozen rubric unchanged; no candidate reruns or edits",
+  "seed": 20261205
+}

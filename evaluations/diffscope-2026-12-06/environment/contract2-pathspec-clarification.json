@@ -1,0 +1,22 @@
+{
+  "recorded_at_utc": "2026-12-05T17:02:37.356693+00:00",
+  "reason": "Parent supplied ambiguous ellipsis in initial public CLI form. Frozen evaluator v1 C08/C09 required multiple values after one --path; existing CLI and unchanged baseline reference specify repeatable one-value --path. No candidate changed.",
+  "baseline_reference_line": "| Only part of the change | `--path <pathspec>`, repeatable |",
+  "help_outputs": [
+    {
+      "anonymous_label": "X",
+      "script_sha256": "e08f372911e48382294582fd6e50cb9954b8874e7c99cc7154d649447ea98254",
+      "exit_code": 0,
+      "stdout": "usage: X.py scope [-h] [--base BASE] [--head HEAD | --worktree] [--path PATH]\n                  --out OUT\n                  repo\n\npositional arguments:\n  repo\n\noptions:\n  -h, --help   show this help message and exit\n  --base BASE  base branch or commit (default: origin/HEAD, main, master)\n  --head HEAD  head commit (default: HEAD)\n  --worktree   diff against the working tree, untracked files included\n  --path PATH  git pathspec to limit the diff (repeatable)\n  --out OUT    where to write the JSON (outside the reviewed repository)\n",
+      "stderr": ""
+    },
+    {
+      "anonymous_label": "Y",
+      "script_sha256": "5df1d42edb3234842e955826bcce9e74e3c7963dcb0889f9d30662946f171c3c",
+      "exit_code": 0,
+      "stdout": "usage: Y.py scope [-h] [--base BASE] [--head HEAD | --worktree] [--path PATH]\n                  --out OUT\n                  repo\n\npositional arguments:\n  repo\n\noptions:\n  -h, --help   show this help message and exit\n  --base BASE  base branch or commit (default: origin/HEAD, main, master)\n  --head HEAD  head commit (default: HEAD)\n  --worktree   diff against the working tree, untracked files included\n  --path PATH  git pathspec to limit the diff (repeatable)\n  --out OUT    where to write the JSON\n",
+      "stderr": ""
+    }
+  ],
+  "action": "Preserve original results; separately freeze evaluator v2 changing only argv construction; repeat both anonymous conditions in full."
+}

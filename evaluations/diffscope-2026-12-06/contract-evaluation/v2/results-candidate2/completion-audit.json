@@ -1,0 +1,28 @@
+{
+  "candidate_contents_inspected": false,
+  "candidate_hashes_unchanged": true,
+  "completed_at_utc": "2026-12-05T17:02:03.694590+00:00",
+  "contract_validation2_access_limited_to_two_authorized_scripts": true,
+  "evaluator_hashes_unchanged": true,
+  "known_development_regression_only": true,
+  "list_agents_used": false,
+  "old_sealed_sets": [
+    {
+      "directory": "/workspace/scratch/17834794a54a/contract-evaluation/results-v1",
+      "result_freeze_sha256": "c9c4893589d8a8817e19fd6d16d9fb2562836a475bb186d63bd6335346821e20",
+      "verified_unchanged": true
+    },
+    {
+      "directory": "/workspace/scratch/17834794a54a/contract-evaluation/v2/results",
+      "result_freeze_sha256": "820d93b8c48989d5a21b140062a124c91b481d54c1ac55443fd97d2bd244934a",
+      "verified_unchanged": true
+    },
+    {
+      "directory": "/workspace/scratch/17834794a54a/contract-evaluation/index-probe-v1",
+      "result_freeze_sha256": "892101222da7d6c47a4ff620f5bca5567129728c698f084e25b5d911591c3948",
+      "verified_unchanged": true
+    }
+  ],
+  "performance_claims_made": false,
+  "source_files_edited": false
+}

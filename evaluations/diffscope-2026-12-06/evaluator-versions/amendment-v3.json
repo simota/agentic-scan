@@ -1,0 +1,25 @@
+{
+  "amendment": "development evaluator v3: fixed fixture commit timestamps",
+  "recorded_at_utc": "2026-12-05T16:20:38.541787+00:00",
+  "old_sha256": "7fe6016284a044647837923fb3e296f2ede0322d447e6ebb0b2bd6d54ab5aab9",
+  "new_sha256": "56949e6c3e57a74b94c63a6f7602e083e8e73efa614f4d42da1b7a4bae759263",
+  "change": "Set author and committer dates, already required by preregistration; no task, oracle, score, threshold or repetition change.",
+  "reason": "v2 inherited wall clock dates while fixed identities and dates were required; prior files remain preserved but are superseded by rerunning both conditions with v3.",
+  "score_criteria_sha256": "ec4670b64a5701c7784c9ba8d087d1ca0eaaf43176ec8b21af0020a2b53dafd1",
+  "prior_results": "results/development-comparison",
+  "replacement_results": [
+    "results/development-comparison-v3-candidate1",
+    "results/development-comparison-v3-candidate2"
+  ],
+  "rerun_required": [
+    "baseline",
+    "candidate_1",
+    "candidate_2"
+  ],
+  "wrapper_exit_status_correction": {
+    "at_utc": "2026-12-05T16:30:40.636591+00:00",
+    "reason": "Independent review found wrapper exit ignored subprocess nonzero/timeout after a complete result file. Require subprocess exit=0 as well as score and counts.",
+    "affected_prior_results": "No prior candidate outcome changes: all completed B trials had exit=0; raw exit values remain recorded.",
+    "wrapper_sha256": "7535a7a229f68791ce9bd81379bf6250440e2b686fc530b05ab4cfa1c8c14e6a"
+  }
+}

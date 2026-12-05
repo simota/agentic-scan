@@ -1,0 +1,58 @@
+[
+  {
+    "variant": "A",
+    "size": 1,
+    "passed": 3,
+    "runs": 3,
+    "median_seconds": 0.07106332900002599,
+    "min_seconds": 0.06797311199989053,
+    "max_seconds": 0.07140963900019415,
+    "git_processes": [
+      7,
+      7,
+      7
+    ]
+  },
+  {
+    "variant": "A",
+    "size": 200,
+    "passed": 3,
+    "runs": 3,
+    "median_seconds": 0.6900127400003839,
+    "min_seconds": 0.6413443830001597,
+    "max_seconds": 0.6962930209997467,
+    "git_processes": [
+      206,
+      206,
+      206
+    ]
+  },
+  {
+    "variant": "B",
+    "size": 1,
+    "passed": 3,
+    "runs": 3,
+    "median_seconds": 0.07344680200003495,
+    "min_seconds": 0.06893059200001517,
+    "max_seconds": 0.07382372899974143,
+    "git_processes": [
+      5,
+      5,
+      5
+    ]
+  },
+  {
+    "variant": "B",
+    "size": 200,
+    "passed": 3,
+    "runs": 3,
+    "median_seconds": 0.12894078799990893,
+    "min_seconds": 0.09258301199997732,
+    "max_seconds": 0.13747071300031166,
+    "git_processes": [
+      5,
+      5,
+      5
+    ]
+  }
+]

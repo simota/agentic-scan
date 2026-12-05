@@ -1,0 +1,14 @@
+usage: X.py scope [-h] [--base BASE] [--head HEAD | --worktree] [--path PATH]
+                  --out OUT
+                  repo
+
+positional arguments:
+  repo
+
+options:
+  -h, --help   show this help message and exit
+  --base BASE  base branch or commit (default: origin/HEAD, main, master)
+  --head HEAD  head commit (default: HEAD)
+  --worktree   diff against the working tree, untracked files included
+  --path PATH  git pathspec to limit the diff (repeatable)
+  --out OUT    where to write the JSON (outside the reviewed repository)

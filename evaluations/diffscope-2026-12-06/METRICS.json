@@ -1,0 +1,263 @@
+{
+  "status": "overall_goal_not_met_due_to_execution_environment; candidate2_mechanical_gates_passed; no_final_adoption",
+  "date_jst": "2026-12-06",
+  "baseline_commit": "e2c07bc40d0d4370cc0b0d5aeb785418f2d631f5",
+  "candidate_commit": "7afd6953a59b805efaacadc727e9c6bbadca560d",
+  "candidate_script_sha256": "e08f372911e48382294582fd6e50cb9954b8874e7c99cc7154d649447ea98254",
+  "valid_llm_runs": 0,
+  "llm_model_id": null,
+  "llm_model_settings": null,
+  "selection_precision": null,
+  "selection_recall": null,
+  "natural_language_task_completion": null,
+  "llm_quality_score": null,
+  "human_rework": null,
+  "actual_model_input_tokens": null,
+  "actual_model_exposure_bytes": null,
+  "model_tool_calls": null,
+  "no_skill_condition_C": "not_executed",
+  "same_assets_body_ablation": "not_executed",
+  "core_development": {
+    "tasks_scored": 5,
+    "diagnostic_cases": 13,
+    "repetitions": 3,
+    "A_scores": [
+      0,
+      0,
+      0
+    ],
+    "B1_scores": [
+      100,
+      100,
+      100
+    ],
+    "B2_scores": [
+      100,
+      100,
+      100
+    ],
+    "scorer_version": "development_repro.py v3",
+    "source": "results/development-comparison-v3-candidate2/results.json"
+  },
+  "independent_contract1": {
+    "tasks": 17,
+    "repetitions": 3,
+    "A_passes": [
+      12,
+      12,
+      12
+    ],
+    "B1_passes": [
+      13,
+      13,
+      13
+    ],
+    "B2_passes": [
+      17,
+      17,
+      17
+    ],
+    "candidate1_rejected": true,
+    "candidate2_use": "known regression only",
+    "timeout_seconds": 20,
+    "note": "20 seconds differs from general 30-second registration; no trial timed out",
+    "source": "contract-evaluation/v2/results-candidate2/summary.json"
+  },
+  "independent_contract2": {
+    "tasks": 16,
+    "repetitions": 3,
+    "trials": 96,
+    "cli_calls": 210,
+    "A_passes": [
+      12,
+      12,
+      12
+    ],
+    "B2_passes": [
+      16,
+      16,
+      16
+    ],
+    "A_mean_task_median_100": 75,
+    "B2_mean_task_median_100": 100,
+    "observed_cli_score_gain_points": 25,
+    "timeouts": 0,
+    "scorer_version": 2,
+    "selftests_passed": 435,
+    "source": "contract-validation2/v2/results/summary.json",
+    "caveat": "Evaluator argv syntax corrected after v1 result disclosure, full A/B rerun, candidate source unchanged. v2 is not a new independent holdout set. CLI quality gain does not satisfy LLM quality goal."
+  },
+  "performance": {
+    "all_trials_quality_passed": true,
+    "repetitions": 3,
+    "source": "results/performance-candidate2/summary.json",
+    "rows": [
+      {
+        "variant": "A",
+        "size": 1,
+        "passed": 3,
+        "runs": 3,
+        "median_seconds": 0.057065840999712236,
+        "min_seconds": 0.055429205000109505,
+        "max_seconds": 0.07082997900033661,
+        "git_processes": [
+          7,
+          7,
+          7
+        ]
+      },
+      {
+        "variant": "A",
+        "size": 200,
+        "passed": 3,
+        "runs": 3,
+        "median_seconds": 0.6009398850001162,
+        "min_seconds": 0.5886528569999427,
+        "max_seconds": 0.6664862500001618,
+        "git_processes": [
+          206,
+          206,
+          206
+        ]
+      },
+      {
+        "variant": "B",
+        "size": 1,
+        "passed": 3,
+        "runs": 3,
+        "median_seconds": 0.09196633000010479,
+        "min_seconds": 0.08966854900063481,
+        "max_seconds": 0.10971584699927917,
+        "git_processes": [
+          5,
+          5,
+          5
+        ]
+      },
+      {
+        "variant": "B",
+        "size": 200,
+        "passed": 3,
+        "runs": 3,
+        "median_seconds": 0.10031191299913189,
+        "min_seconds": 0.09997838299932482,
+        "max_seconds": 0.11380053100037912,
+        "git_processes": [
+          5,
+          5,
+          5
+        ]
+      }
+    ],
+    "large_git_call_reduction_pct": 97.57281553398059,
+    "large_time_reduction_pct": 83.3074962233348,
+    "small_slowdown_seconds": 0.034900489000392554,
+    "small_slowdown_pct": 61.158283815651714,
+    "small_time_limit_seconds": 0.11413168199942447,
+    "cost_gate_passed": true
+  },
+  "existing_tests": {
+    "A_executed": 5455,
+    "A_successes": 5390,
+    "A_skipped": 63,
+    "A_failures": 2,
+    "B2_executed": 5506,
+    "B2_successes": 5441,
+    "B2_skipped": 63,
+    "B2_failures": 2,
+    "new_root_tests": 51,
+    "new_failures": 0,
+    "failed_suites": [
+      "architecture-scan",
+      "privacy-scan"
+    ],
+    "all_passed": false,
+    "source": "results/final-checks/summary.json",
+    "baseline_initial_suite_timeout_seconds": null,
+    "candidate_final_suite_timeout_seconds": 300,
+    "timeout_note": "Baseline first-run limit is not recorded in retained results; replay wrapper uses 300 seconds per suite for both."
+  },
+  "distribution": {
+    "canonical_and_copies": 13,
+    "same_sha256": true,
+    "link_and_standalone_routes_passed": 24,
+    "global_installation_performed": false,
+    "actual_user_host_version_verified": false,
+    "source": "results/installation-candidate2/results.json"
+  },
+  "documented_command_common_baseline_script": {
+    "A_passed": 0,
+    "B2_passed": 6,
+    "total_per_condition": 6,
+    "llm_following_measured": false,
+    "source": "results/documented-command/summary.json"
+  },
+  "file_bytes": {
+    "A_payload": 6654297,
+    "B2_payload": 7057197,
+    "delta": 402900,
+    "delta_pct": 6.054734256676553,
+    "A_skill_md": 290242,
+    "B2_skill_md": 290242,
+    "A_references": 1141896,
+    "B2_references": 1142376,
+    "model_tokens_estimated": false
+  },
+  "adoption_gates": {
+    "independent_llm_ABC": false,
+    "mean_llm_quality_gain_at_least_20": null,
+    "body_value": null,
+    "natural_selection_and_E2E": false,
+    "actual_host_deployment": false,
+    "final_adoption": false,
+    "mechanical_outcome_gates": true
+  },
+  "limitations": [
+    "No valid LLM evaluation",
+    "No C condition",
+    "No same-assets body ablation",
+    "No measured actual model exposure or tokens",
+    "Linux/Python 3.12.16/Git 2.56.1 only",
+    "2 pre-existing environment failures and 63 skips",
+    "No atime or concurrent writer guarantee",
+    "Three repeats only"
+  ],
+  "protocol_full_conformance": false,
+  "protocol_deviations": [
+    {
+      "area": "development diagnostics timeout",
+      "registered_cli_seconds": 30,
+      "actual_cli_seconds": null,
+      "actual_suite_seconds": 60,
+      "fifo_seconds": 2,
+      "effect": "same conditions applied to A/B; no ordinary CLI timeout observed"
+    },
+    {
+      "area": "development regression timeout",
+      "registered_cli_seconds": 30,
+      "actual_cli_seconds": 10,
+      "actual_suite_seconds": 300,
+      "fifo_seconds": 2,
+      "effect": "same conditions applied to A/B; baseline FIFO timeout counted"
+    },
+    {
+      "area": "independent contract1 timeout",
+      "registered_cli_seconds": 30,
+      "actual_cli_seconds": 20,
+      "effect": "frozen independently; no timeouts"
+    },
+    {
+      "area": "evaluator corrections",
+      "effect": "originals retained and both conditions rerun with same corrected scorer; details in METHOD_NOTES.md"
+    }
+  ],
+  "verification_repeats": {
+    "core": 3,
+    "independent_contract1": 3,
+    "independent_contract2": 3,
+    "regression_comparison": 3,
+    "performance": 3,
+    "existing_suite_comparison_per_suite_per_version": 1,
+    "final_installation_routes": 1
+  }
+}

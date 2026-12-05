@@ -1,0 +1,158 @@
+[
+  {
+    "sequence": 1,
+    "condition": "B",
+    "repeat": 3,
+    "exit_code": 0,
+    "elapsed_seconds_including_fixtures": 2.31560164099983,
+    "score": 100,
+    "core_criteria": {
+      "literal_path_ranges": true,
+      "hunk_context_independence": true,
+      "no_textconv_execution_or_transformation": true,
+      "symlink_must_not_block": true,
+      "literal_magic_filename_supported": true
+    },
+    "case_count": 13,
+    "case_errors": {},
+    "command": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "/workspace/scratch/17834794a54a/agentic-scan/evaluations/diffscope-2026-12-06/development_repro.py",
+      "--script",
+      "/workspace/scratch/17834794a54a/evaluation-work/development-comparison-v3-candidate1/trial-01/scope.py",
+      "--out-dir",
+      "/workspace/scratch/17834794a54a/evaluation-work/development-comparison-v3-candidate1/trial-01/observations",
+      "--assert-core"
+    ]
+  },
+  {
+    "sequence": 2,
+    "condition": "A",
+    "repeat": 2,
+    "exit_code": 1,
+    "elapsed_seconds_including_fixtures": 3.8588511220000328,
+    "score": 0,
+    "core_criteria": {
+      "literal_path_ranges": false,
+      "hunk_context_independence": false,
+      "no_textconv_execution_or_transformation": false,
+      "symlink_must_not_block": false,
+      "literal_magic_filename_supported": false
+    },
+    "case_count": 13,
+    "case_errors": {},
+    "command": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "/workspace/scratch/17834794a54a/agentic-scan/evaluations/diffscope-2026-12-06/development_repro.py",
+      "--script",
+      "/workspace/scratch/17834794a54a/evaluation-work/development-comparison-v3-candidate1/trial-02/scope.py",
+      "--out-dir",
+      "/workspace/scratch/17834794a54a/evaluation-work/development-comparison-v3-candidate1/trial-02/observations",
+      "--assert-core"
+    ]
+  },
+  {
+    "sequence": 3,
+    "condition": "B",
+    "repeat": 1,
+    "exit_code": 0,
+    "elapsed_seconds_including_fixtures": 2.0460644169997977,
+    "score": 100,
+    "core_criteria": {
+      "literal_path_ranges": true,
+      "hunk_context_independence": true,
+      "no_textconv_execution_or_transformation": true,
+      "symlink_must_not_block": true,
+      "literal_magic_filename_supported": true
+    },
+    "case_count": 13,
+    "case_errors": {},
+    "command": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "/workspace/scratch/17834794a54a/agentic-scan/evaluations/diffscope-2026-12-06/development_repro.py",
+      "--script",
+      "/workspace/scratch/17834794a54a/evaluation-work/development-comparison-v3-candidate1/trial-03/scope.py",
+      "--out-dir",
+      "/workspace/scratch/17834794a54a/evaluation-work/development-comparison-v3-candidate1/trial-03/observations",
+      "--assert-core"
+    ]
+  },
+  {
+    "sequence": 4,
+    "condition": "A",
+    "repeat": 3,
+    "exit_code": 1,
+    "elapsed_seconds_including_fixtures": 3.9859064570000555,
+    "score": 0,
+    "core_criteria": {
+      "literal_path_ranges": false,
+      "hunk_context_independence": false,
+      "no_textconv_execution_or_transformation": false,
+      "symlink_must_not_block": false,
+      "literal_magic_filename_supported": false
+    },
+    "case_count": 13,
+    "case_errors": {},
+    "command": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "/workspace/scratch/17834794a54a/agentic-scan/evaluations/diffscope-2026-12-06/development_repro.py",
+      "--script",
+      "/workspace/scratch/17834794a54a/evaluation-work/development-comparison-v3-candidate1/trial-04/scope.py",
+      "--out-dir",
+      "/workspace/scratch/17834794a54a/evaluation-work/development-comparison-v3-candidate1/trial-04/observations",
+      "--assert-core"
+    ]
+  },
+  {
+    "sequence": 5,
+    "condition": "A",
+    "repeat": 1,
+    "exit_code": 1,
+    "elapsed_seconds_including_fixtures": 3.8332994659999713,
+    "score": 0,
+    "core_criteria": {
+      "literal_path_ranges": false,
+      "hunk_context_independence": false,
+      "no_textconv_execution_or_transformation": false,
+      "symlink_must_not_block": false,
+      "literal_magic_filename_supported": false
+    },
+    "case_count": 13,
+    "case_errors": {},
+    "command": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "/workspace/scratch/17834794a54a/agentic-scan/evaluations/diffscope-2026-12-06/development_repro.py",
+      "--script",
+      "/workspace/scratch/17834794a54a/evaluation-work/development-comparison-v3-candidate1/trial-05/scope.py",
+      "--out-dir",
+      "/workspace/scratch/17834794a54a/evaluation-work/development-comparison-v3-candidate1/trial-05/observations",
+      "--assert-core"
+    ]
+  },
+  {
+    "sequence": 6,
+    "condition": "B",
+    "repeat": 2,
+    "exit_code": 0,
+    "elapsed_seconds_including_fixtures": 2.063149486000384,
+    "score": 100,
+    "core_criteria": {
+      "literal_path_ranges": true,
+      "hunk_context_independence": true,
+      "no_textconv_execution_or_transformation": true,
+      "symlink_must_not_block": true,
+      "literal_magic_filename_supported": true
+    },
+    "case_count": 13,
+    "case_errors": {},
+    "command": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "/workspace/scratch/17834794a54a/agentic-scan/evaluations/diffscope-2026-12-06/development_repro.py",
+      "--script",
+      "/workspace/scratch/17834794a54a/evaluation-work/development-comparison-v3-candidate1/trial-06/scope.py",
+      "--out-dir",
+      "/workspace/scratch/17834794a54a/evaluation-work/development-comparison-v3-candidate1/trial-06/observations",
+      "--assert-core"
+    ]
+  }
+]

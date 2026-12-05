@@ -1,0 +1,13 @@
+{
+  "candidate_scripts_used_for_selfcheck": false,
+  "command": [
+    "python",
+    "test_evaluator.py"
+  ],
+  "errors": 0,
+  "failures": 0,
+  "reported_duration_seconds": 4.154,
+  "result": "OK",
+  "returncode": 0,
+  "tests_run": 40
+}

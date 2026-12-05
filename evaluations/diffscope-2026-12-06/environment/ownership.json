@@ -1,0 +1,6 @@
+{
+  "euid": 1000,
+  "root_owner": 1000,
+  "test": "privacy-scan/tests/test_install_aliases_demo.py::DemoTests.test_output_directory_of_another_user_is_refused",
+  "observation": "Non-root branch uses / as foreign-owned directory. In this environment / is owned by the effective user; the fixture assumption does not hold."
+}

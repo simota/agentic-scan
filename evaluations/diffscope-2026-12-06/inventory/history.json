@@ -1,0 +1,32 @@
+{
+  "observed_at_utc": "2026-12-05T16:26:04.310579+00:00",
+  "issue_query": {
+    "url": "https://api.github.com/repos/simota/agentic-scan/issues?state=all&per_page=100",
+    "response": []
+  },
+  "history": [
+    {
+      "command": [
+        "git",
+        "log",
+        "-12",
+        "--format=%H\t%aI\t%s",
+        "e2c07bc40d0d4370cc0b0d5aeb785418f2d631f5"
+      ],
+      "stdout": "e2c07bc40d0d4370cc0b0d5aeb785418f2d631f5\t2026-11-19T16:11:10+09:00\tdocs: describe the diff mode in the READMEs and the landing page\n999d4b519f91371787ce4d6fc0338fd4b4d45e0b\t2026-11-19T16:00:16+09:00\tfeat: add a diff-scoped review mode to every scan skill\n61315240573e6986a1aeb14fd61564638527edd5\t2026-11-19T13:08:34+09:00\tfeat(site): add Open Graph images and absolute canonical and hreflang URLs\n7fe4214dfb9dd7b1a325101057d542270aa3d202\t2026-11-19T13:03:08+09:00\tci: publish the landing page with GitHub Pages\na2e92eda4bcc9b0d4676c8d66071f3925d4b22d6\t2026-11-19T12:57:36+09:00\tfix(prompt-scan): translate the N/A perspective status as 該当なし\n0d34d0a77fafa55d7bf5c041a2e58832b2b25df4\t2026-11-19T12:56:34+09:00\tfix(prompt-scan): translate the applied perspective status as 適用\n06990fe6a6968b0d360b80d2f0568fe90e439bd0\t2026-11-19T12:54:12+09:00\tdocs(site): recapture the Japanese architecture- and prompt-scan screenshots\n6df31ea3f0e947cca297c78c785ef7439c86ae8b\t2026-11-19T12:54:12+09:00\tfeat: show perspective names and statuses in Japanese in Japanese reports\na46f5eaa9ec0c5a0743765e07b1fb369e1c093e0\t2026-11-19T12:38:02+09:00\tdocs(lp): document the bilingual landing page and show Japanese architecture-scan data\n2d9c84bdc3a08c7d9f0eff213524ca9ec5057bc4\t2026-11-19T12:38:02+09:00\tdocs(bug-scan): translate the diagram sample page into English\n6864f96621c33316adb975f8bf352307345d8f6b\t2026-11-19T12:38:02+09:00\tfeat: add Japanese samples to the six skills that had only English\nb6fa538a38552e7c76bb82b6aacf50c376440c28\t2026-11-19T12:19:29+09:00\tfeat(site): make English the default landing page with a Japanese version\n"
+    },
+    {
+      "command": [
+        "git",
+        "log",
+        "--follow",
+        "--format=%H\t%aI\t%s",
+        "e2c07bc40d0d4370cc0b0d5aeb785418f2d631f5",
+        "--",
+        "architecture-scan/skills/architecture-scan/scripts/diffscope.py"
+      ],
+      "stdout": "999d4b519f91371787ce4d6fc0338fd4b4d45e0b\t2026-11-19T16:00:16+09:00\tfeat: add a diff-scoped review mode to every scan skill\n"
+    }
+  ],
+  "prior_model_run_logs": "not available in requested repository; no personal history searched"
+}

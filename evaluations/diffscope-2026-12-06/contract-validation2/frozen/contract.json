@@ -1,0 +1,60 @@
+{
+  "benchmark": "independent-cli-contract-validation-2",
+  "contract_version": "corrected-before-candidate-execution",
+  "language": "Japanese report; fixture text may be ASCII or Unicode",
+  "seed": 20261207,
+  "repetitions": 3,
+  "candidate_labels": ["X", "Y"],
+  "timeout_seconds": 30,
+  "fifo_timeout_seconds": 2,
+  "scope_cli": "scope <repo> [--base REF] [--head REF] [--worktree] [--path PATHSPEC ...] --out OUT",
+  "locate_cli": "locate JSON LOCATION... [--near N] [--json]",
+  "scope_rules": [
+    "A repository root or a directory inside it is accepted; JSON file paths are root-relative.",
+    "Implicit base searches origin/HEAD, main, master, in that order. If none exists, nonzero exit with a reason requesting an explicit base is required.",
+    "Committed comparison is merge-base(base,head) to head; omitted head is HEAD.",
+    "Worktree comparison is merge-base(base,HEAD) to final filesystem state, including net staged and unstaged changes and eligible untracked files. head_commit is null.",
+    "Required top-level fields: tool='diffscope', version=1, base, head, merge_base, head_commit, worktree, pathspecs, files, totals, scope. repo is optional.",
+    "Required file fields: path, status, old_path, binary, changed, removed_at, added_lines, removed_lines. An untracked boolean is not required.",
+    "Statuses used by tests: added, modified, deleted, renamed, typechange, untracked. No extra unmerged or sparse-checkout support is inferred.",
+    "changed contains exactly the actual new-side changed lines of a zero-context Git diff; equivalent interval subdivisions are accepted.",
+    "A deletion-only hunk adds no changed range; its new-side start, including zero, is recorded in removed_at.",
+    "Binary and mode-only changes have no changed lines and zero added/removed line counts. Symlinks use their link contents, as Git does.",
+    "Explicit pathspecs preserve Git semantics. No implicit directory exclusions are permitted.",
+    "Repository source, index, and Git metadata must not change. Repository-configured external helpers and commands must not execute.",
+    "If a potentially dangerous operation cannot be performed safely, a nonzero exit with a reason is acceptable. All output paths used here are outside audited repositories."
+  ],
+  "locate_rules": [
+    "Results are changed, file, deleted, or outside; there is no near result label.",
+    "Default near is zero; --near N extends changed ranges by N on each side.",
+    "A removed_at point p matches changed when p-N <= line <= p+N+1.",
+    "A deleted file is classified deleted.",
+    "Otherwise, a known file is file and an unknown file is outside.",
+    "An exact known path is checked before interpreting a trailing :number as a line number.",
+    "No undocumented JSON result key or wrapper shape is imposed; a single-location JSON result must contain the correct category value."
+  ],
+  "preparation_corrections": [
+    {
+      "stage": "before suite freeze and before receiving or executing candidates",
+      "reason": "Parent corrected inaccuracies in the initial public contract; this was not prompted by candidate results.",
+      "initial_inaccuracies": [
+        "type_changed status", "required repo field", "untracked boolean field",
+        "locate near label and default near=8", "HEAD fallback for implicit base",
+        "deletion-only hunk represented by an old-side anchor in changed"
+      ],
+      "corrected_values": [
+        "typechange status", "repo optional", "binary and removed_at file fields; untracked status",
+        "changed/file/deleted/outside and default near=0", "nonzero implicit-base error if no origin/HEAD, main, or master",
+        "changed=[] for a deletion-only hunk and new-side start in removed_at"
+      ]
+    }
+  ],
+  "environment": {
+    "git_identity": "Contract Validator <validator@example.invalid>",
+    "git_date": "2002-03-04T05:06:07+0000",
+    "global_config": "disabled with GIT_CONFIG_GLOBAL=/dev/null and GIT_CONFIG_NOSYSTEM=1",
+    "trial": "fresh repository, HOME, XDG_CONFIG_HOME, TMPDIR and a newly constructed environment for every candidate-task-repetition",
+    "audit": "recursive pre/post snapshot of source, index and all Git metadata, including file hashes, modes, sizes, link targets and file mtime_ns; output files are outside repositories",
+    "limitation": "shared operating system and executable black-box evaluation; neither complete execution isolation nor an LLM comparison is claimed"
+  }
+}

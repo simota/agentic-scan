@@ -1,0 +1,6 @@
+{
+  "exit_code": 0,
+  "helper_executed": true,
+  "stdout": "Diff HEAD...working tree (merge base 31d4e0ba197d): 1 files, +1/-1 lines\n  modified   module  +1/-1\n",
+  "stderr": ""
+}

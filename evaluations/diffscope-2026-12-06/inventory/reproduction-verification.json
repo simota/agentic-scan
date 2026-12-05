@@ -1,0 +1,174 @@
+{
+  "baseline": "e2c07bc40d0d4370cc0b0d5aeb785418f2d631f5",
+  "checks": {
+    "summary_except_git_status_equal": true,
+    "files_tsv_byte_identical": true,
+    "raw_machine_fields_equal": true,
+    "curated_totals_equal": true,
+    "curated_skills_equal": true,
+    "clone_git_metadata_unchanged": true,
+    "empty_worktree": true,
+    "rerun_refused_without_overwrite": true,
+    "inside_repo_output_refused": true,
+    "archive_raw_byte_identical": true,
+    "archive_replay_totals_equal": true
+  },
+  "totals": {
+    "skills": 12,
+    "payload_files": 376,
+    "payload_bytes": 6654297,
+    "skill_bytes": 290242,
+    "reference_files": 116,
+    "reference_bytes": 1141896,
+    "python_modules": 164,
+    "test_files": 370,
+    "test_definitions_ast": 5465,
+    "exact_duplicate_groups": 14,
+    "exact_duplicate_extra_bytes": 905142
+  },
+  "files_tsv_sha256": "f2eaed6429b275ab60beb6c6e417e0b5be2942aae796ec780260910184bb880e",
+  "raw_machine_keys_compared": [
+    "head",
+    "skills",
+    "files",
+    "exact_duplicate_groups",
+    "same_relative_path_groups",
+    "all_tracked_workflows"
+  ],
+  "commands": [
+    {
+      "argv": [
+        "git",
+        "init",
+        "-q",
+        "-b",
+        "main",
+        "/workspace/scratch/17834794a54a/inventory-notes/reproduction-check/clone"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "-C",
+        "/workspace/scratch/17834794a54a/inventory-notes/reproduction-check/clone",
+        "fetch",
+        "--no-tags",
+        "--depth=1",
+        "/workspace/scratch/17834794a54a/agentic-scan",
+        "e2c07bc40d0d4370cc0b0d5aeb785418f2d631f5"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "From /workspace/scratch/17834794a54a/agentic-scan\n * branch            e2c07bc40d0d4370cc0b0d5aeb785418f2d631f5 -> FETCH_HEAD\n"
+    },
+    {
+      "argv": [
+        "git",
+        "-C",
+        "/workspace/scratch/17834794a54a/inventory-notes/reproduction-check/clone",
+        "update-ref",
+        "refs/heads/main",
+        "FETCH_HEAD"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "/workspace/scratch/17834794a54a/inventory-notes/reproduction-check/relocated-tools/inventory_extract.py",
+        "--repo",
+        "/workspace/scratch/17834794a54a/inventory-notes/reproduction-check/clone",
+        "--out",
+        "/workspace/scratch/17834794a54a/inventory-notes/reproduction-check/fresh"
+      ],
+      "exit_code": 0,
+      "stdout": "{\n  \"head\": \"e2c07bc40d0d4370cc0b0d5aeb785418f2d631f5\",\n  \"git_status\": null,\n  \"skill_count\": 12,\n  \"payload_files\": 376,\n  \"payload_bytes\": 6654297,\n  \"exact_duplicate_groups\": 14,\n  \"exact_duplicate_extra_bytes\": 905142,\n  \"skills\": [\n    {\n      \"name\": \"architecture-scan\",\n      \"skill_bytes\": 26420,\n      \"references\": 7,\n      \"reference_bytes\": 92111,\n      \"scripts\": 8,\n      \"payload_files\": 23,\n      \"payload_bytes\": 470154,\n      \"tests\": 51,\n      \"test_definitions_ast\": 493,\n      \"unknown_imports\": []\n    },\n    {\n      \"name\": \"bug-scan\",\n      \"skill_bytes\": 11596,\n      \"references\": 11,\n      \"reference_bytes\": 28405,\n      \"scripts\": 19,\n      \"payload_files\": 36,\n      \"payload_bytes\": 422951,\n      \"tests\": 5,\n      \"test_definitions_ast\": 99,\n      \"unknown_imports\": []\n    },\n    {\n      \"name\": \"data-integrity-scan\",\n      \"skill_bytes\": 25475,\n      \"references\": 9,\n      \"reference_bytes\": 96722,\n      \"scripts\": 9,\n      \"payload_files\": 26,\n      \"payload_bytes\": 429405,\n      \"tests\": 8,\n      \"test_definitions_ast\": 288,\n      \"unknown_imports\": []\n    },\n    {\n      \"name\": \"infra-security-scan\",\n      \"skill_bytes\": 20056,\n      \"references\": 11,\n      \"reference_bytes\": 87097,\n      \"scripts\": 14,\n      \"payload_files\": 34,\n      \"payload_bytes\": 748853,\n      \"tests\": 54,\n      \"test_definitions_ast\": 858,\n      \"unknown_imports\": []\n    },\n    {\n      \"name\": \"logic-scan\",\n      \"skill_bytes\": 27306,\n      \"references\": 9,\n      \"reference_bytes\": 98496,\n      \"scripts\": 9,\n      \"payload_files\": 26,\n      \"payload_bytes\": 435680,\n      \"tests\": 11,\n      \"test_definitions_ast\": 303,\n      \"unknown_imports\": []\n    },\n    {\n      \"name\": \"performance-scan\",\n      \"skill_bytes\": 27743,\n      \"references\": 7,\n      \"reference_bytes\": 78337,\n      \"scripts\": 9,\n      \"payload_files\": 25,\n      \"payload_bytes\": 379963,\n      \"tests\": 31,\n      \"test_definitions_ast\": 285,\n      \"unknown_imports\": []\n    },\n    {\n      \"name\": \"privacy-scan\",\n      \"skill_bytes\": 24371,\n      \"references\": 7,\n      \"reference_bytes\": 85971,\n      \"scripts\": 9,\n      \"payload_files\": 24,\n      \"payload_bytes\": 360961,\n      \"tests\": 32,\n      \"test_definitions_ast\": 384,\n      \"unknown_imports\": []\n    },\n    {\n      \"name\": \"prompt-scan\",\n      \"skill_bytes\": 19698,\n      \"references\": 7,\n      \"reference_bytes\": 53588,\n      \"scripts\": 13,\n      \"payload_files\": 30,\n      \"payload_bytes\": 470611,\n      \"tests\": 15,\n      \"test_definitions_ast\": 179,\n      \"unknown_imports\": []\n    },\n    {\n      \"name\": \"prune-scan\",\n      \"skill_bytes\": 20178,\n      \"references\": 10,\n      \"reference_bytes\": 77312,\n      \"scripts\": 16,\n      \"payload_files\": 32,\n      \"payload_bytes\": 615848,\n      \"tests\": 56,\n      \"test_definitions_ast\": 654,\n      \"unknown_imports\": []\n    },\n    {\n      \"name\": \"security-scan\",\n      \"skill_bytes\": 39780,\n      \"references\": 18,\n      \"reference_bytes\": 266979,\n      \"scripts\": 28,\n      \"payload_files\": 55,\n      \"payload_bytes\": 1214968,\n      \"tests\": 81,\n      \"test_definitions_ast\": 1204,\n      \"unknown_imports\": []\n    },\n    {\n      \"name\": \"test-gap-scan\",\n      \"skill_bytes\": 24362,\n      \"references\": 9,\n      \"reference_bytes\": 77113,\n      \"scripts\": 10,\n      \"payload_files\": 28,\n      \"payload_bytes\": 423395,\n      \"tests\": 8,\n      \"test_definitions_ast\": 281,\n      \"unknown_imports\": []\n    },\n    {\n      \"name\": \"ux-scan\",\n      \"skill_bytes\": 23257,\n      \"references\": 11,\n      \"reference_bytes\": 99765,\n      \"scripts\": 20,\n      \"payload_files\": 37,\n      \"payload_bytes\": 681508,\n      \"tests\": 18,\n      \"test_definitions_ast\": 437,\n      \"unknown_imports\": []\n    }\n  ]\n}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "/workspace/scratch/17834794a54a/inventory-notes/reproduction-check/relocated-tools/finalize_inventory.py",
+        "--repo",
+        "/workspace/scratch/17834794a54a/inventory-notes/reproduction-check/clone",
+        "--out",
+        "/workspace/scratch/17834794a54a/inventory-notes/reproduction-check/fresh"
+      ],
+      "exit_code": 0,
+      "stdout": "{\n  \"written\": [\n    \"inventory.json\",\n    \"inventory.md\"\n  ],\n  \"totals\": {\n    \"skills\": 12,\n    \"payload_files\": 376,\n    \"payload_bytes\": 6654297,\n    \"skill_bytes\": 290242,\n    \"reference_files\": 116,\n    \"reference_bytes\": 1141896,\n    \"python_modules\": 164,\n    \"test_files\": 370,\n    \"test_definitions_ast\": 5465,\n    \"exact_duplicate_groups\": 14,\n    \"exact_duplicate_extra_bytes\": 905142\n  },\n  \"unknown_python_imports\": {\n    \"architecture-scan\": [],\n    \"bug-scan\": [],\n    \"data-integrity-scan\": [],\n    \"infra-security-scan\": [],\n    \"logic-scan\": [],\n    \"performance-scan\": [],\n    \"privacy-scan\": [],\n    \"prompt-scan\": [],\n    \"prune-scan\": [],\n    \"security-scan\": [],\n    \"test-gap-scan\": [],\n    \"ux-scan\": []\n  }\n}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "/workspace/scratch/17834794a54a/inventory-notes/reproduction-check/relocated-tools/inventory_extract.py",
+        "--repo",
+        "/workspace/scratch/17834794a54a/inventory-notes/reproduction-check/clone",
+        "--out",
+        "/workspace/scratch/17834794a54a/inventory-notes/reproduction-check/fresh"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Traceback (most recent call last):\n  File \"/workspace/scratch/17834794a54a/inventory-notes/reproduction-check/relocated-tools/inventory_extract.py\", line 39, in <module>\n    OUT.mkdir(parents=True, exist_ok=False)\n  File \"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py\", line 1311, in mkdir\n    os.mkdir(self, mode)\nFileExistsError: [Errno 17] File exists: '/workspace/scratch/17834794a54a/inventory-notes/reproduction-check/fresh'\n"
+    },
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "/workspace/scratch/17834794a54a/inventory-notes/reproduction-check/relocated-tools/finalize_inventory.py",
+        "--repo",
+        "/workspace/scratch/17834794a54a/inventory-notes/reproduction-check/clone",
+        "--out",
+        "/workspace/scratch/17834794a54a/inventory-notes/reproduction-check/fresh"
+      ],
+      "exit_code": 2,
+      "stdout": "",
+      "stderr": "usage: finalize_inventory.py [-h] --repo REPO --out OUT\nfinalize_inventory.py: error: refusing to overwrite /workspace/scratch/17834794a54a/inventory-notes/reproduction-check/fresh/inventory.json; use a fresh output directory\n"
+    },
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "/workspace/scratch/17834794a54a/inventory-notes/reproduction-check/relocated-tools/inventory_extract.py",
+        "--repo",
+        "/workspace/scratch/17834794a54a/inventory-notes/reproduction-check/clone",
+        "--out",
+        "/workspace/scratch/17834794a54a/inventory-notes/reproduction-check/clone/protected"
+      ],
+      "exit_code": 2,
+      "stdout": "",
+      "stderr": "usage: inventory_extract.py [-h] --repo REPO --out OUT\ninventory_extract.py: error: --out must be outside the clone and its Git metadata\n"
+    },
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "/workspace/scratch/17834794a54a/inventory-notes/reproduction-check/relocated-tools/finalize_inventory.py",
+        "--repo",
+        "/workspace/scratch/17834794a54a/inventory-notes/reproduction-check/clone",
+        "--out",
+        "/workspace/scratch/17834794a54a/inventory-notes/reproduction-check/clone/protected"
+      ],
+      "exit_code": 2,
+      "stdout": "",
+      "stderr": "usage: finalize_inventory.py [-h] --repo REPO --out OUT\nfinalize_inventory.py: error: --out must be outside the clone and its Git metadata\n"
+    },
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "/workspace/scratch/17834794a54a/inventory-notes/reproduction-check/relocated-tools/finalize_inventory.py",
+        "--repo",
+        "/workspace/scratch/17834794a54a/inventory-notes/reproduction-check/clone",
+        "--out",
+        "/workspace/scratch/17834794a54a/inventory-notes/reproduction-check/archived-raw"
+      ],
+      "exit_code": 0,
+      "stdout": "{\n  \"written\": [\n    \"inventory.json\",\n    \"inventory.md\"\n  ],\n  \"totals\": {\n    \"skills\": 12,\n    \"payload_files\": 376,\n    \"payload_bytes\": 6654297,\n    \"skill_bytes\": 290242,\n    \"reference_files\": 116,\n    \"reference_bytes\": 1141896,\n    \"python_modules\": 164,\n    \"test_files\": 370,\n    \"test_definitions_ast\": 5465,\n    \"exact_duplicate_groups\": 14,\n    \"exact_duplicate_extra_bytes\": 905142\n  },\n  \"unknown_python_imports\": {\n    \"architecture-scan\": [],\n    \"bug-scan\": [],\n    \"data-integrity-scan\": [],\n    \"infra-security-scan\": [],\n    \"logic-scan\": [],\n    \"performance-scan\": [],\n    \"privacy-scan\": [],\n    \"prompt-scan\": [],\n    \"prune-scan\": [],\n    \"security-scan\": [],\n    \"test-gap-scan\": [],\n    \"ux-scan\": []\n  }\n}\n",
+      "stderr": ""
+    }
+  ],
+  "python": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]",
+  "git_version": "git version 2.56.1"
+}

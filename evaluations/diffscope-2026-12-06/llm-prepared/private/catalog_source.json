@@ -1,0 +1,66 @@
+{
+  "schema_version": "1.0",
+  "skills": [
+    {
+      "description": "Read-only architecture review of your own app: maps modules, dependencies, data ownership and hotspots, then checks layering, boundaries, coupling, cohesion, consistency, failure handling (timeouts, retries), contracts, config, testability and operability (shutdown, probes). Outputs a dashboard and a report. Use for design and reliability audits. Not for security, performance or refactoring.",
+      "name": "architecture-scan",
+      "source_descriptor_sha256": "61f9bcbbf60a2e0ddd9a4be036539bb12d28523a31085b8e7b2cd9171969ee4e"
+    },
+    {
+      "description": "Read-only review of how bugs enter your own app: classifies fixes from git history, traces origins with graded evidence, finds the same entry still in code, and tracks each defect's relations, repro steps, risk, hazard, screens, APIs and DB. Dashboard with diagrams + PDF. Use to map injection paths, recurring patterns or a defect register. Not for fixing one live bug.",
+      "name": "bug-scan",
+      "source_descriptor_sha256": "49db5bcb03aa5b3b61564bfc34a9d31e69e550d8504ba9cf00ad703d853b8b26"
+    },
+    {
+      "description": "Read-only review of an app's data layer: maps core tables, every write path, schema and migrations, then finds where data can be corrupted, lost or locked: missing constraints, app-only invariants, locking migrations, unsafe deploys and backfills, transaction gaps, lost updates, cascades, money as float, duplicate keys. Dashboard + report; never touches a database. Not for query speed.",
+      "name": "data-integrity-scan",
+      "source_descriptor_sha256": "e522b075019686812c9b33e0a6f7684923952dbfa8e4070c0881622594a22e95"
+    },
+    {
+      "description": "Static security review of cloud infrastructure from its configuration: Terraform/OpenTofu, plan JSON, CloudFormation, Kubernetes manifests and read-only config exports for AWS and GCP. Maps exposure, identity and trust, then traces attack paths to crown-jewel data. Outputs a dashboard and a PDF report. Read-only; never calls cloud APIs.",
+      "name": "infra-security-scan",
+      "source_descriptor_sha256": "d1900f59cb0d5b2fcf6bdffd0252428053abb251bc4f020764af93cd108ca9b1"
+    },
+    {
+      "description": "Read-only review of an app's business logic: maps core flows and the rules they must obey, then finds where code returns a wrong result on realistic input: off-by-one, inverted conditions, zero read as missing, rounding, time zones, illegal state transitions, aggregation, locale, stale async results, duplicated rules. Each finding has a counterexample. Dashboard + report; never edits.",
+      "name": "logic-scan",
+      "source_descriptor_sha256": "fe9bab606b9c219e58343dc6ebfbf90d767070b5c70b5a2dd20e4ff155757937"
+    },
+    {
+      "description": "Static, read-only performance review of an application's own source. Use to find bottlenecks, slow pages, endpoints or jobs, or scalability risks, or to list what to check. Maps hot paths and data volumes, then checks N+1 and unbounded queries, indexes, complexity, memory, blocking I/O, caching, pools, payloads, front-end bundles and jobs. Outputs a dashboard and a report.",
+      "name": "performance-scan",
+      "source_descriptor_sha256": "8de745e8b17abd67563f0ce13c2667fd5070cb02531f72e145abd88c97c9a51a"
+    },
+    {
+      "description": "Static privacy review of an application's own source: maps personal data, where it flows and who receives it, then checks minimisation, consent, retention and deletion, data subject rights, third-party sharing, logs and telemetry, exposure, storage, tracking and copies. Outputs a dashboard and a report. Read-only; not legal advice. Use to find privacy gaps or list what to check.",
+      "name": "privacy-scan",
+      "source_descriptor_sha256": "43aba9000d5e4467efb23ea5bfe6a4cb1edd0a4fc52819e93bccf854160de1ef"
+    },
+    {
+      "description": "Static review of the LLM prompts in a codebase: inventories system prompts, templates, tool and agent definitions and the code that assembles them, then reports defects (broken variables, contradictions, output-contract mismatch, injection boundaries, truncation) and improvement proposals. Outputs a dashboard and a PDF report. Read-only. Use to audit prompts, CLAUDE.md/AGENTS.md or skills.",
+      "name": "prompt-scan",
+      "source_descriptor_sha256": "94553945b8731379b7047128949d9246bb5ba35e240e3c7194c992dc45452051"
+    },
+    {
+      "description": "Read-only minus-design review of an app repo: maps purpose and consumers, then finds what does not earn its place: dead code, workaround comments, unused features, flags, deps, config, data, assets, tests, duplicates, API surface, integrations, over-built or out-of-purpose features. Dashboard + PDF; never deletes. Use when asked what to remove or simplify. Not for speed, structure or security.",
+      "name": "prune-scan",
+      "source_descriptor_sha256": "9aa6f66f61c66d7a39e604580e695730898242411ada30415cb0f196a59278a5"
+    },
+    {
+      "description": "Static security review of an application's own source: maps routes, auth and tenancy, then checks authn/authz, cross-tenant access, API parameter tampering, injection, uploads, secrets, config, vulnerable/malicious dependencies, supply chain. Outputs a dashboard and a PDF report. Read-only. Use when asked to audit a codebase for vulnerabilities or data-isolation gaps, or to list what to check.",
+      "name": "security-scan",
+      "source_descriptor_sha256": "6909999360abea829866648e4339f6891aabb991825646a2ed9a3a07040d20de"
+    },
+    {
+      "description": "Read-only review of an app's test suite: maps critical flows, escaped defects and the test map, then finds where a defect would slip through: untested critical paths, missing edge and error cases, weak assertions, unfaithful mocks, flakiness, shared state, missing contract tests, skipped tests, suites CI never runs. Each finding says what to assert. Dashboard + report; never edits.",
+      "name": "test-gap-scan",
+      "source_descriptor_sha256": "78df6e5f23beaeaa51dd95fd9f9a7da7cc034decf6190d219714c6049f8c4737"
+    },
+    {
+      "description": "Read-only review of an app's design, layout and UI/UX: maps screens, primary flows, tokens and viewports, then checks navigation, layout, responsive, hierarchy, components, states, forms, feedback, microcopy, accessibility, motion and i18n layout. Outputs a dashboard and a PDF report. Use for UI/UX audits or before a redesign. Not for brand voice or palette, speed, or security.",
+      "name": "ux-scan",
+      "source_descriptor_sha256": "e44b6ea76cd90df5278c904537b3379c9543dbd5c005010a898317738c871813"
+    }
+  ],
+  "source_note": "Only root README and SKILL name/description/use descriptions informed these tasks; no workflow, tests, shared code, evaluations, history, or diff was inspected."
+}

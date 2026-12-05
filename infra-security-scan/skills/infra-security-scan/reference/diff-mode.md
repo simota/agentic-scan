@@ -20,7 +20,7 @@ python3 scripts/diffscope.py scope <repo> --base <base> --out <scratch>/diff.jso
 | This branch against its base | `--base <base branch>` (default: `origin/HEAD`, then `main`, then `master`) |
 | A commit range `A..B` or `A...B` | `--base A --head B` (the diff is always taken from the merge base, as a pull request shows it) |
 | A pull request | Its base branch as `--base` and its head commit as `--head`; fetching the head is the requester's step when it is not local |
-| Uncommitted work | `--worktree` (staged, unstaged and untracked files) |
+| Uncommitted work | `--base HEAD --worktree` (net staged + unstaged changes against HEAD, plus untracked files) |
 | Only part of the change | `--path <pathspec>`, repeatable |
 
 It writes each changed file with its status (`added`, `modified`, `deleted`,

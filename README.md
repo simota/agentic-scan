@@ -81,6 +81,16 @@ agentic-scan/
 Each `<name>/` directory was imported from its former standalone repository
 (`simota/<name>`) with its full git history.
 
+### Maintaining the shared diff helper
+
+Edit `shared/diffscope.py`, then run `make sync-diffscope`. The copies in each
+skill's `scripts/` directory are distribution files: they stay self-contained
+when a skill is copied or symlinked without the rest of this repository.
+`make check-diffscope` detects missing or different copies without writing
+them. The root `make test` and `make check` run this check and the shared
+regression tests before the individual skill suites. `ONLY` limits the skill
+suites; it still checks every shared copy.
+
 ## Usage
 
 From the repository root:

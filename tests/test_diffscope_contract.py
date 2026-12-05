@@ -1,8 +1,10 @@
 """Black-box regressions for review scope, independent of the parser design."""
 import json
+import hashlib
 import os
 from pathlib import Path
 import random
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -23,6 +25,8 @@ class ScopeContract(unittest.TestCase):
         self.env = {**os.environ, "GIT_CONFIG_GLOBAL": os.devnull, "GIT_CONFIG_NOSYSTEM": "1",
                     "GIT_AUTHOR_NAME": "Fixture", "GIT_AUTHOR_EMAIL": "fixture@example.invalid",
                     "GIT_COMMITTER_NAME": "Fixture", "GIT_COMMITTER_EMAIL": "fixture@example.invalid",
+                    "GIT_AUTHOR_DATE": "2001-01-01T00:00:00+00:00",
+                    "GIT_COMMITTER_DATE": "2001-01-01T00:00:00+00:00",
                     "TMPDIR": str(self.directory), "PYTHONDONTWRITEBYTECODE": "1"}
         for key in ["GIT_DIR", "GIT_WORK_TREE", "GIT_INDEX_FILE", "GIT_DIFF_OPTS"]:
             self.env.pop(key, None)
@@ -94,6 +98,101 @@ class ScopeContract(unittest.TestCase):
         data = self.scope()
         self.assertEqual({f["path"]: f["changed"] for f in data["files"]}, expected)
         self.assertEqual(data["totals"], {"files": len(names), "added_lines": len(names), "removed_lines": len(names)})
+        locations = {name + ":" + str(ranges[0][0]): "changed" for name, ranges in expected.items()}
+        self.assertEqual(self.locate(*locations, extra=("--near", "0")), locations)
+
+    def test_staged_deletion_then_recreation_compares_final_contents(self):
+        originals = {"restored.txt": "same\n", "changed.txt": "old\nline\n",
+                     "longer.txt": "start\n"}
+        for name, contents in originals.items():
+            self.write(name, contents)
+        self.commit()
+        self.git("rm", "--", *originals)
+        self.write("restored.txt", originals["restored.txt"])
+        self.write("changed.txt", "new\nline\n")
+        self.write("longer.txt", "start\nsecond\nthird\n")
+        files = {entry["path"]: entry for entry in self.scope("--worktree")["files"]}
+        self.assertEqual(set(files), {"changed.txt", "longer.txt"})
+        self.assertEqual(files["changed.txt"]["status"], "modified")
+        self.assertEqual(files["changed.txt"]["changed"], [[1, 1]])
+        self.assertEqual(files["changed.txt"]["added_lines"], 1)
+        self.assertEqual(files["changed.txt"]["removed_lines"], 1)
+        self.assertEqual(files["longer.txt"]["status"], "modified")
+        self.assertEqual(files["longer.txt"]["changed"], [[2, 3]])
+        self.assertEqual(files["longer.txt"]["added_lines"], 2)
+        self.assertEqual(files["longer.txt"]["removed_lines"], 0)
+
+    def test_worktree_scope_does_not_refresh_copied_repository_index(self):
+        self.write("unchanged.txt", "same\n")
+        self.write("changed.txt", "old\n")
+        self.commit()
+        self.write("changed.txt", "new\n")
+        self.write("untracked.txt", "new\n")
+        copied = self.directory / "copied"
+        shutil.copytree(self.repo, copied, symlinks=True)
+        index = copied / ".git/index"
+        before = (index.read_bytes(), index.stat().st_mtime_ns,
+                  (copied / ".git").stat().st_mtime_ns)
+        files = self.scope("--worktree", repo=copied)["files"]
+        self.assertEqual({entry["path"] for entry in files}, {"changed.txt", "untracked.txt"})
+        self.assertEqual((index.read_bytes(), index.stat().st_mtime_ns,
+                          (copied / ".git").stat().st_mtime_ns), before)
+
+    def test_recreated_tracked_file_remains_in_scope_when_now_ignored(self):
+        self.write("tracked.log", "old\n")
+        self.commit()
+        self.write(".gitignore", "*.log\n")
+        self.commit("ignore future logs")
+        self.git("rm", "--", "tracked.log")
+        self.write("tracked.log", "new\n")
+        entry, = self.scope("--worktree")["files"]
+        self.assertEqual(entry["path"], "tracked.log")
+        self.assertEqual(entry["status"], "modified")
+        self.assertEqual(entry["changed"], [[1, 1]])
+        self.assertEqual(entry["added_lines"], 1)
+        self.assertEqual(entry["removed_lines"], 1)
+
+    def test_removed_gitlink_replaced_by_plain_directory_keeps_vendored_files(self):
+        child = self.repo / "vendor"
+        child.mkdir()
+        self.git("-C", child, "init", "-q", "-b", "main")
+        self.write("vendor/library.txt", "old\n")
+        self.git("-C", child, "add", "-A")
+        self.git("-C", child, "commit", "-qm", "library")
+        self.commit("parent gitlink")
+        self.git("rm", "--cached", "--", "vendor")
+        shutil.rmtree(child / ".git")
+        self.write("vendor/library.txt", "new\n")
+        files = {entry["path"]: entry for entry in self.scope("--worktree")["files"]}
+        self.assertEqual(set(files), {"vendor", "vendor/library.txt"})
+        self.assertEqual(files["vendor"]["status"], "deleted")
+        self.assertEqual(files["vendor/library.txt"]["status"], "untracked")
+        self.assertEqual(files["vendor/library.txt"]["changed"], [[1, 1]])
+
+    def test_sparse_index_scope_preserves_git_objects_and_metadata(self):
+        self.write("included/restored.txt", "old\n")
+        self.write("excluded/hidden.txt", "hidden\n")
+        self.commit()
+        self.git("sparse-checkout", "init", "--cone", "--sparse-index")
+        self.git("sparse-checkout", "set", "included")
+        self.git("rm", "--", "included/restored.txt")
+        self.write("included/restored.txt", "new\n")
+
+        def metadata():
+            result = {}
+            for path in [self.repo / ".git", *(self.repo / ".git").rglob("*")]:
+                info = path.lstat()
+                value = (hashlib.sha256(path.read_bytes()).hexdigest() if path.is_file()
+                         else os.readlink(path) if path.is_symlink() else None)
+                result[str(path.relative_to(self.repo))] = (info.st_mode, info.st_mtime_ns, value)
+            return result
+
+        before = metadata()
+        entry, = self.scope("--worktree")["files"]
+        self.assertEqual(entry["path"], "included/restored.txt")
+        self.assertEqual(entry["changed"], [[1, 1]])
+        self.assertEqual(entry["status"], "modified")
+        self.assertEqual(metadata(), before)
 
     def test_non_utf8_path_round_trips_without_replacement(self):
         self.write("base.py", "base\n")
@@ -185,11 +284,51 @@ class ScopeContract(unittest.TestCase):
         self.assertFalse(marker.exists(), "a configured helper executed")
         self.assertEqual(entry["changed"], [[1, 1]])
 
+    def test_missing_promisor_blob_does_not_execute_a_remote_helper(self):
+        self.write("source.py", "old\n")
+        self.commit()
+        missing = self.git("rev-parse", "main:source.py").strip().decode("ascii")
+        self.branch()
+        self.write("source.py", "new\n")
+        self.commit("change")
+        self.git("config", "core.repositoryformatversion", "1")
+        self.git("config", "extensions.partialClone", "origin")
+        self.git("config", "remote.origin.url", "scopeprobe::fixture")
+        self.git("config", "remote.origin.promisor", "true")
+        self.git("config", "remote.origin.partialclonefilter", "blob:none")
+        marker = self.directory / "remote-helper-executed"
+        binaries = self.directory / "bin"
+        binaries.mkdir()
+        helper = binaries / "git-remote-scopeprobe"
+        helper.write_text(f"#!{sys.executable}\nfrom pathlib import Path\n"
+                          f"Path({str(marker)!r}).write_text('executed')\nraise SystemExit(7)\n")
+        helper.chmod(0o755)
+        self.env["PATH"] = str(binaries) + os.pathsep + self.env["PATH"]
+        self.env["GIT_NO_LAZY_FETCH"] = "0"
+        (self.repo / ".git/objects" / missing[:2] / missing[2:]).unlink()
+        result = self.invoke("scope", self.repo, "--base", "main", "--out", self.out)
+        self.assertFalse(marker.exists(), "Git lazy fetch executed a configured remote helper")
+        self.assertEqual(result.returncode, 2, result.stderr)
+        self.assertFalse(self.out.exists())
+
     def test_active_worktree_clean_filter_is_blocked_before_execution(self):
         marker, command = self.converter()
         self.write(".gitattributes", "*.py filter=fixture\n")
         self.write("guard.py", "old\n")
         self.commit()
+        self.write("guard.py", "new\n")
+        self.git("config", "filter.fixture.clean", command)
+        result = self.invoke("scope", self.repo, "--base", "HEAD", "--worktree", "--out", self.out)
+        self.assertFalse(marker.exists(), "clean filter ran before refusal")
+        self.assertEqual(result.returncode, 2, result.stderr)
+        self.assertFalse(self.out.exists())
+
+    def test_recreated_path_cannot_bypass_clean_filter_preflight(self):
+        marker, command = self.converter()
+        self.write(".gitattributes", "*.py filter=fixture\n")
+        self.write("guard.py", "old\n")
+        self.commit()
+        self.git("rm", "--", "guard.py")
         self.write("guard.py", "new\n")
         self.git("config", "filter.fixture.clean", command)
         result = self.invoke("scope", self.repo, "--base", "HEAD", "--worktree", "--out", self.out)

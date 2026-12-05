@@ -15,10 +15,12 @@ new side, and prints the `meta.scope` line for the record.
 in a changed file but not on a changed line (`file`), in a deleted file
 (`deleted`) or outside the diff (`outside`).
 
-Read-only: runs only git commands that read the repository. Exit 0 on success,
-2 on a usage or git error. Output must be outside the reviewed repository.
+Read-only for the reviewed repository. A worktree comparison may construct a
+private index in scratch; the repository's index and files are not updated.
+Exit 0 on success, 2 on a usage or git error. Output must be outside the repository.
 """
 import argparse
+from contextlib import contextmanager
 import json
 import os
 import re
@@ -30,7 +32,7 @@ from pathlib import Path
 
 VERSION = 1
 HUNK = re.compile(rb"^@@ -(\d+)(?:,(\d+))? \+(\d+)(?:,(\d+))? @@")
-RAW = re.compile(rb"^:[0-7]{6} [0-7]{6} [0-9a-f]+ [0-9a-f]+ ([A-Z])[0-9]*$")
+RAW = re.compile(rb"^:([0-7]{6}) ([0-7]{6}) ([0-9a-f]+) ([0-9a-f]+) ([A-Z])[0-9]*$")
 STATUS = {"A": "added", "M": "modified", "D": "deleted", "R": "renamed",
           "C": "copied", "T": "typechange"}
 # A control character makes Git quote *both* header paths, including spaces.
@@ -45,14 +47,30 @@ class DiffError(Exception):
     pass
 
 
-def git(repo, *args, input_data=None, allowed=(0,)):
+class IndexView:
+    """An independent index and object store, with original objects read as alternates."""
+    def __init__(self, path, objects, alternates):
+        self.environment = {"GIT_INDEX_FILE": os.fspath(path),
+                            "GIT_OBJECT_DIRECTORY": os.fspath(objects),
+                            "GIT_ALTERNATE_OBJECT_DIRECTORIES": alternates}
+
+
+def git(repo, *args, input_data=None, allowed=(0,), index_file=None, environment=None):
     """Keep paths as bytes and suppress helpers even during repository discovery."""
     env = os.environ.copy()
+    if environment:
+        env.update(environment)
+    if isinstance(index_file, IndexView):
+        env.update(index_file.environment)
+    elif index_file is not None:
+        env["GIT_INDEX_FILE"] = os.fspath(index_file)
     env.pop("GIT_DIFF_OPTS", None)  # This variable overrides --unified on the CLI.
     env["GIT_OPTIONAL_LOCKS"] = "0"
+    env["GIT_NO_LAZY_FETCH"] = "1"
     proc = subprocess.run(
         ["git", "--no-pager", "-C", os.fspath(repo), "-c", "core.fsmonitor=false",
-         "-c", "core.quotePath=true", *args],
+         "-c", "core.quotePath=true", "-c", "diff.autoRefreshIndex=false",
+         "-c", "index.sparse=false", *args],
         input=input_data, capture_output=True, env=env)
     if proc.returncode not in allowed:
         detail = proc.stderr.decode("utf-8", "replace").strip()
@@ -162,20 +180,24 @@ def _patch_paths(line):
     return old[len(OLD_PREFIX):], new[len(NEW_PREFIX):]
 
 
-def parse_diff(data):
+def parse_diff(data, worktree=False):
     """Pair NUL-delimited raw records with patch blocks from the same git call."""
     if not data:
         return []
     raw, separator, patch = data.partition(b"\0\0")
     if not separator:
-        raise DiffError("git returned an incomplete raw/patch diff")
+        if not worktree or not data.endswith(b"\0"):
+            raise DiffError("git returned an incomplete raw/patch diff")
+        # With autoRefreshIndex disabled, an all-stat-only diff can consist of
+        # raw records alone. No patch separator is emitted in that case.
+        raw, patch = data[:-1], b""
     fields = raw.split(b"\0")
-    files, by_pair, i = [], {}, 0
+    files, by_pair, stat_candidates, i = [], {}, set(), 0
     while i < len(fields):
         match = RAW.fullmatch(fields[i])
         if match is None or i + 1 >= len(fields):
             raise DiffError("git returned an invalid raw diff record")
-        code = match.group(1).decode("ascii")
+        code = match.group(5).decode("ascii")
         if code not in STATUS:
             raise DiffError(f"cannot review unresolved or unsupported git status {code!r}")
         first = fields[i + 1]
@@ -196,6 +218,9 @@ def parse_diff(data):
         entry = _entry(path, code, old_path)
         files.append(entry)
         by_pair[pair] = entry
+        if (worktree and code == "M" and match.group(1) == match.group(2)
+                and not match.group(4).strip(b"0")):
+            stat_candidates.add(pair)
 
     current, seen = None, set()
     # Only LF delimits a Git patch line. str/bytes.splitlines also splits CR and
@@ -226,19 +251,26 @@ def parse_diff(data):
                 current["changed"].append([start, start + count - 1])
             else:
                 current["removed_at"].append(start)
-    if len(seen) != len(by_pair):
+    if set(by_pair) - seen - stat_candidates:
         raise DiffError("git omitted a patch block for a changed file")
-    return files
+    # An unrefreshed index can report M from inode/mtime differences even when
+    # the bytes are equal. The patch comparison decides whether those M entries
+    # actually changed. Mode-only, binary and type changes still have blocks.
+    return [entry for pair, entry in by_pair.items() if pair in seen]
 
 
-def _check_worktree_filters(repo, pathspecs, visited=None):
+def _check_worktree_filters(repo, pathspecs, visited=None, index_file=None, index_data=None,
+                            scratch_dir=None):
     """Check conversions, including submodule status checks that diff may run."""
     visited = set() if visited is None else visited
     identity = repo.resolve()
     if identity in visited:
         raise DiffError("recursive submodule repository encountered")
     visited.add(identity)
-    index = git(repo, "ls-files", "--cached", "--stage", "-z", "--", *pathspecs).stdout
+    index = index_data
+    if index is None:
+        index = git(repo, "ls-files", "--cached", "--stage", "-z", "--", *pathspecs,
+                    index_file=index_file).stdout
     tracked, modules = [], set()
     for record in index.split(b"\0"):
         if not record:
@@ -266,7 +298,7 @@ def _check_worktree_filters(repo, pathspecs, visited=None):
                for key, value in commands.items() if value}
     if drivers and tracked:
         attributes = git(repo, "check-attr", "-z", "--stdin", "filter",
-                         input_data=b"\0".join(tracked) + b"\0").stdout
+                         input_data=b"\0".join(tracked) + b"\0", index_file=index_file).stdout
         fields = attributes.split(b"\0")
         if fields[-1] != b"" or (len(fields) - 1) % 3:
             raise DiffError("git returned invalid filter attributes")
@@ -277,9 +309,10 @@ def _check_worktree_filters(repo, pathspecs, visited=None):
             if driver in drivers:
                 raise DiffError(f"worktree path {_path_text(path)!r} uses clean/process filter "
                                 f"{_path_text(driver)!r}; refusing to execute repository helpers")
-    # --ignore-submodules=none asks Git to inspect initialized submodules for
-    # dirtiness. Those nested status commands can run their own clean filters.
-    # Check their actual configurations/attributes before starting the diff.
+    dirty_modules = {}
+    # Native submodule status would reopen its real index, freshening a shared
+    # index or writing sparse trees. Inspect each child through its safe view;
+    # the parent diff will compare gitlink pointers without launching status.
     for path in sorted(modules):
         child = repo / _path_text(path)
         component = child
@@ -288,21 +321,33 @@ def _check_worktree_filters(repo, pathspecs, visited=None):
                 raise DiffError(f"submodule path {os.fspath(child)!r} contains a symlink")
             component = component.parent
         if child.is_dir() and (child / ".git").exists():
-            _check_worktree_filters(child, [], visited)
+            algorithm = git(child, "rev-parse", "--show-object-format").stdout.strip()
+            if algorithm not in (b"sha1", b"sha256"):
+                raise DiffError("unsupported submodule object format")
+            hash_size = 20 if algorithm == b"sha1" else 32
+            with _read_index_view(child, hash_size, scratch_dir) as child_index:
+                nested = _check_worktree_filters(child, [], visited, index_file=child_index,
+                                                 scratch_dir=scratch_dir)
+                status = git(child, "status", "--porcelain=v1", "-z", "--untracked-files=normal",
+                             "--ignore-submodules=dirty", index_file=child_index).stdout
+                dirty_modules[_path_text(path)] = bool(status or any(nested.values()))
+    return dirty_modules
 
 
-def changed_files(repo, revs, pathspecs):
+def changed_files(repo, revs, pathspecs, index_file=None):
     proc = git(repo, "diff", "--raw", "-z", "--patch", "--no-abbrev", "--no-ext-diff",
                "--no-textconv", "--no-color", "--unified=0", "--inter-hunk-context=0",
                "--no-relative", "--src-prefix=" + OLD_PREFIX.decode("ascii"),
                "--dst-prefix=" + NEW_PREFIX.decode("ascii"), "--line-prefix=",
-               "--submodule=short", "--ignore-submodules=none", "-M", *revs, "--", *pathspecs)
-    return parse_diff(proc.stdout)
+               "--submodule=short", "--ignore-submodules=" + ("dirty" if len(revs) == 1 else "none"),
+               "-M", *revs, "--", *pathspecs,
+               index_file=index_file)
+    return parse_diff(proc.stdout, worktree=len(revs) == 1)
 
 
-def untracked(repo, pathspecs):
+def untracked(repo, pathspecs, index_file=None):
     out = git(repo, "ls-files", "--others", "--exclude-standard", "--full-name", "-z",
-              "--", *pathspecs).stdout
+              "--", *pathspecs, index_file=index_file).stdout
     return [_path_text(path) for path in out.split(b"\0") if path]
 
 
@@ -343,7 +388,312 @@ def line_count(path):
     return count + (1 if last and last != b"\n" else 0), False
 
 
-def _scope(repo, bare, base, head, worktree, pathspecs):
+def _materialized_path(repo, path, mode):
+    """A former tracked path is present only through real directory parents."""
+    target = repo / _path_text(path)
+    parent = target.parent
+    while parent != repo:
+        try:
+            info = parent.lstat()
+        except (FileNotFoundError, NotADirectoryError):
+            return False
+        if not stat.S_ISDIR(info.st_mode):
+            return False
+        parent = parent.parent
+    try:
+        info = target.lstat()
+    except (FileNotFoundError, NotADirectoryError):
+        return False
+    return (stat.S_ISREG(info.st_mode) or stat.S_ISLNK(info.st_mode)
+            or (mode == b"160000" and stat.S_ISDIR(info.st_mode) and (target / ".git").exists()))
+
+
+def _index_info(entries):
+    return b"".join(mode + b" " + oid + b" " + stage + b"\t" + path + b"\0"
+                    for path, mode, oid, stage, tag in entries)
+
+
+def _parse_index_entries(exported):
+    entries = []
+    for record in exported.split(b"\0"):
+        if not record:
+            continue
+        metadata, separator, path = record.partition(b"\t")
+        match = re.fullmatch(rb"([A-Za-z?]) ([0-7]{6}) ([0-9a-f]+) ([0-3])", metadata)
+        if not separator or not path or match is None:
+            raise DiffError("git returned an invalid tagged index record")
+        tag, mode, oid, stage = match.groups()
+        entries.append((path, mode, oid, stage, tag))
+    return entries
+
+
+def _index_locations(repo, bare=False):
+    marker = repo / ".git"
+    if bare:
+        git_dir = repo
+    elif marker.is_dir() and not os.environ.get("GIT_DIR"):
+        git_dir = marker.resolve()
+    else:
+        value = git(repo, "rev-parse", "--absolute-git-dir").stdout.removesuffix(b"\n")
+        git_dir = Path(_path_text(value)).resolve()
+    if os.environ.get("GIT_INDEX_FILE"):
+        value = git(repo, "rev-parse", "--path-format=absolute", "--git-path", "index").stdout.removesuffix(b"\n")
+        index = Path(_path_text(value))
+    else:
+        index = git_dir / "index"
+    return git_dir, index
+
+
+def _index_extensions(data, hash_size):
+    """Locate link/sdir without letting Git open and mutate the original index.
+
+    Only entry boundaries and extension framing are read here (gitformat-index,
+    versions 2/3/4). Git itself still decodes split bitmaps and sparse entries.
+    """
+    limit = len(data) - hash_size
+    if limit < 12 or data[:4] != b"DIRC":
+        raise DiffError("invalid Git index header")
+    version, count = int.from_bytes(data[4:8], "big"), int.from_bytes(data[8:12], "big")
+    if version not in (2, 3, 4):
+        raise DiffError(f"unsupported Git index version {version}")
+    position = 12
+    for _ in range(count):
+        start = position
+        flags_at = position + 40 + hash_size
+        if flags_at + 2 > limit:
+            raise DiffError("truncated Git index entry")
+        flags = int.from_bytes(data[flags_at:flags_at + 2], "big")
+        position = flags_at + 2 + (2 if flags & 0x4000 else 0)
+        if version == 4:
+            while position < limit:
+                value = data[position]
+                position += 1
+                if not value & 0x80:
+                    break
+        end = data.find(b"\0", position, limit)
+        if end < 0:
+            raise DiffError("unterminated Git index entry")
+        position = end + 1
+        if version != 4:
+            position = start + ((position - start + 7) // 8) * 8
+        if position > limit:
+            raise DiffError("truncated Git index entry padding")
+    extensions = {}
+    while position < limit:
+        if position + 8 > limit:
+            raise DiffError("truncated Git index extension")
+        signature = data[position:position + 4]
+        size = int.from_bytes(data[position + 4:position + 8], "big")
+        position += 8
+        if position + size > limit:
+            raise DiffError("truncated Git index extension data")
+        if signature in (b"link", b"sdir"):
+            extensions[signature] = data[position:position + size]
+        position += size
+    return extensions
+
+
+def _scratch_directory(repo, scratch_dir):
+    scratch = Path(scratch_dir or tempfile.gettempdir()).resolve()
+    if scratch == repo or repo in scratch.parents:
+        raise DiffError("temporary index must be outside the reviewed repository")
+    return scratch
+
+
+def _objects_directory(repo, git_dir=None):
+    if git_dir is None:
+        git_dir = _index_locations(repo)[0]
+    objects = git_dir / "objects"
+    if objects.is_dir() and not os.environ.get("GIT_OBJECT_DIRECTORY"):
+        return objects.resolve()
+    value = git(repo, "rev-parse", "--path-format=absolute", "--git-path", "objects").stdout.removesuffix(b"\n")
+    return Path(_path_text(value)).resolve()
+
+
+def _alternates(objects):
+    # GIT_ALTERNATE_OBJECT_DIRECTORIES accepts C-quoted entries, including a
+    # colon, newline or non-UTF8 bytes in the object directory's real pathname.
+    encoded = '"' + "".join(chr(byte) if 32 <= byte < 127 and byte not in (34, 92)
+                            else f"\\{byte:03o}" for byte in os.fsencode(objects)) + '"'
+    previous = os.environ.get("GIT_ALTERNATE_OBJECT_DIRECTORIES")
+    return encoded + (os.pathsep + previous if previous else "")
+
+
+def _export_index(repo, hash_size, scratch_dir, bare=False, only_special=False):
+    git_dir, index = _index_locations(repo, bare)
+    try:
+        data = index.read_bytes()
+    except FileNotFoundError:
+        data = None
+    extensions = _index_extensions(data, hash_size) if data is not None else {}
+    special = b"link" in extensions or b"sdir" in extensions
+    if not special:
+        if only_special:
+            return None, False
+        return git(repo, "ls-files", "--cached", "--stage", "-v", "-z").stdout, False
+
+    # ls-files itself freshens sharedindex mtimes and can write sparse trees.
+    # Export copied index metadata in an empty worktree with no original object
+    # access. A fixed sparse cone leaves every sparse directory compressed.
+    scratch = _scratch_directory(repo, scratch_dir)
+    with tempfile.TemporaryDirectory(prefix="diffscope-export-", dir=scratch) as directory:
+        isolated = Path(directory)
+        objects = isolated / "objects"
+        objects.mkdir()
+        (isolated / "refs").mkdir()
+        (isolated / "worktree").mkdir()
+        (isolated / "info").mkdir()
+        (isolated / "info" / "sparse-checkout").write_bytes(b"/*\n!/*/\n")
+        (isolated / "HEAD").write_bytes(b"ref: refs/heads/diffscope\n")
+        config = "[core]\nrepositoryformatversion = " + ("1" if hash_size == 32 else "0") + "\nbare = false\n"
+        if hash_size == 32:
+            config += "[extensions]\nobjectformat = sha256\n"
+        (isolated / "config").write_text(config, encoding="ascii")
+        (isolated / "index").write_bytes(data)
+        linked, copied = extensions.get(b"link"), set()
+        sparse = b"sdir" in extensions
+        while linked is not None:
+            if len(linked) < hash_size:
+                raise DiffError("truncated split-index reference")
+            oid = linked[:hash_size]
+            if not any(oid):
+                break
+            name = "sharedindex." + oid.hex()
+            if name in copied:
+                raise DiffError("recursive split-index reference")
+            copied.add(name)
+            shared = (git_dir / name).read_bytes()
+            (isolated / name).write_bytes(shared)
+            shared_extensions = _index_extensions(shared, hash_size)
+            sparse = sparse or b"sdir" in shared_extensions
+            linked = shared_extensions.get(b"link")
+        overrides = {"GIT_DIR": str(isolated), "GIT_COMMON_DIR": str(isolated),
+                     "GIT_WORK_TREE": str(isolated / "worktree"), "GIT_INDEX_FILE": str(isolated / "index"),
+                     "GIT_OBJECT_DIRECTORY": str(objects),
+                     "GIT_ALTERNATE_OBJECT_DIRECTORIES": ""}
+        # Keep sparse directory entries compressed during export. Expanding an
+        # index can rewrite cache trees and even freshen alternate objects, so
+        # this step deliberately has no access to the original object store.
+        export = git(repo, "-c", f"core.sparseCheckout={'true' if sparse else 'false'}",
+                     "-c", "core.sparseCheckoutCone=true",
+                     "-c", f"index.sparse={'true' if sparse else 'false'}", "ls-files", "--cached", "--stage",
+                     "--sparse", "-v", "-z", environment=overrides)
+        if export.stderr:
+            raise DiffError("cannot safely export Git index: " + export.stderr.decode("utf-8", "replace").strip())
+        exported = export.stdout
+        expanded = []
+        for path, mode, oid, stage, tag in _parse_index_entries(exported):
+            if mode != b"040000":
+                expanded.append(tag + b" " + mode + b" " + oid + b" " + stage + b"\t" + path + b"\0")
+                continue
+            # ls-tree reads the subtree without loading a sparse index. A
+            # nonexistent index prevents any cache-tree updates during it.
+            tree_env = {**overrides, "GIT_INDEX_FILE": str(isolated / "empty-index"),
+                        "GIT_ALTERNATE_OBJECT_DIRECTORIES": _alternates(_objects_directory(repo, git_dir))}
+            subtree = git(repo, "-c", "core.sparseCheckout=false", "ls-tree", "-r", "-z",
+                          "--full-tree", oid.decode("ascii"), environment=tree_env).stdout
+            for record in subtree.split(b"\0"):
+                if not record:
+                    continue
+                metadata, separator, child = record.partition(b"\t")
+                match = re.fullmatch(rb"([0-7]{6}) (?:blob|commit) ([0-9a-f]+)", metadata)
+                if not separator or not child or match is None:
+                    raise DiffError("git returned an invalid sparse subtree record")
+                child_mode, child_oid = match.groups()
+                expanded.append(tag + b" " + child_mode + b" " + child_oid + b" " + stage
+                                + b"\t" + path.rstrip(b"/") + b"/" + child + b"\0")
+        exported = b"".join(expanded)
+    return exported, True
+
+
+@contextmanager
+def _private_index(repo, entries, scratch_dir):
+    scratch = _scratch_directory(repo, scratch_dir)
+    alternates = _alternates(_objects_directory(repo))
+    with tempfile.TemporaryDirectory(prefix="diffscope-index-", dir=scratch) as directory:
+        root = Path(directory)
+        objects = root / "objects"
+        objects.mkdir()
+        private = IndexView(root / "index", objects, alternates)
+        # Starting nonexistent avoids any link to a shared index. Sparse tree
+        # caches, should Git write one, also belong to this object overlay.
+        git(repo, "-c", "core.splitIndex=false", "-c", "core.sparseCheckout=false",
+            "update-index", "-z", "--index-info", input_data=_index_info(entries), index_file=private)
+        for flag, paths in (
+            ("--skip-worktree", [entry[0] for entry in entries if entry[4].upper() == b"S"]),
+            ("--assume-unchanged", [entry[0] for entry in entries if entry[4].islower()]),
+        ):
+            if paths:
+                git(repo, "-c", "core.splitIndex=false", "-c", "core.sparseCheckout=false",
+                    "update-index", flag, "-z", "--stdin",
+                    input_data=b"\0".join(paths) + b"\0", index_file=private)
+        yield private
+
+
+@contextmanager
+def _read_index_view(repo, hash_size, scratch_dir, bare=False):
+    exported, special = _export_index(repo, hash_size, scratch_dir, bare, only_special=True)
+    if not special:
+        yield None
+        return
+    with _private_index(repo, _parse_index_entries(exported), scratch_dir) as private:
+        yield private
+
+
+@contextmanager
+def _worktree_index(repo, base, scratch_dir):
+    """Compare the materialized final tree without changing its real index."""
+    exported, special = _export_index(repo, len(base) // 2, scratch_dir)
+    entries = _parse_index_entries(exported)
+    known = {entry[0] for entry in entries}
+    tree = git(repo, "ls-tree", "-r", "-z", "--full-tree", base).stdout
+    restored = {}
+    for record in tree.split(b"\0"):
+        if not record:
+            continue
+        metadata, separator, path = record.partition(b"\t")
+        match = re.fullmatch(rb"([0-7]{6}) (?:blob|commit) ([0-9a-f]+)", metadata)
+        if not separator or not path or match is None:
+            raise DiffError("git returned an invalid base tree record")
+        mode, oid = match.groups()
+        if path not in known and _materialized_path(repo, path, mode):
+            restored[path] = (path, mode, oid, b"0", b"H")
+    if not restored and not special:
+        yield None, _index_info(entries)
+        return
+
+    # A real file at a former directory path excludes staged descendants; a
+    # restored child under a real directory excludes a staged file ancestor.
+    prefixes = {path[:pos] for path in restored for pos, byte in enumerate(path) if byte == ord("/")}
+    retained = []
+    for entry in entries:
+        path = entry[0]
+        ancestor_restored = any(path[:pos] in restored for pos, byte in enumerate(path) if byte == ord("/"))
+        if path not in prefixes and not ancestor_restored:
+            retained.append(entry)
+    entries = sorted(retained + list(restored.values()), key=lambda entry: (entry[0], entry[3]))
+    with _private_index(repo, entries, scratch_dir) as private:
+        yield private, _index_info(entries)
+
+
+def _include_dirty_modules(files, dirty_modules):
+    by_path = {entry["path"]: entry for entry in files}
+    for path, dirty in dirty_modules.items():
+        if not dirty:
+            continue
+        entry = by_path.get(path)
+        if entry is None:
+            entry = _entry(path.encode("utf-8", "surrogateescape"), "M")
+            files.append(entry)
+        if (entry["status"] in {"modified", "renamed", "copied"}
+                and entry["added_lines"] == entry["removed_lines"] == 0):
+            # A gitlink is a single line. Adding its '-dirty' suffix changes
+            # that line even when the commit pointer (or a rename) is unchanged.
+            entry["changed"] = [[1, 1]]
+            entry["added_lines"] = entry["removed_lines"] = 1
+
+
+def _scope(repo, bare, base, head, worktree, pathspecs, scratch_dir=None):
     if worktree and bare:
         raise DiffError("--worktree requires a working tree, not a bare repository")
     pathspecs = list(pathspecs)
@@ -352,18 +702,23 @@ def _scope(repo, bare, base, head, worktree, pathspecs):
     head_commit = resolve_commit(repo, head_ref, "head")
     merge_base = git(repo, "merge-base", base_commit, head_commit).stdout.strip().decode("ascii")
     if worktree:
-        _check_worktree_filters(repo, pathspecs)
-    revs = [merge_base] if worktree else [merge_base, head_commit]
-    files = changed_files(repo, revs, pathspecs)
-    if worktree:
-        known = {entry["path"] for entry in files}
-        for path in untracked(repo, pathspecs):
-            if path in known:
-                continue
-            count, binary = line_count(repo / path)
-            files.append({"path": path, "status": "untracked", "old_path": None, "binary": binary,
-                          "changed": [[1, count]] if count else [], "removed_at": [],
-                          "added_lines": count, "removed_lines": 0})
+        with _worktree_index(repo, merge_base, scratch_dir) as (private, index_data):
+            dirty_modules = _check_worktree_filters(repo, pathspecs, index_file=private,
+                                                    index_data=index_data if not pathspecs else None,
+                                                    scratch_dir=scratch_dir)
+            files = changed_files(repo, [merge_base], pathspecs, index_file=private)
+            _include_dirty_modules(files, dirty_modules)
+            known = {entry["path"] for entry in files}
+            for path in untracked(repo, pathspecs, index_file=private):
+                if path in known:
+                    continue
+                count, binary = line_count(repo / path)
+                files.append({"path": path, "status": "untracked", "old_path": None, "binary": binary,
+                              "changed": [[1, count]] if count else [], "removed_at": [],
+                              "added_lines": count, "removed_lines": 0})
+    else:
+        with _read_index_view(repo, len(head_commit) // 2, scratch_dir, bare) as private:
+            files = changed_files(repo, [merge_base, head_commit], pathspecs, index_file=private)
     files.sort(key=lambda entry: entry["path"])
     totals = {"files": len(files), "added_lines": sum(entry["added_lines"] for entry in files),
               "removed_lines": sum(entry["removed_lines"] for entry in files)}
@@ -387,8 +742,9 @@ def scope(repo, base=None, head=None, worktree=False, pathspecs=()):
 def split_location(text):
     # Greedy path matching preserves colons in legal filenames. Historical
     # hyphen ranges still use their starting line; the public form is path:line.
-    match = re.fullmatch(r"(.*):(\d+)(?:-\d+)?", text)
-    return (match.group(1), int(match.group(2))) if match else (text, None)
+    path, separator, suffix = text.rpartition(":")
+    match = re.fullmatch(r"(\d+)(?:-\d+)?", suffix) if separator else None
+    return (path, int(match.group(1))) if match else (text, None)
 
 
 def _integer(value, minimum):
@@ -547,7 +903,8 @@ def main(argv=None):
             root, bare = repository_root(args.repo)
             roots = _protected_roots(root, bare)
             out = _output_path(args.out, roots)
-            result = _scope(root, bare, args.base, args.head, args.worktree, args.path)
+            result = _scope(root, bare, args.base, args.head, args.worktree, args.path,
+                            scratch_dir=out.parent)
             write_output(out, result, roots)
             print(result["scope"])
             if not result["files"]:

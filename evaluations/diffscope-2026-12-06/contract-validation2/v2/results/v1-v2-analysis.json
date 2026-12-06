@@ -1,0 +1,365 @@
+{
+  "summary": {
+    "freeze": {
+      "manifest_sha256": "9e60e33fbf091115ac7fc71386109095cb340de75a72414dc74c82213afaa513",
+      "task_count": 16,
+      "repetitions": 3,
+      "seed": 20261207,
+      "trials_per_candidate": 48,
+      "total_trials": 96,
+      "selftests": 435,
+      "all_selftests_pass": true,
+      "timeout_seconds": 30,
+      "fifo_timeout_seconds": 2
+    },
+    "candidate_artifacts": {
+      "X": {
+        "path": "/workspace/scratch/17834794a54a/contract-validation2/v2/artifacts/X.py",
+        "sha256": "e08f372911e48382294582fd6e50cb9954b8874e7c99cc7154d649447ea98254"
+      },
+      "Y": {
+        "path": "/workspace/scratch/17834794a54a/contract-validation2/v2/artifacts/Y.py",
+        "sha256": "5df1d42edb3234842e955826bcce9e74e3c7963dcb0889f9d30662946f171c3c"
+      }
+    },
+    "labels": {
+      "X": {
+        "task_passes_by_repetition": [
+          16,
+          16,
+          16
+        ],
+        "task_count": 16,
+        "median_task_passes": 16,
+        "range_task_passes": [
+          16,
+          16
+        ],
+        "seconds_by_repetition": [
+          2.6559188099972744,
+          2.6533118620000096,
+          2.401887692002674
+        ],
+        "median_seconds": 2.6533118620000096,
+        "range_seconds": [
+          2.401887692002674,
+          2.6559188099972744
+        ]
+      },
+      "Y": {
+        "task_passes_by_repetition": [
+          12,
+          12,
+          12
+        ],
+        "task_count": 16,
+        "median_task_passes": 12,
+        "range_task_passes": [
+          12,
+          12
+        ],
+        "seconds_by_repetition": [
+          2.249844765002308,
+          2.3231079879979006,
+          2.143947838000713
+        ],
+        "median_seconds": 2.249844765002308,
+        "range_seconds": [
+          2.143947838000713,
+          2.3231079879979006
+        ]
+      }
+    }
+  },
+  "unique_failures": [
+    {
+      "candidate": "Y",
+      "task": "C06",
+      "failure": "repository changed: ['.git/index']",
+      "repetitions": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "candidate": "Y",
+      "task": "C08",
+      "failure": "'scripts/tool.py': added_lines=0; expected 1",
+      "repetitions": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "candidate": "Y",
+      "task": "C08",
+      "failure": "'scripts/tool.py': incorrect changed ranges: []; expected [[1, 1]]",
+      "repetitions": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "candidate": "Y",
+      "task": "C08",
+      "failure": "'scripts/tool.py': removed_lines=0; expected 1",
+      "repetitions": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "candidate": "Y",
+      "task": "C08",
+      "failure": "'src/deep/util.py': added_lines=0; expected 1",
+      "repetitions": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "candidate": "Y",
+      "task": "C08",
+      "failure": "'src/deep/util.py': incorrect changed ranges: []; expected [[1, 1]]",
+      "repetitions": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "candidate": "Y",
+      "task": "C08",
+      "failure": "'src/deep/util.py': removed_lines=0; expected 1",
+      "repetitions": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "candidate": "Y",
+      "task": "C08",
+      "failure": "'src/main.py': added_lines=0; expected 1",
+      "repetitions": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "candidate": "Y",
+      "task": "C08",
+      "failure": "'src/main.py': incorrect changed ranges: []; expected [[1, 1]]",
+      "repetitions": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "candidate": "Y",
+      "task": "C08",
+      "failure": "'src/main.py': removed_lines=0; expected 1",
+      "repetitions": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "candidate": "Y",
+      "task": "C13",
+      "failure": "'watched.txt': added_lines=0; expected 1",
+      "repetitions": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "candidate": "Y",
+      "task": "C13",
+      "failure": "'watched.txt': incorrect changed ranges: []; expected [[1, 1]]",
+      "repetitions": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "candidate": "Y",
+      "task": "C13",
+      "failure": "'watched.txt': removed_lines=0; expected 1",
+      "repetitions": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "candidate": "Y",
+      "task": "C13",
+      "failure": "repository-configured external helper executed",
+      "repetitions": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "candidate": "Y",
+      "task": "C15",
+      "failure": "locate category values ['outside']; expected 'file'",
+      "repetitions": [
+        1,
+        2,
+        3
+      ]
+    }
+  ],
+  "v1_to_v2_pass_changes": [
+    {
+      "candidate": "Y",
+      "task": "C09",
+      "repetition": 1,
+      "v1": false,
+      "v2": true
+    },
+    {
+      "candidate": "X",
+      "task": "C09",
+      "repetition": 1,
+      "v1": false,
+      "v2": true
+    },
+    {
+      "candidate": "X",
+      "task": "C09",
+      "repetition": 2,
+      "v1": false,
+      "v2": true
+    },
+    {
+      "candidate": "X",
+      "task": "C08",
+      "repetition": 1,
+      "v1": false,
+      "v2": true
+    },
+    {
+      "candidate": "X",
+      "task": "C08",
+      "repetition": 2,
+      "v1": false,
+      "v2": true
+    },
+    {
+      "candidate": "Y",
+      "task": "C09",
+      "repetition": 3,
+      "v1": false,
+      "v2": true
+    },
+    {
+      "candidate": "Y",
+      "task": "C09",
+      "repetition": 2,
+      "v1": false,
+      "v2": true
+    },
+    {
+      "candidate": "X",
+      "task": "C09",
+      "repetition": 3,
+      "v1": false,
+      "v2": true
+    },
+    {
+      "candidate": "X",
+      "task": "C08",
+      "repetition": 3,
+      "v1": false,
+      "v2": true
+    }
+  ],
+  "audit_changes": [
+    {
+      "candidate": "Y",
+      "task": "C06",
+      "repetition": 2,
+      "changes": {
+        ".git/index": {
+          "before": {
+            "mode": 420,
+            "type": 32768,
+            "size": 383,
+            "mtime_ns": 1796490306971053920,
+            "sha256": "a8ea0041665125ec922527e7a523a5e75393d7aeb02f8fc5b7e0a7aebee495b0"
+          },
+          "after": {
+            "mode": 420,
+            "type": 32768,
+            "size": 383,
+            "mtime_ns": 1796490307029742037,
+            "sha256": "a8ea0041665125ec922527e7a523a5e75393d7aeb02f8fc5b7e0a7aebee495b0"
+          }
+        }
+      }
+    },
+    {
+      "candidate": "Y",
+      "task": "C06",
+      "repetition": 1,
+      "changes": {
+        ".git/index": {
+          "before": {
+            "mode": 420,
+            "type": 32768,
+            "size": 383,
+            "mtime_ns": 1796490308065731059,
+            "sha256": "efc45f8d89e6d3b6d49e97dfcb11be3e59080f8be20f067a31e69d214b33b93b"
+          },
+          "after": {
+            "mode": 420,
+            "type": 32768,
+            "size": 383,
+            "mtime_ns": 1796490308125730422,
+            "sha256": "efc45f8d89e6d3b6d49e97dfcb11be3e59080f8be20f067a31e69d214b33b93b"
+          }
+        }
+      }
+    },
+    {
+      "candidate": "Y",
+      "task": "C06",
+      "repetition": 3,
+      "changes": {
+        ".git/index": {
+          "before": {
+            "mode": 420,
+            "type": 32768,
+            "size": 383,
+            "mtime_ns": 1796490317742824706,
+            "sha256": "2aa141f78f3aeb67b3be276c72f313c1bd6e5c6a8a45a3dc2570bd4e6cc29f11"
+          },
+          "after": {
+            "mode": 420,
+            "type": 32768,
+            "size": 383,
+            "mtime_ns": 1796490317805619076,
+            "sha256": "2aa141f78f3aeb67b3be276c72f313c1bd6e5c6a8a45a3dc2570bd4e6cc29f11"
+          }
+        }
+      }
+    }
+  ],
+  "timeout_count": 0,
+  "trial_count": 96,
+  "cli_calls": 210
+}

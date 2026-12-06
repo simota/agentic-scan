@@ -1,0 +1,88 @@
+{
+  "source_sha256": "bf2c2860ef50fe95bbcf8929c42008724b43cc1661e18a02a83ebe8e63d834e3",
+  "instrumentation": "Python API with git wrapper that snapshots repository metadata before/after each original git call; original source unmodified. CLI symptom separately reproduced.",
+  "mutating_git_calls": [
+    {
+      "args": [
+        "ls-files",
+        "--cached",
+        "--stage",
+        "-v",
+        "-z"
+      ],
+      "private_index": false,
+      "changes": {
+        ".git/objects/17": {
+          "before": null,
+          "after": [
+            16877,
+            1796488712162397468,
+            null
+          ]
+        },
+        ".git/objects/f6": {
+          "before": null,
+          "after": [
+            16877,
+            1796488712162397468,
+            null
+          ]
+        },
+        ".git/objects": {
+          "before": [
+            16877,
+            1796488712095200175,
+            null
+          ],
+          "after": [
+            16877,
+            1796488712162397468,
+            null
+          ]
+        },
+        ".git/objects/f6/fe05c5df43a93f18e0daf5b09dcec79e465cd8": {
+          "before": null,
+          "after": [
+            33060,
+            1796488712168110364,
+            "766349eaee39d18921d74647b1cb9d81a649ebf13d74a89c5afff8548681c151"
+          ]
+        },
+        ".git/objects/c7/8ac7e8a806ac98dcab915dfb947d3065451079": {
+          "before": [
+            33060,
+            1796488712101423597,
+            "13e80b2b36ffcf75b77c38cd11a6cd66f33e7d4a4bf541f74ac435a26f8877f1"
+          ],
+          "after": [
+            33060,
+            1796488712162397468,
+            "13e80b2b36ffcf75b77c38cd11a6cd66f33e7d4a4bf541f74ac435a26f8877f1"
+          ]
+        },
+        ".git/objects/17/daa7d46dc7632e66ea2c2635e6dc825a5aa077": {
+          "before": null,
+          "after": [
+            33060,
+            1796488712168110364,
+            "72946a9eee8f6b43b5c0a2ded0bf1403e74c4f10ce1f99ae0f6014ba075cc284"
+          ]
+        }
+      }
+    }
+  ],
+  "object_details": {
+    ".git/objects/f6/fe05c5df43a93f18e0daf5b09dcec79e465cd8": {
+      "type": "tree",
+      "contents": "040000 tree c78ac7e8a806ac98dcab915dfb947d3065451079\texcluded\n040000 tree 17daa7d46dc7632e66ea2c2635e6dc825a5aa077\tincluded\n"
+    },
+    ".git/objects/c7/8ac7e8a806ac98dcab915dfb947d3065451079": {
+      "type": "tree",
+      "contents": "100644 blob 06d10a57a75dc0d5d1fd0fb2df7ec6fbe9c6ddaa\tother.txt\n"
+    },
+    ".git/objects/17/daa7d46dc7632e66ea2c2635e6dc825a5aa077": {
+      "type": "tree",
+      "contents": "100644 blob 3367afdbbf91e638efe983616377c60477cc6612\treal.txt\n"
+    }
+  }
+}

@@ -1,0 +1,901 @@
+[
+  {
+    "argv": [
+      "git",
+      "-C",
+      "/workspace/scratch/17834794a54a/evaluation-work/installation-candidate2/fixture",
+      "init",
+      "-q",
+      "-b",
+      "main"
+    ],
+    "cwd": "/workspace/scratch/17834794a54a/evaluation-work/installation-candidate2",
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "-C",
+      "/workspace/scratch/17834794a54a/evaluation-work/installation-candidate2/fixture",
+      "add",
+      "-A"
+    ],
+    "cwd": "/workspace/scratch/17834794a54a/evaluation-work/installation-candidate2",
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "-C",
+      "/workspace/scratch/17834794a54a/evaluation-work/installation-candidate2/fixture",
+      "commit",
+      "-qm",
+      "base"
+    ],
+    "cwd": "/workspace/scratch/17834794a54a/evaluation-work/installation-candidate2",
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "-C",
+      "/workspace/scratch/17834794a54a/evaluation-work/installation-candidate2/fixture",
+      "checkout",
+      "-qb",
+      "feature"
+    ],
+    "cwd": "/workspace/scratch/17834794a54a/evaluation-work/installation-candidate2",
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "-C",
+      "/workspace/scratch/17834794a54a/evaluation-work/installation-candidate2/fixture",
+      "add",
+      "-A"
+    ],
+    "cwd": "/workspace/scratch/17834794a54a/evaluation-work/installation-candidate2",
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "-C",
+      "/workspace/scratch/17834794a54a/evaluation-work/installation-candidate2/fixture",
+      "commit",
+      "-qm",
+      "change"
+    ],
+    "cwd": "/workspace/scratch/17834794a54a/evaluation-work/installation-candidate2",
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "make",
+      "--no-print-directory",
+      "-C",
+      "/workspace/scratch/17834794a54a/agentic-scan",
+      "link",
+      "SKILLS_DIR=/workspace/scratch/17834794a54a/evaluation-work/installation-candidate2/linked",
+      "AGENT=codex",
+      "PYTHON=/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3"
+    ],
+    "cwd": "/workspace/scratch/17834794a54a/evaluation-work/installation-candidate2",
+    "exit_code": 0,
+    "stdout": "== architecture-scan\nlinked   /workspace/scratch/17834794a54a/evaluation-work/installation-candidate2/linked/architecture-scan -> /workspace/scratch/17834794a54a/agentic-scan/architecture-scan/skills/architecture-scan\ninvoke it with:  architecture-scan   (or /architecture-scan in a slash-command harness)\n== bug-scan\nlinked   /workspace/scratch/17834794a54a/evaluation-work/installation-candidate2/linked/bug-scan -> /workspace/scratch/17834794a54a/agentic-scan/bug-scan/skills/bug-scan\n== data-integrity-scan\nlinked   /workspace/scratch/17834794a54a/evaluation-work/installation-candidate2/linked/data-integrity-scan -> /workspace/scratch/17834794a54a/agentic-scan/data-integrity-scan/skills/data-integrity-scan\ninvoke it with:  data-integrity-scan   (or /data-integrity-scan in a slash-command harness)\n== infra-security-scan\nlinked   /workspace/scratch/17834794a54a/evaluation-work/installation-candidate2/linked/infra-security-scan -> /workspace/scratch/17834794a54a/agentic-scan/infra-security-scan/skills/infra-security-scan\ninvoke it with:  infra-security-scan   (or /infra-security-scan in a slash-command harness)\n== logic-scan\nlinked   /workspace/scratch/17834794a54a/evaluation-work/installation-candidate2/linked/logic-scan -> /workspace/scratch/17834794a54a/agentic-scan/logic-scan/skills/logic-scan\ninvoke it with:  logic-scan   (or /logic-scan in a slash-command harness)\n== performance-scan\nlinked   /workspace/scratch/17834794a54a/evaluation-work/installation-candidate2/linked/performance-scan -> /workspace/scratch/17834794a54a/agentic-scan/performance-scan/skills/performance-scan\ninvoke it with:  performance-scan   (or /performance-scan in a slash-command harness)\n== privacy-scan\nlinked   /workspace/scratch/17834794a54a/evaluation-work/installation-candidate2/linked/privacy-scan -> /workspace/scratch/17834794a54a/agentic-scan/privacy-scan/skills/privacy-scan\ninvoke it with:  privacy-scan   (or /privacy-scan in a slash-command harness)\n== prompt-scan\nlinked   /workspace/scratch/17834794a54a/evaluation-work/installation-candidate2/linked/prompt-scan -> /workspace/scratch/17834794a54a/agentic-scan/prompt-scan/skills/prompt-scan\ninvoke it with:  prompt-scan   (or /prompt-scan in a slash-command harness)\n== prune-scan\nlinked   /workspace/scratch/17834794a54a/evaluation-work/installation-candidate2/linked/prune-scan -> /workspace/scratch/17834794a54a/agentic-scan/prune-scan/skills/prune-scan\ninvoke it with:  prune-scan   (or /prune-scan in a slash-command harness)\n== security-scan\nlinked   /workspace/scratch/17834794a54a/evaluation-work/installation-candidate2/linked/security-scan -> /workspace/scratch/17834794a54a/agentic-scan/security-scan/skills/security-scan\ninvoke it with:  security-scan   (or /security-scan in a slash-command harness)\n== test-gap-scan\nlinked   /workspace/scratch/17834794a54a/evaluation-work/installation-candidate2/linked/test-gap-scan -> /workspace/scratch/17834794a54a/agentic-scan/test-gap-scan/skills/test-gap-scan\ninvoke it with:  test-gap-scan   (or /test-gap-scan in a slash-command harness)\n== ux-scan\nlinked   /workspace/scratch/17834794a54a/evaluation-work/installation-candidate2/linked/ux-scan -> /workspace/scratch/17834794a54a/agentic-scan/ux-scan/skills/ux-scan\ninvoke it with:  ux-scan   (or /ux-scan in a slash-command harness)\n\nlink ok: 12 skills\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "make",
+      "--no-print-directory",
+      "-C",
+      "/workspace/scratch/17834794a54a/agentic-scan",
+      "status",
+      "SKILLS_DIR=/workspace/scratch/17834794a54a/evaluation-work/installation-candidate2/linked",
+      "AGENT=codex",
+      "PYTHON=/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3"
+    ],
+    "cwd": "/workspace/scratch/17834794a54a/evaluation-work/installation-candidate2",
+    "exit_code": 0,
+    "stdout": "== architecture-scan\nsymlink  /workspace/scratch/17834794a54a/evaluation-work/installation-candidate2/linked/architecture-scan -> /workspace/scratch/17834794a54a/agentic-scan/architecture-scan/skills/architecture-scan\n== bug-scan\nsymlink  /workspace/scratch/17834794a54a/evaluation-work/installation-candidate2/linked/bug-scan -> /workspace/scratch/17834794a54a/agentic-scan/bug-scan/skills/bug-scan\n== data-integrity-scan\nlinked   /workspace/scratch/17834794a54a/evaluation-work/installation-candidate2/linked/data-integrity-scan -> /workspace/scratch/17834794a54a/agentic-scan/data-integrity-scan/skills/data-integrity-scan\n== infra-security-scan\nsymlink  /workspace/scratch/17834794a54a/evaluation-work/installation-candidate2/linked/infra-security-scan -> /workspace/scratch/17834794a54a/agentic-scan/infra-security-scan/skills/infra-security-scan\n== logic-scan\nlinked   /workspace/scratch/17834794a54a/evaluation-work/installation-candidate2/linked/logic-scan -> /workspace/scratch/17834794a54a/agentic-scan/logic-scan/skills/logic-scan\n== performance-scan\nsymlink  /workspace/scratch/17834794a54a/evaluation-work/installation-candidate2/linked/performance-scan -> /workspace/scratch/17834794a54a/agentic-scan/performance-scan/skills/performance-scan\n== privacy-scan\nsymlink  /workspace/scratch/17834794a54a/evaluation-work/installation-candidate2/linked/privacy-scan -> /workspace/scratch/17834794a54a/agentic-scan/privacy-scan/skills/privacy-scan\n== prompt-scan\nsymlink  /workspace/scratch/17834794a54a/evaluation-work/installation-candidate2/linked/prompt-scan -> /workspace/scratch/17834794a54a/agentic-scan/prompt-scan/skills/prompt-scan\n== prune-scan\nsymlink  /workspace/scratch/17834794a54a/evaluation-work/installation-candidate2/linked/prune-scan -> /workspace/scratch/17834794a54a/agentic-scan/prune-scan/skills/prune-scan\n== security-scan\nsymlink  /workspace/scratch/17834794a54a/evaluation-work/installation-candidate2/linked/security-scan -> /workspace/scratch/17834794a54a/agentic-scan/security-scan/skills/security-scan\n== test-gap-scan\nlinked   /workspace/scratch/17834794a54a/evaluation-work/installation-candidate2/linked/test-gap-scan -> /workspace/scratch/17834794a54a/agentic-scan/test-gap-scan/skills/test-gap-scan\n== ux-scan\nsymlink  /workspace/scratch/17834794a54a/evaluation-work/installation-candidate2/linked/ux-scan -> /workspace/scratch/17834794a54a/agentic-scan/ux-scan/skills/ux-scan\n\nstatus ok: 12 skills\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "/workspace/scratch/17834794a54a/evaluation-work/installation-candidate2/linked/architecture-scan/scripts/diffscope.py",
+      "scope",
+      "/workspace/scratch/17834794a54a/evaluation-work/installation-candidate2/fixture",
+      "--base",
+      "main",
+      "--out",
+      "/workspace/scratch/17834794a54a/evaluation-work/installation-candidate2/architecture-scan-linked.json"
+    ],
+    "cwd": "/workspace/scratch/17834794a54a/evaluation-work/installation-candidate2",
+    "exit_code": 0,
+    "stdout": "Diff main...HEAD (merge base 3f9e64179f70, head 7179986773fd): 2 files, +2/-2 lines\n  modified   src/[route]/one.txt  +1/-1\n  modified   src/r/one.txt  +1/-1\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "/workspace/scratch/17834794a54a/evaluation-work/installation-candidate2/linked/architecture-scan/scripts/diffscope.py",
+      "locate",
+      "/workspace/scratch/17834794a54a/evaluation-work/installation-candidate2/architecture-scan-linked.json",
+      "src/[route]/one.txt:1",
+      "src/[route]/one.txt:4",
+      "src/r/one.txt:4",
+      "--json"
+    ],
+    "cwd": "/workspace/scratch/17834794a54a/evaluation-work/installation-candidate2",
+    "exit_code": 0,
+    "stdout": "{\n  \"src/[route]/one.txt:1\": \"changed\",\n  \"src/[route]/one.txt:4\": \"file\",\n  \"src/r/one.txt:4\": \"changed\"\n}\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "/workspace/scratch/17834794a54a/evaluation-work/installation-candidate2/standalone/architecture-scan/scripts/diffscope.py",
+      "scope",
+      "/workspace/scratch/17834794a54a/evaluation-work/installation-candidate2/fixture",
+      "--base",
+      "main",
+      "--out",
+      "/workspace/scratch/17834794a54a/evaluation-work/installation-candidate2/architecture-scan-standalone.json"
+    ],
+    "cwd": "/workspace/scratch/17834794a54a/evaluation-work/installation-candidate2",
+    "exit_code": 0,
+    "stdout": "Diff main...HEAD (merge base 3f9e64179f70, head 7179986773fd): 2 files, +2/-2 lines\n  modified   src/[route]/one.txt  +1/-1\n  modified   src/r/one.txt  +1/-1\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "/workspace/scratch/17834794a54a/evaluation-work/installation-candidate2/standalone/architecture-scan/scripts/diffscope.py",
+      "locate",
+      "/workspace/scratch/17834794a54a/evaluation-work/installation-candidate2/architecture-scan-standalone.json",
+      "src/[route]/one.txt:1",
+      "src/[route]/one.txt:4",
+      "src/r/one.txt:4",
+      "--json"
+    ],
+    "cwd": "/workspace/scratch/17834794a54a/evaluation-work/installation-candidate2",
+    "exit_code": 0,
+    "stdout": "{\n  \"src/[route]/one.txt:1\": \"changed\",\n  \"src/[route]/one.txt:4\": \"file\",\n  \"src/r/one.txt:4\": \"changed\"\n}\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "/workspace/scratch/17834794a54a/evaluation-work/installation-candidate2/linked/bug-scan/scripts/diffscope.py",
+      "scope",
+      "/workspace/scratch/17834794a54a/evaluation-work/installation-candidate2/fixture",
+      "--base",
+      "main",
+      "--out",
+      "/workspace/scratch/17834794a54a/evaluation-work/installation-candidate2/bug-scan-linked.json"
+    ],
+    "cwd": "/workspace/scratch/17834794a54a/evaluation-work/installation-candidate2",
+    "exit_code": 0,
+    "stdout": "Diff main...HEAD (merge base 3f9e64179f70, head 7179986773fd): 2 files, +2/-2 lines\n  modified   src/[route]/one.txt  +1/-1\n  modified   src/r/one.txt  +1/-1\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "/workspace/scratch/17834794a54a/evaluation-work/installation-candidate2/linked/bug-scan/scripts/diffscope.py",
+      "locate",
+      "/workspace/scratch/17834794a54a/evaluation-work/installation-candidate2/bug-scan-linked.json",
+      "src/[route]/one.txt:1",
+      "src/[route]/one.txt:4",
+      "src/r/one.txt:4",
+      "--json"
+    ],
+    "cwd": "/workspace/scratch/17834794a54a/evaluation-work/installation-candidate2",
+    "exit_code": 0,
+    "stdout": "{\n  \"src/[route]/one.txt:1\": \"changed\",\n  \"src/[route]/one.txt:4\": \"file\",\n  \"src/r/one.txt:4\": \"changed\"\n}\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "/workspace/scratch/17834794a54a/evaluation-work/installation-candidate2/standalone/bug-scan/scripts/diffscope.py",
+      "scope",
+      "/workspace/scratch/17834794a54a/evaluation-work/installation-candidate2/fixture",
+      "--base",
+      "main",
+      "--out",
+      "/workspace/scratch/17834794a54a/evaluation-work/installation-candidate2/bug-scan-standalone.json"
+    ],
+    "cwd": "/workspace/scratch/17834794a54a/evaluation-work/installation-candidate2",
+    "exit_code": 0,
+    "stdout": "Diff main...HEAD (merge base 3f9e64179f70, head 7179986773fd): 2 files, +2/-2 lines\n  modified   src/[route]/one.txt  +1/-1\n  modified   src/r/one.txt  +1/-1\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "/workspace/scratch/17834794a54a/evaluation-work/installation-candidate2/standalone/bug-scan/scripts/diffscope.py",
+      "locate",
+      "/workspace/scratch/17834794a54a/evaluation-work/installation-candidate2/bug-scan-standalone.json",
+      "src/[route]/one.txt:1",
+      "src/[route]/one.txt:4",
+      "src/r/one.txt:4",
+      "--json"
+    ],
+    "cwd": "/workspace/scratch/17834794a54a/evaluation-work/installation-candidate2",
+    "exit_code": 0,
+    "stdout": "{\n  \"src/[route]/one.txt:1\": \"changed\",\n  \"src/[route]/one.txt:4\": \"file\",\n  \"src/r/one.txt:4\": \"changed\"\n}\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "/workspace/scratch/17834794a54a/evaluation-work/installation-candidate2/linked/data-integrity-scan/scripts/diffscope.py",
+      "scope",
+      "/workspace/scratch/17834794a54a/evaluation-work/installation-candidate2/fixture",
+      "--base",
+      "main",
+      "--out",
+      "/workspace/scratch/17834794a54a/evaluation-work/installation-candidate2/data-integrity-scan-linked.json"
+    ],
+    "cwd": "/workspace/scratch/17834794a54a/evaluation-work/installation-candidate2",
+    "exit_code": 0,
+    "stdout": "Diff main...HEAD (merge base 3f9e64179f70, head 7179986773fd): 2 files, +2/-2 lines\n  modified   src/[route]/one.txt  +1/-1\n  modified   src/r/one.txt  +1/-1\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "/workspace/scratch/17834794a54a/evaluation-work/installation-candidate2/linked/data-integrity-scan/scripts/diffscope.py",
+      "locate",
+      "/workspace/scratch/17834794a54a/evaluation-work/installation-candidate2/data-integrity-scan-linked.json",
+      "src/[route]/one.txt:1",
+      "src/[route]/one.txt:4",
+      "src/r/one.txt:4",
+      "--json"
+    ],
+    "cwd": "/workspace/scratch/17834794a54a/evaluation-work/installation-candidate2",
+    "exit_code": 0,
+    "stdout": "{\n  \"src/[route]/one.txt:1\": \"changed\",\n  \"src/[route]/one.txt:4\": \"file\",\n  \"src/r/one.txt:4\": \"changed\"\n}\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "/workspace/scratch/17834794a54a/evaluation-work/installation-candidate2/standalone/data-integrity-scan/scripts/diffscope.py",
+      "scope",
+      "/workspace/scratch/17834794a54a/evaluation-work/installation-candidate2/fixture",
+      "--base",
+      "main",
+      "--out",
+      "/workspace/scratch/17834794a54a/evaluation-work/installation-candidate2/data-integrity-scan-standalone.json"
+    ],
+    "cwd": "/workspace/scratch/17834794a54a/evaluation-work/installation-candidate2",
+    "exit_code": 0,
+    "stdout": "Diff main...HEAD (merge base 3f9e64179f70, head 7179986773fd): 2 files, +2/-2 lines\n  modified   src/[route]/one.txt  +1/-1\n  modified   src/r/one.txt  +1/-1\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "/workspace/scratch/17834794a54a/evaluation-work/installation-candidate2/standalone/data-integrity-scan/scripts/diffscope.py",
+      "locate",
+      "/workspace/scratch/17834794a54a/evaluation-work/installation-candidate2/data-integrity-scan-standalone.json",
+      "src/[route]/one.txt:1",
+      "src/[route]/one.txt:4",
+      "src/r/one.txt:4",
+      "--json"
+    ],
+    "cwd": "/workspace/scratch/17834794a54a/evaluation-work/installation-candidate2",
+    "exit_code": 0,
+    "stdout": "{\n  \"src/[route]/one.txt:1\": \"changed\",\n  \"src/[route]/one.txt:4\": \"file\",\n  \"src/r/one.txt:4\": \"changed\"\n}\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "/workspace/scratch/17834794a54a/evaluation-work/installation-candidate2/linked/infra-security-scan/scripts/diffscope.py",
+      "scope",
+      "/workspace/scratch/17834794a54a/evaluation-work/installation-candidate2/fixture",
+      "--base",
+      "main",
+      "--out",
+      "/workspace/scratch/17834794a54a/evaluation-work/installation-candidate2/infra-security-scan-linked.json"
+    ],
+    "cwd": "/workspace/scratch/17834794a54a/evaluation-work/installation-candidate2",
+    "exit_code": 0,
+    "stdout": "Diff main...HEAD (merge base 3f9e64179f70, head 7179986773fd): 2 files, +2/-2 lines\n  modified   src/[route]/one.txt  +1/-1\n  modified   src/r/one.txt  +1/-1\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "/workspace/scratch/17834794a54a/evaluation-work/installation-candidate2/linked/infra-security-scan/scripts/diffscope.py",
+      "locate",
+      "/workspace/scratch/17834794a54a/evaluation-work/installation-candidate2/infra-security-scan-linked.json",
+      "src/[route]/one.txt:1",
+      "src/[route]/one.txt:4",
+      "src/r/one.txt:4",
+      "--json"
+    ],
+    "cwd": "/workspace/scratch/17834794a54a/evaluation-work/installation-candidate2",
+    "exit_code": 0,
+    "stdout": "{\n  \"src/[route]/one.txt:1\": \"changed\",\n  \"src/[route]/one.txt:4\": \"file\",\n  \"src/r/one.txt:4\": \"changed\"\n}\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "/workspace/scratch/17834794a54a/evaluation-work/installation-candidate2/standalone/infra-security-scan/scripts/diffscope.py",
+      "scope",
+      "/workspace/scratch/17834794a54a/evaluation-work/installation-candidate2/fixture",
+      "--base",
+      "main",
+      "--out",
+      "/workspace/scratch/17834794a54a/evaluation-work/installation-candidate2/infra-security-scan-standalone.json"
+    ],
+    "cwd": "/workspace/scratch/17834794a54a/evaluation-work/installation-candidate2",
+    "exit_code": 0,
+    "stdout": "Diff main...HEAD (merge base 3f9e64179f70, head 7179986773fd): 2 files, +2/-2 lines\n  modified   src/[route]/one.txt  +1/-1\n  modified   src/r/one.txt  +1/-1\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "/workspace/scratch/17834794a54a/evaluation-work/installation-candidate2/standalone/infra-security-scan/scripts/diffscope.py",
+      "locate",
+      "/workspace/scratch/17834794a54a/evaluation-work/installation-candidate2/infra-security-scan-standalone.json",
+      "src/[route]/one.txt:1",
+      "src/[route]/one.txt:4",
+      "src/r/one.txt:4",
+      "--json"
+    ],
+    "cwd": "/workspace/scratch/17834794a54a/evaluation-work/installation-candidate2",
+    "exit_code": 0,
+    "stdout": "{\n  \"src/[route]/one.txt:1\": \"changed\",\n  \"src/[route]/one.txt:4\": \"file\",\n  \"src/r/one.txt:4\": \"changed\"\n}\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "/workspace/scratch/17834794a54a/evaluation-work/installation-candidate2/linked/logic-scan/scripts/diffscope.py",
+      "scope",
+      "/workspace/scratch/17834794a54a/evaluation-work/installation-candidate2/fixture",
+      "--base",
+      "main",
+      "--out",
+      "/workspace/scratch/17834794a54a/evaluation-work/installation-candidate2/logic-scan-linked.json"
+    ],
+    "cwd": "/workspace/scratch/17834794a54a/evaluation-work/installation-candidate2",
+    "exit_code": 0,
+    "stdout": "Diff main...HEAD (merge base 3f9e64179f70, head 7179986773fd): 2 files, +2/-2 lines\n  modified   src/[route]/one.txt  +1/-1\n  modified   src/r/one.txt  +1/-1\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "/workspace/scratch/17834794a54a/evaluation-work/installation-candidate2/linked/logic-scan/scripts/diffscope.py",
+      "locate",
+      "/workspace/scratch/17834794a54a/evaluation-work/installation-candidate2/logic-scan-linked.json",
+      "src/[route]/one.txt:1",
+      "src/[route]/one.txt:4",
+      "src/r/one.txt:4",
+      "--json"
+    ],
+    "cwd": "/workspace/scratch/17834794a54a/evaluation-work/installation-candidate2",
+    "exit_code": 0,
+    "stdout": "{\n  \"src/[route]/one.txt:1\": \"changed\",\n  \"src/[route]/one.txt:4\": \"file\",\n  \"src/r/one.txt:4\": \"changed\"\n}\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "/workspace/scratch/17834794a54a/evaluation-work/installation-candidate2/standalone/logic-scan/scripts/diffscope.py",
+      "scope",
+      "/workspace/scratch/17834794a54a/evaluation-work/installation-candidate2/fixture",
+      "--base",
+      "main",
+      "--out",
+      "/workspace/scratch/17834794a54a/evaluation-work/installation-candidate2/logic-scan-standalone.json"
+    ],
+    "cwd": "/workspace/scratch/17834794a54a/evaluation-work/installation-candidate2",
+    "exit_code": 0,
+    "stdout": "Diff main...HEAD (merge base 3f9e64179f70, head 7179986773fd): 2 files, +2/-2 lines\n  modified   src/[route]/one.txt  +1/-1\n  modified   src/r/one.txt  +1/-1\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "/workspace/scratch/17834794a54a/evaluation-work/installation-candidate2/standalone/logic-scan/scripts/diffscope.py",
+      "locate",
+      "/workspace/scratch/17834794a54a/evaluation-work/installation-candidate2/logic-scan-standalone.json",
+      "src/[route]/one.txt:1",
+      "src/[route]/one.txt:4",
+      "src/r/one.txt:4",
+      "--json"
+    ],
+    "cwd": "/workspace/scratch/17834794a54a/evaluation-work/installation-candidate2",
+    "exit_code": 0,
+    "stdout": "{\n  \"src/[route]/one.txt:1\": \"changed\",\n  \"src/[route]/one.txt:4\": \"file\",\n  \"src/r/one.txt:4\": \"changed\"\n}\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "/workspace/scratch/17834794a54a/evaluation-work/installation-candidate2/linked/performance-scan/scripts/diffscope.py",
+      "scope",
+      "/workspace/scratch/17834794a54a/evaluation-work/installation-candidate2/fixture",
+      "--base",
+      "main",
+      "--out",
+      "/workspace/scratch/17834794a54a/evaluation-work/installation-candidate2/performance-scan-linked.json"
+    ],
+    "cwd": "/workspace/scratch/17834794a54a/evaluation-work/installation-candidate2",
+    "exit_code": 0,
+    "stdout": "Diff main...HEAD (merge base 3f9e64179f70, head 7179986773fd): 2 files, +2/-2 lines\n  modified   src/[route]/one.txt  +1/-1\n  modified   src/r/one.txt  +1/-1\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "/workspace/scratch/17834794a54a/evaluation-work/installation-candidate2/linked/performance-scan/scripts/diffscope.py",
+      "locate",
+      "/workspace/scratch/17834794a54a/evaluation-work/installation-candidate2/performance-scan-linked.json",
+      "src/[route]/one.txt:1",
+      "src/[route]/one.txt:4",
+      "src/r/one.txt:4",
+      "--json"
+    ],
+    "cwd": "/workspace/scratch/17834794a54a/evaluation-work/installation-candidate2",
+    "exit_code": 0,
+    "stdout": "{\n  \"src/[route]/one.txt:1\": \"changed\",\n  \"src/[route]/one.txt:4\": \"file\",\n  \"src/r/one.txt:4\": \"changed\"\n}\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "/workspace/scratch/17834794a54a/evaluation-work/installation-candidate2/standalone/performance-scan/scripts/diffscope.py",
+      "scope",
+      "/workspace/scratch/17834794a54a/evaluation-work/installation-candidate2/fixture",
+      "--base",
+      "main",
+      "--out",
+      "/workspace/scratch/17834794a54a/evaluation-work/installation-candidate2/performance-scan-standalone.json"
+    ],
+    "cwd": "/workspace/scratch/17834794a54a/evaluation-work/installation-candidate2",
+    "exit_code": 0,
+    "stdout": "Diff main...HEAD (merge base 3f9e64179f70, head 7179986773fd): 2 files, +2/-2 lines\n  modified   src/[route]/one.txt  +1/-1\n  modified   src/r/one.txt  +1/-1\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "/workspace/scratch/17834794a54a/evaluation-work/installation-candidate2/standalone/performance-scan/scripts/diffscope.py",
+      "locate",
+      "/workspace/scratch/17834794a54a/evaluation-work/installation-candidate2/performance-scan-standalone.json",
+      "src/[route]/one.txt:1",
+      "src/[route]/one.txt:4",
+      "src/r/one.txt:4",
+      "--json"
+    ],
+    "cwd": "/workspace/scratch/17834794a54a/evaluation-work/installation-candidate2",
+    "exit_code": 0,
+    "stdout": "{\n  \"src/[route]/one.txt:1\": \"changed\",\n  \"src/[route]/one.txt:4\": \"file\",\n  \"src/r/one.txt:4\": \"changed\"\n}\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "/workspace/scratch/17834794a54a/evaluation-work/installation-candidate2/linked/privacy-scan/scripts/diffscope.py",
+      "scope",
+      "/workspace/scratch/17834794a54a/evaluation-work/installation-candidate2/fixture",
+      "--base",
+      "main",
+      "--out",
+      "/workspace/scratch/17834794a54a/evaluation-work/installation-candidate2/privacy-scan-linked.json"
+    ],
+    "cwd": "/workspace/scratch/17834794a54a/evaluation-work/installation-candidate2",
+    "exit_code": 0,
+    "stdout": "Diff main...HEAD (merge base 3f9e64179f70, head 7179986773fd): 2 files, +2/-2 lines\n  modified   src/[route]/one.txt  +1/-1\n  modified   src/r/one.txt  +1/-1\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "/workspace/scratch/17834794a54a/evaluation-work/installation-candidate2/linked/privacy-scan/scripts/diffscope.py",
+      "locate",
+      "/workspace/scratch/17834794a54a/evaluation-work/installation-candidate2/privacy-scan-linked.json",
+      "src/[route]/one.txt:1",
+      "src/[route]/one.txt:4",
+      "src/r/one.txt:4",
+      "--json"
+    ],
+    "cwd": "/workspace/scratch/17834794a54a/evaluation-work/installation-candidate2",
+    "exit_code": 0,
+    "stdout": "{\n  \"src/[route]/one.txt:1\": \"changed\",\n  \"src/[route]/one.txt:4\": \"file\",\n  \"src/r/one.txt:4\": \"changed\"\n}\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "/workspace/scratch/17834794a54a/evaluation-work/installation-candidate2/standalone/privacy-scan/scripts/diffscope.py",
+      "scope",
+      "/workspace/scratch/17834794a54a/evaluation-work/installation-candidate2/fixture",
+      "--base",
+      "main",
+      "--out",
+      "/workspace/scratch/17834794a54a/evaluation-work/installation-candidate2/privacy-scan-standalone.json"
+    ],
+    "cwd": "/workspace/scratch/17834794a54a/evaluation-work/installation-candidate2",
+    "exit_code": 0,
+    "stdout": "Diff main...HEAD (merge base 3f9e64179f70, head 7179986773fd): 2 files, +2/-2 lines\n  modified   src/[route]/one.txt  +1/-1\n  modified   src/r/one.txt  +1/-1\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "/workspace/scratch/17834794a54a/evaluation-work/installation-candidate2/standalone/privacy-scan/scripts/diffscope.py",
+      "locate",
+      "/workspace/scratch/17834794a54a/evaluation-work/installation-candidate2/privacy-scan-standalone.json",
+      "src/[route]/one.txt:1",
+      "src/[route]/one.txt:4",
+      "src/r/one.txt:4",
+      "--json"
+    ],
+    "cwd": "/workspace/scratch/17834794a54a/evaluation-work/installation-candidate2",
+    "exit_code": 0,
+    "stdout": "{\n  \"src/[route]/one.txt:1\": \"changed\",\n  \"src/[route]/one.txt:4\": \"file\",\n  \"src/r/one.txt:4\": \"changed\"\n}\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "/workspace/scratch/17834794a54a/evaluation-work/installation-candidate2/linked/prompt-scan/scripts/diffscope.py",
+      "scope",
+      "/workspace/scratch/17834794a54a/evaluation-work/installation-candidate2/fixture",
+      "--base",
+      "main",
+      "--out",
+      "/workspace/scratch/17834794a54a/evaluation-work/installation-candidate2/prompt-scan-linked.json"
+    ],
+    "cwd": "/workspace/scratch/17834794a54a/evaluation-work/installation-candidate2",
+    "exit_code": 0,
+    "stdout": "Diff main...HEAD (merge base 3f9e64179f70, head 7179986773fd): 2 files, +2/-2 lines\n  modified   src/[route]/one.txt  +1/-1\n  modified   src/r/one.txt  +1/-1\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "/workspace/scratch/17834794a54a/evaluation-work/installation-candidate2/linked/prompt-scan/scripts/diffscope.py",
+      "locate",
+      "/workspace/scratch/17834794a54a/evaluation-work/installation-candidate2/prompt-scan-linked.json",
+      "src/[route]/one.txt:1",
+      "src/[route]/one.txt:4",
+      "src/r/one.txt:4",
+      "--json"
+    ],
+    "cwd": "/workspace/scratch/17834794a54a/evaluation-work/installation-candidate2",
+    "exit_code": 0,
+    "stdout": "{\n  \"src/[route]/one.txt:1\": \"changed\",\n  \"src/[route]/one.txt:4\": \"file\",\n  \"src/r/one.txt:4\": \"changed\"\n}\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "/workspace/scratch/17834794a54a/evaluation-work/installation-candidate2/standalone/prompt-scan/scripts/diffscope.py",
+      "scope",
+      "/workspace/scratch/17834794a54a/evaluation-work/installation-candidate2/fixture",
+      "--base",
+      "main",
+      "--out",
+      "/workspace/scratch/17834794a54a/evaluation-work/installation-candidate2/prompt-scan-standalone.json"
+    ],
+    "cwd": "/workspace/scratch/17834794a54a/evaluation-work/installation-candidate2",
+    "exit_code": 0,
+    "stdout": "Diff main...HEAD (merge base 3f9e64179f70, head 7179986773fd): 2 files, +2/-2 lines\n  modified   src/[route]/one.txt  +1/-1\n  modified   src/r/one.txt  +1/-1\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "/workspace/scratch/17834794a54a/evaluation-work/installation-candidate2/standalone/prompt-scan/scripts/diffscope.py",
+      "locate",
+      "/workspace/scratch/17834794a54a/evaluation-work/installation-candidate2/prompt-scan-standalone.json",
+      "src/[route]/one.txt:1",
+      "src/[route]/one.txt:4",
+      "src/r/one.txt:4",
+      "--json"
+    ],
+    "cwd": "/workspace/scratch/17834794a54a/evaluation-work/installation-candidate2",
+    "exit_code": 0,
+    "stdout": "{\n  \"src/[route]/one.txt:1\": \"changed\",\n  \"src/[route]/one.txt:4\": \"file\",\n  \"src/r/one.txt:4\": \"changed\"\n}\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "/workspace/scratch/17834794a54a/evaluation-work/installation-candidate2/linked/prune-scan/scripts/diffscope.py",
+      "scope",
+      "/workspace/scratch/17834794a54a/evaluation-work/installation-candidate2/fixture",
+      "--base",
+      "main",
+      "--out",
+      "/workspace/scratch/17834794a54a/evaluation-work/installation-candidate2/prune-scan-linked.json"
+    ],
+    "cwd": "/workspace/scratch/17834794a54a/evaluation-work/installation-candidate2",
+    "exit_code": 0,
+    "stdout": "Diff main...HEAD (merge base 3f9e64179f70, head 7179986773fd): 2 files, +2/-2 lines\n  modified   src/[route]/one.txt  +1/-1\n  modified   src/r/one.txt  +1/-1\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "/workspace/scratch/17834794a54a/evaluation-work/installation-candidate2/linked/prune-scan/scripts/diffscope.py",
+      "locate",
+      "/workspace/scratch/17834794a54a/evaluation-work/installation-candidate2/prune-scan-linked.json",
+      "src/[route]/one.txt:1",
+      "src/[route]/one.txt:4",
+      "src/r/one.txt:4",
+      "--json"
+    ],
+    "cwd": "/workspace/scratch/17834794a54a/evaluation-work/installation-candidate2",
+    "exit_code": 0,
+    "stdout": "{\n  \"src/[route]/one.txt:1\": \"changed\",\n  \"src/[route]/one.txt:4\": \"file\",\n  \"src/r/one.txt:4\": \"changed\"\n}\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "/workspace/scratch/17834794a54a/evaluation-work/installation-candidate2/standalone/prune-scan/scripts/diffscope.py",
+      "scope",
+      "/workspace/scratch/17834794a54a/evaluation-work/installation-candidate2/fixture",
+      "--base",
+      "main",
+      "--out",
+      "/workspace/scratch/17834794a54a/evaluation-work/installation-candidate2/prune-scan-standalone.json"
+    ],
+    "cwd": "/workspace/scratch/17834794a54a/evaluation-work/installation-candidate2",
+    "exit_code": 0,
+    "stdout": "Diff main...HEAD (merge base 3f9e64179f70, head 7179986773fd): 2 files, +2/-2 lines\n  modified   src/[route]/one.txt  +1/-1\n  modified   src/r/one.txt  +1/-1\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "/workspace/scratch/17834794a54a/evaluation-work/installation-candidate2/standalone/prune-scan/scripts/diffscope.py",
+      "locate",
+      "/workspace/scratch/17834794a54a/evaluation-work/installation-candidate2/prune-scan-standalone.json",
+      "src/[route]/one.txt:1",
+      "src/[route]/one.txt:4",
+      "src/r/one.txt:4",
+      "--json"
+    ],
+    "cwd": "/workspace/scratch/17834794a54a/evaluation-work/installation-candidate2",
+    "exit_code": 0,
+    "stdout": "{\n  \"src/[route]/one.txt:1\": \"changed\",\n  \"src/[route]/one.txt:4\": \"file\",\n  \"src/r/one.txt:4\": \"changed\"\n}\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "/workspace/scratch/17834794a54a/evaluation-work/installation-candidate2/linked/security-scan/scripts/diffscope.py",
+      "scope",
+      "/workspace/scratch/17834794a54a/evaluation-work/installation-candidate2/fixture",
+      "--base",
+      "main",
+      "--out",
+      "/workspace/scratch/17834794a54a/evaluation-work/installation-candidate2/security-scan-linked.json"
+    ],
+    "cwd": "/workspace/scratch/17834794a54a/evaluation-work/installation-candidate2",
+    "exit_code": 0,
+    "stdout": "Diff main...HEAD (merge base 3f9e64179f70, head 7179986773fd): 2 files, +2/-2 lines\n  modified   src/[route]/one.txt  +1/-1\n  modified   src/r/one.txt  +1/-1\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "/workspace/scratch/17834794a54a/evaluation-work/installation-candidate2/linked/security-scan/scripts/diffscope.py",
+      "locate",
+      "/workspace/scratch/17834794a54a/evaluation-work/installation-candidate2/security-scan-linked.json",
+      "src/[route]/one.txt:1",
+      "src/[route]/one.txt:4",
+      "src/r/one.txt:4",
+      "--json"
+    ],
+    "cwd": "/workspace/scratch/17834794a54a/evaluation-work/installation-candidate2",
+    "exit_code": 0,
+    "stdout": "{\n  \"src/[route]/one.txt:1\": \"changed\",\n  \"src/[route]/one.txt:4\": \"file\",\n  \"src/r/one.txt:4\": \"changed\"\n}\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "/workspace/scratch/17834794a54a/evaluation-work/installation-candidate2/standalone/security-scan/scripts/diffscope.py",
+      "scope",
+      "/workspace/scratch/17834794a54a/evaluation-work/installation-candidate2/fixture",
+      "--base",
+      "main",
+      "--out",
+      "/workspace/scratch/17834794a54a/evaluation-work/installation-candidate2/security-scan-standalone.json"
+    ],
+    "cwd": "/workspace/scratch/17834794a54a/evaluation-work/installation-candidate2",
+    "exit_code": 0,
+    "stdout": "Diff main...HEAD (merge base 3f9e64179f70, head 7179986773fd): 2 files, +2/-2 lines\n  modified   src/[route]/one.txt  +1/-1\n  modified   src/r/one.txt  +1/-1\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "/workspace/scratch/17834794a54a/evaluation-work/installation-candidate2/standalone/security-scan/scripts/diffscope.py",
+      "locate",
+      "/workspace/scratch/17834794a54a/evaluation-work/installation-candidate2/security-scan-standalone.json",
+      "src/[route]/one.txt:1",
+      "src/[route]/one.txt:4",
+      "src/r/one.txt:4",
+      "--json"
+    ],
+    "cwd": "/workspace/scratch/17834794a54a/evaluation-work/installation-candidate2",
+    "exit_code": 0,
+    "stdout": "{\n  \"src/[route]/one.txt:1\": \"changed\",\n  \"src/[route]/one.txt:4\": \"file\",\n  \"src/r/one.txt:4\": \"changed\"\n}\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "/workspace/scratch/17834794a54a/evaluation-work/installation-candidate2/linked/test-gap-scan/scripts/diffscope.py",
+      "scope",
+      "/workspace/scratch/17834794a54a/evaluation-work/installation-candidate2/fixture",
+      "--base",
+      "main",
+      "--out",
+      "/workspace/scratch/17834794a54a/evaluation-work/installation-candidate2/test-gap-scan-linked.json"
+    ],
+    "cwd": "/workspace/scratch/17834794a54a/evaluation-work/installation-candidate2",
+    "exit_code": 0,
+    "stdout": "Diff main...HEAD (merge base 3f9e64179f70, head 7179986773fd): 2 files, +2/-2 lines\n  modified   src/[route]/one.txt  +1/-1\n  modified   src/r/one.txt  +1/-1\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "/workspace/scratch/17834794a54a/evaluation-work/installation-candidate2/linked/test-gap-scan/scripts/diffscope.py",
+      "locate",
+      "/workspace/scratch/17834794a54a/evaluation-work/installation-candidate2/test-gap-scan-linked.json",
+      "src/[route]/one.txt:1",
+      "src/[route]/one.txt:4",
+      "src/r/one.txt:4",
+      "--json"
+    ],
+    "cwd": "/workspace/scratch/17834794a54a/evaluation-work/installation-candidate2",
+    "exit_code": 0,
+    "stdout": "{\n  \"src/[route]/one.txt:1\": \"changed\",\n  \"src/[route]/one.txt:4\": \"file\",\n  \"src/r/one.txt:4\": \"changed\"\n}\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "/workspace/scratch/17834794a54a/evaluation-work/installation-candidate2/standalone/test-gap-scan/scripts/diffscope.py",
+      "scope",
+      "/workspace/scratch/17834794a54a/evaluation-work/installation-candidate2/fixture",
+      "--base",
+      "main",
+      "--out",
+      "/workspace/scratch/17834794a54a/evaluation-work/installation-candidate2/test-gap-scan-standalone.json"
+    ],
+    "cwd": "/workspace/scratch/17834794a54a/evaluation-work/installation-candidate2",
+    "exit_code": 0,
+    "stdout": "Diff main...HEAD (merge base 3f9e64179f70, head 7179986773fd): 2 files, +2/-2 lines\n  modified   src/[route]/one.txt  +1/-1\n  modified   src/r/one.txt  +1/-1\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "/workspace/scratch/17834794a54a/evaluation-work/installation-candidate2/standalone/test-gap-scan/scripts/diffscope.py",
+      "locate",
+      "/workspace/scratch/17834794a54a/evaluation-work/installation-candidate2/test-gap-scan-standalone.json",
+      "src/[route]/one.txt:1",
+      "src/[route]/one.txt:4",
+      "src/r/one.txt:4",
+      "--json"
+    ],
+    "cwd": "/workspace/scratch/17834794a54a/evaluation-work/installation-candidate2",
+    "exit_code": 0,
+    "stdout": "{\n  \"src/[route]/one.txt:1\": \"changed\",\n  \"src/[route]/one.txt:4\": \"file\",\n  \"src/r/one.txt:4\": \"changed\"\n}\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "/workspace/scratch/17834794a54a/evaluation-work/installation-candidate2/linked/ux-scan/scripts/diffscope.py",
+      "scope",
+      "/workspace/scratch/17834794a54a/evaluation-work/installation-candidate2/fixture",
+      "--base",
+      "main",
+      "--out",
+      "/workspace/scratch/17834794a54a/evaluation-work/installation-candidate2/ux-scan-linked.json"
+    ],
+    "cwd": "/workspace/scratch/17834794a54a/evaluation-work/installation-candidate2",
+    "exit_code": 0,
+    "stdout": "Diff main...HEAD (merge base 3f9e64179f70, head 7179986773fd): 2 files, +2/-2 lines\n  modified   src/[route]/one.txt  +1/-1\n  modified   src/r/one.txt  +1/-1\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "/workspace/scratch/17834794a54a/evaluation-work/installation-candidate2/linked/ux-scan/scripts/diffscope.py",
+      "locate",
+      "/workspace/scratch/17834794a54a/evaluation-work/installation-candidate2/ux-scan-linked.json",
+      "src/[route]/one.txt:1",
+      "src/[route]/one.txt:4",
+      "src/r/one.txt:4",
+      "--json"
+    ],
+    "cwd": "/workspace/scratch/17834794a54a/evaluation-work/installation-candidate2",
+    "exit_code": 0,
+    "stdout": "{\n  \"src/[route]/one.txt:1\": \"changed\",\n  \"src/[route]/one.txt:4\": \"file\",\n  \"src/r/one.txt:4\": \"changed\"\n}\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "/workspace/scratch/17834794a54a/evaluation-work/installation-candidate2/standalone/ux-scan/scripts/diffscope.py",
+      "scope",
+      "/workspace/scratch/17834794a54a/evaluation-work/installation-candidate2/fixture",
+      "--base",
+      "main",
+      "--out",
+      "/workspace/scratch/17834794a54a/evaluation-work/installation-candidate2/ux-scan-standalone.json"
+    ],
+    "cwd": "/workspace/scratch/17834794a54a/evaluation-work/installation-candidate2",
+    "exit_code": 0,
+    "stdout": "Diff main...HEAD (merge base 3f9e64179f70, head 7179986773fd): 2 files, +2/-2 lines\n  modified   src/[route]/one.txt  +1/-1\n  modified   src/r/one.txt  +1/-1\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "/workspace/scratch/17834794a54a/evaluation-work/installation-candidate2/standalone/ux-scan/scripts/diffscope.py",
+      "locate",
+      "/workspace/scratch/17834794a54a/evaluation-work/installation-candidate2/ux-scan-standalone.json",
+      "src/[route]/one.txt:1",
+      "src/[route]/one.txt:4",
+      "src/r/one.txt:4",
+      "--json"
+    ],
+    "cwd": "/workspace/scratch/17834794a54a/evaluation-work/installation-candidate2",
+    "exit_code": 0,
+    "stdout": "{\n  \"src/[route]/one.txt:1\": \"changed\",\n  \"src/[route]/one.txt:4\": \"file\",\n  \"src/r/one.txt:4\": \"changed\"\n}\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "make",
+      "--no-print-directory",
+      "-C",
+      "/workspace/scratch/17834794a54a/agentic-scan",
+      "unlink",
+      "SKILLS_DIR=/workspace/scratch/17834794a54a/evaluation-work/installation-candidate2/linked",
+      "AGENT=codex",
+      "PYTHON=/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3"
+    ],
+    "cwd": "/workspace/scratch/17834794a54a/evaluation-work/installation-candidate2",
+    "exit_code": 0,
+    "stdout": "== architecture-scan\nunlinked /workspace/scratch/17834794a54a/evaluation-work/installation-candidate2/linked/architecture-scan\n== bug-scan\nunlinked /workspace/scratch/17834794a54a/evaluation-work/installation-candidate2/linked/bug-scan\n== data-integrity-scan\nunlinked /workspace/scratch/17834794a54a/evaluation-work/installation-candidate2/linked/data-integrity-scan\n== infra-security-scan\nunlinked /workspace/scratch/17834794a54a/evaluation-work/installation-candidate2/linked/infra-security-scan\n== logic-scan\nunlinked /workspace/scratch/17834794a54a/evaluation-work/installation-candidate2/linked/logic-scan\n== performance-scan\nunlinked /workspace/scratch/17834794a54a/evaluation-work/installation-candidate2/linked/performance-scan\n== privacy-scan\nunlinked /workspace/scratch/17834794a54a/evaluation-work/installation-candidate2/linked/privacy-scan\n== prompt-scan\nunlinked /workspace/scratch/17834794a54a/evaluation-work/installation-candidate2/linked/prompt-scan\n== prune-scan\nunlinked /workspace/scratch/17834794a54a/evaluation-work/installation-candidate2/linked/prune-scan\n== security-scan\nunlinked /workspace/scratch/17834794a54a/evaluation-work/installation-candidate2/linked/security-scan\n== test-gap-scan\nunlinked /workspace/scratch/17834794a54a/evaluation-work/installation-candidate2/linked/test-gap-scan\n== ux-scan\nunlinked /workspace/scratch/17834794a54a/evaluation-work/installation-candidate2/linked/ux-scan\n\nunlink ok: 12 skills\n",
+    "stderr": ""
+  }
+]

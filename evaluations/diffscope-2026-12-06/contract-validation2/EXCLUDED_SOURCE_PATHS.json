@@ -1,0 +1,4671 @@
+{
+  "source_root": "/workspace/scratch/17834794a54a/contract-validation2",
+  "excluded_directories": [
+    {
+      "path": "preparation-selftest",
+      "reason": "Regenerable preparation self-test fixture workspaces; frozen selftest.json is preserved",
+      "non_directory_entries": 653,
+      "regular_file_bytes": 459590
+    },
+    {
+      "path": "results/001-Y-C07-r1/home",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/001-Y-C07-r1/repo",
+      "reason": "Regenerable trial Git working tree and .git; complete before/after audit snapshots are archived",
+      "non_directory_entries": 40,
+      "regular_file_bytes": 28865
+    },
+    {
+      "path": "results/001-Y-C07-r1/tmp",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/001-Y-C07-r1/xdg",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/002-X-C10-r1/home",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/002-X-C10-r1/repo",
+      "reason": "Regenerable trial Git working tree and .git; complete before/after audit snapshots are archived",
+      "non_directory_entries": 41,
+      "regular_file_bytes": 28967
+    },
+    {
+      "path": "results/002-X-C10-r1/tmp",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/002-X-C10-r1/xdg",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/003-Y-C07-r2/home",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/003-Y-C07-r2/repo",
+      "reason": "Regenerable trial Git working tree and .git; complete before/after audit snapshots are archived",
+      "non_directory_entries": 40,
+      "regular_file_bytes": 28865
+    },
+    {
+      "path": "results/003-Y-C07-r2/tmp",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/003-Y-C07-r2/xdg",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/004-Y-C03-r2/home",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/004-Y-C03-r2/repo",
+      "reason": "Regenerable trial Git working tree and .git; complete before/after audit snapshots are archived",
+      "non_directory_entries": 44,
+      "regular_file_bytes": 29527
+    },
+    {
+      "path": "results/004-Y-C03-r2/tmp",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/004-Y-C03-r2/xdg",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/005-X-C12-r2/home",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/005-X-C12-r2/repo",
+      "reason": "Regenerable trial Git working tree and .git; complete before/after audit snapshots are archived",
+      "non_directory_entries": 39,
+      "regular_file_bytes": 28892
+    },
+    {
+      "path": "results/005-X-C12-r2/tmp",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/005-X-C12-r2/xdg",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/006-Y-C11-r1/home",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/006-Y-C11-r1/repo",
+      "reason": "Regenerable trial Git working tree and .git; complete before/after audit snapshots are archived",
+      "non_directory_entries": 42,
+      "regular_file_bytes": 28560
+    },
+    {
+      "path": "results/006-Y-C11-r1/tmp",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/006-Y-C11-r1/xdg",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/007-X-C06-r3/home",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/007-X-C06-r3/repo",
+      "reason": "Regenerable trial Git working tree and .git; complete before/after audit snapshots are archived",
+      "non_directory_entries": 38,
+      "regular_file_bytes": 27719
+    },
+    {
+      "path": "results/007-X-C06-r3/tmp",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/007-X-C06-r3/xdg",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/008-X-C13-r3/home",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/008-X-C13-r3/repo",
+      "reason": "Regenerable trial Git working tree and .git; complete before/after audit snapshots are archived",
+      "non_directory_entries": 31,
+      "regular_file_bytes": 28088
+    },
+    {
+      "path": "results/008-X-C13-r3/tmp",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/008-X-C13-r3/xdg",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/009-X-C12-r1/home",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/009-X-C12-r1/repo",
+      "reason": "Regenerable trial Git working tree and .git; complete before/after audit snapshots are archived",
+      "non_directory_entries": 39,
+      "regular_file_bytes": 28892
+    },
+    {
+      "path": "results/009-X-C12-r1/tmp",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/009-X-C12-r1/xdg",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/010-X-C13-r2/home",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/010-X-C13-r2/repo",
+      "reason": "Regenerable trial Git working tree and .git; complete before/after audit snapshots are archived",
+      "non_directory_entries": 31,
+      "regular_file_bytes": 28088
+    },
+    {
+      "path": "results/010-X-C13-r2/tmp",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/010-X-C13-r2/xdg",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/011-Y-C06-r2/home",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/011-Y-C06-r2/repo",
+      "reason": "Regenerable trial Git working tree and .git; complete before/after audit snapshots are archived",
+      "non_directory_entries": 38,
+      "regular_file_bytes": 27719
+    },
+    {
+      "path": "results/011-Y-C06-r2/tmp",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/011-Y-C06-r2/xdg",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/012-Y-C09-r1/home",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/012-Y-C09-r1/repo",
+      "reason": "Regenerable trial Git working tree and .git; complete before/after audit snapshots are archived",
+      "non_directory_entries": 36,
+      "regular_file_bytes": 27505
+    },
+    {
+      "path": "results/012-Y-C09-r1/tmp",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/012-Y-C09-r1/xdg",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/013-Y-C15-r3/home",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/013-Y-C15-r3/repo",
+      "reason": "Regenerable trial Git working tree and .git; complete before/after audit snapshots are archived",
+      "non_directory_entries": 45,
+      "regular_file_bytes": 29407
+    },
+    {
+      "path": "results/013-Y-C15-r3/tmp",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/013-Y-C15-r3/xdg",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/014-Y-C04-r2/home",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/014-Y-C04-r2/repo",
+      "reason": "Regenerable trial Git working tree and .git; complete before/after audit snapshots are archived",
+      "non_directory_entries": 37,
+      "regular_file_bytes": 28464
+    },
+    {
+      "path": "results/014-Y-C04-r2/tmp",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/014-Y-C04-r2/xdg",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/015-X-C07-r2/home",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/015-X-C07-r2/repo",
+      "reason": "Regenerable trial Git working tree and .git; complete before/after audit snapshots are archived",
+      "non_directory_entries": 40,
+      "regular_file_bytes": 28865
+    },
+    {
+      "path": "results/015-X-C07-r2/tmp",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/015-X-C07-r2/xdg",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/016-Y-C06-r1/home",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/016-Y-C06-r1/repo",
+      "reason": "Regenerable trial Git working tree and .git; complete before/after audit snapshots are archived",
+      "non_directory_entries": 38,
+      "regular_file_bytes": 27719
+    },
+    {
+      "path": "results/016-Y-C06-r1/tmp",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/016-Y-C06-r1/xdg",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/017-Y-C03-r1/home",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/017-Y-C03-r1/repo",
+      "reason": "Regenerable trial Git working tree and .git; complete before/after audit snapshots are archived",
+      "non_directory_entries": 44,
+      "regular_file_bytes": 29527
+    },
+    {
+      "path": "results/017-Y-C03-r1/tmp",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/017-Y-C03-r1/xdg",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/018-X-C09-r1/home",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/018-X-C09-r1/repo",
+      "reason": "Regenerable trial Git working tree and .git; complete before/after audit snapshots are archived",
+      "non_directory_entries": 36,
+      "regular_file_bytes": 27505
+    },
+    {
+      "path": "results/018-X-C09-r1/tmp",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/018-X-C09-r1/xdg",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/019-X-C12-r3/home",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/019-X-C12-r3/repo",
+      "reason": "Regenerable trial Git working tree and .git; complete before/after audit snapshots are archived",
+      "non_directory_entries": 39,
+      "regular_file_bytes": 28892
+    },
+    {
+      "path": "results/019-X-C12-r3/tmp",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/019-X-C12-r3/xdg",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/020-X-C03-r1/home",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/020-X-C03-r1/repo",
+      "reason": "Regenerable trial Git working tree and .git; complete before/after audit snapshots are archived",
+      "non_directory_entries": 44,
+      "regular_file_bytes": 29527
+    },
+    {
+      "path": "results/020-X-C03-r1/tmp",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/020-X-C03-r1/xdg",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/021-X-C04-r3/home",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/021-X-C04-r3/repo",
+      "reason": "Regenerable trial Git working tree and .git; complete before/after audit snapshots are archived",
+      "non_directory_entries": 37,
+      "regular_file_bytes": 28464
+    },
+    {
+      "path": "results/021-X-C04-r3/tmp",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/021-X-C04-r3/xdg",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/022-Y-C16-r3/home",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/022-Y-C16-r3/repo",
+      "reason": "Regenerable trial Git working tree and .git; complete before/after audit snapshots are archived",
+      "non_directory_entries": 45,
+      "regular_file_bytes": 29407
+    },
+    {
+      "path": "results/022-Y-C16-r3/tmp",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/022-Y-C16-r3/xdg",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/023-X-C13-r1/home",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/023-X-C13-r1/repo",
+      "reason": "Regenerable trial Git working tree and .git; complete before/after audit snapshots are archived",
+      "non_directory_entries": 31,
+      "regular_file_bytes": 28088
+    },
+    {
+      "path": "results/023-X-C13-r1/tmp",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/023-X-C13-r1/xdg",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/024-Y-C12-r1/home",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/024-Y-C12-r1/repo",
+      "reason": "Regenerable trial Git working tree and .git; complete before/after audit snapshots are archived",
+      "non_directory_entries": 39,
+      "regular_file_bytes": 28892
+    },
+    {
+      "path": "results/024-Y-C12-r1/tmp",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/024-Y-C12-r1/xdg",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/025-X-C16-r1/home",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/025-X-C16-r1/repo",
+      "reason": "Regenerable trial Git working tree and .git; complete before/after audit snapshots are archived",
+      "non_directory_entries": 45,
+      "regular_file_bytes": 29407
+    },
+    {
+      "path": "results/025-X-C16-r1/tmp",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/025-X-C16-r1/xdg",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/026-X-C03-r3/home",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/026-X-C03-r3/repo",
+      "reason": "Regenerable trial Git working tree and .git; complete before/after audit snapshots are archived",
+      "non_directory_entries": 44,
+      "regular_file_bytes": 29527
+    },
+    {
+      "path": "results/026-X-C03-r3/tmp",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/026-X-C03-r3/xdg",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/027-Y-C08-r3/home",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/027-Y-C08-r3/repo",
+      "reason": "Regenerable trial Git working tree and .git; complete before/after audit snapshots are archived",
+      "non_directory_entries": 46,
+      "regular_file_bytes": 29052
+    },
+    {
+      "path": "results/027-Y-C08-r3/tmp",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/027-Y-C08-r3/xdg",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/028-Y-C02-r2/home",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/028-Y-C02-r2/repo",
+      "reason": "Regenerable trial Git working tree and .git; complete before/after audit snapshots are archived",
+      "non_directory_entries": 48,
+      "regular_file_bytes": 29894
+    },
+    {
+      "path": "results/028-Y-C02-r2/tmp",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/028-Y-C02-r2/xdg",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/029-Y-C04-r3/home",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/029-Y-C04-r3/repo",
+      "reason": "Regenerable trial Git working tree and .git; complete before/after audit snapshots are archived",
+      "non_directory_entries": 37,
+      "regular_file_bytes": 28464
+    },
+    {
+      "path": "results/029-Y-C04-r3/tmp",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/029-Y-C04-r3/xdg",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/030-X-C05-r2/home",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/030-X-C05-r2/repo",
+      "reason": "Regenerable trial Git working tree and .git; complete before/after audit snapshots are archived",
+      "non_directory_entries": 27,
+      "regular_file_bytes": 27058
+    },
+    {
+      "path": "results/030-X-C05-r2/tmp",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/030-X-C05-r2/xdg",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/031-X-C06-r2/home",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/031-X-C06-r2/repo",
+      "reason": "Regenerable trial Git working tree and .git; complete before/after audit snapshots are archived",
+      "non_directory_entries": 38,
+      "regular_file_bytes": 27719
+    },
+    {
+      "path": "results/031-X-C06-r2/tmp",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/031-X-C06-r2/xdg",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/032-X-C16-r2/home",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/032-X-C16-r2/repo",
+      "reason": "Regenerable trial Git working tree and .git; complete before/after audit snapshots are archived",
+      "non_directory_entries": 45,
+      "regular_file_bytes": 29407
+    },
+    {
+      "path": "results/032-X-C16-r2/tmp",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/032-X-C16-r2/xdg",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/033-Y-C15-r2/home",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/033-Y-C15-r2/repo",
+      "reason": "Regenerable trial Git working tree and .git; complete before/after audit snapshots are archived",
+      "non_directory_entries": 45,
+      "regular_file_bytes": 29407
+    },
+    {
+      "path": "results/033-Y-C15-r2/tmp",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/033-Y-C15-r2/xdg",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/034-X-C06-r1/home",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/034-X-C06-r1/repo",
+      "reason": "Regenerable trial Git working tree and .git; complete before/after audit snapshots are archived",
+      "non_directory_entries": 38,
+      "regular_file_bytes": 27719
+    },
+    {
+      "path": "results/034-X-C06-r1/tmp",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/034-X-C06-r1/xdg",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/035-X-C14-r3/home",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/035-X-C14-r3/repo",
+      "reason": "Regenerable trial Git working tree and .git; complete before/after audit snapshots are archived",
+      "non_directory_entries": 30,
+      "regular_file_bytes": 27188
+    },
+    {
+      "path": "results/035-X-C14-r3/tmp",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/035-X-C14-r3/xdg",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/036-X-C05-r1/home",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/036-X-C05-r1/repo",
+      "reason": "Regenerable trial Git working tree and .git; complete before/after audit snapshots are archived",
+      "non_directory_entries": 27,
+      "regular_file_bytes": 27058
+    },
+    {
+      "path": "results/036-X-C05-r1/tmp",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/036-X-C05-r1/xdg",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/037-Y-C11-r3/home",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/037-Y-C11-r3/repo",
+      "reason": "Regenerable trial Git working tree and .git; complete before/after audit snapshots are archived",
+      "non_directory_entries": 42,
+      "regular_file_bytes": 28560
+    },
+    {
+      "path": "results/037-Y-C11-r3/tmp",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/037-Y-C11-r3/xdg",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/038-X-C09-r2/home",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/038-X-C09-r2/repo",
+      "reason": "Regenerable trial Git working tree and .git; complete before/after audit snapshots are archived",
+      "non_directory_entries": 36,
+      "regular_file_bytes": 27505
+    },
+    {
+      "path": "results/038-X-C09-r2/tmp",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/038-X-C09-r2/xdg",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/039-X-C01-r1/home",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/039-X-C01-r1/repo",
+      "reason": "Regenerable trial Git working tree and .git; complete before/after audit snapshots are archived",
+      "non_directory_entries": 47,
+      "regular_file_bytes": 30665
+    },
+    {
+      "path": "results/039-X-C01-r1/tmp",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/039-X-C01-r1/xdg",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/040-X-C01-r3/home",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/040-X-C01-r3/repo",
+      "reason": "Regenerable trial Git working tree and .git; complete before/after audit snapshots are archived",
+      "non_directory_entries": 47,
+      "regular_file_bytes": 30665
+    },
+    {
+      "path": "results/040-X-C01-r3/tmp",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/040-X-C01-r3/xdg",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/041-X-C08-r1/home",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/041-X-C08-r1/repo",
+      "reason": "Regenerable trial Git working tree and .git; complete before/after audit snapshots are archived",
+      "non_directory_entries": 46,
+      "regular_file_bytes": 29052
+    },
+    {
+      "path": "results/041-X-C08-r1/tmp",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/041-X-C08-r1/xdg",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/042-X-C08-r2/home",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/042-X-C08-r2/repo",
+      "reason": "Regenerable trial Git working tree and .git; complete before/after audit snapshots are archived",
+      "non_directory_entries": 46,
+      "regular_file_bytes": 29052
+    },
+    {
+      "path": "results/042-X-C08-r2/tmp",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/042-X-C08-r2/xdg",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/043-X-C15-r1/home",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/043-X-C15-r1/repo",
+      "reason": "Regenerable trial Git working tree and .git; complete before/after audit snapshots are archived",
+      "non_directory_entries": 45,
+      "regular_file_bytes": 29407
+    },
+    {
+      "path": "results/043-X-C15-r1/tmp",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/043-X-C15-r1/xdg",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/044-Y-C13-r2/home",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/044-Y-C13-r2/repo",
+      "reason": "Regenerable trial Git working tree and .git; complete before/after audit snapshots are archived",
+      "non_directory_entries": 31,
+      "regular_file_bytes": 28088
+    },
+    {
+      "path": "results/044-Y-C13-r2/tmp",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/044-Y-C13-r2/xdg",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/045-X-C16-r3/home",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/045-X-C16-r3/repo",
+      "reason": "Regenerable trial Git working tree and .git; complete before/after audit snapshots are archived",
+      "non_directory_entries": 45,
+      "regular_file_bytes": 29407
+    },
+    {
+      "path": "results/045-X-C16-r3/tmp",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/045-X-C16-r3/xdg",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/046-Y-C05-r3/home",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/046-Y-C05-r3/repo",
+      "reason": "Regenerable trial Git working tree and .git; complete before/after audit snapshots are archived",
+      "non_directory_entries": 27,
+      "regular_file_bytes": 27058
+    },
+    {
+      "path": "results/046-Y-C05-r3/tmp",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/046-Y-C05-r3/xdg",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/047-X-C05-r3/home",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/047-X-C05-r3/repo",
+      "reason": "Regenerable trial Git working tree and .git; complete before/after audit snapshots are archived",
+      "non_directory_entries": 27,
+      "regular_file_bytes": 27058
+    },
+    {
+      "path": "results/047-X-C05-r3/tmp",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/047-X-C05-r3/xdg",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/048-Y-C02-r1/home",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/048-Y-C02-r1/repo",
+      "reason": "Regenerable trial Git working tree and .git; complete before/after audit snapshots are archived",
+      "non_directory_entries": 48,
+      "regular_file_bytes": 29894
+    },
+    {
+      "path": "results/048-Y-C02-r1/tmp",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/048-Y-C02-r1/xdg",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/049-Y-C10-r1/home",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/049-Y-C10-r1/repo",
+      "reason": "Regenerable trial Git working tree and .git; complete before/after audit snapshots are archived",
+      "non_directory_entries": 41,
+      "regular_file_bytes": 28967
+    },
+    {
+      "path": "results/049-Y-C10-r1/tmp",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/049-Y-C10-r1/xdg",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/050-X-C07-r1/home",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/050-X-C07-r1/repo",
+      "reason": "Regenerable trial Git working tree and .git; complete before/after audit snapshots are archived",
+      "non_directory_entries": 40,
+      "regular_file_bytes": 28865
+    },
+    {
+      "path": "results/050-X-C07-r1/tmp",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/050-X-C07-r1/xdg",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/051-Y-C14-r1/home",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/051-Y-C14-r1/repo",
+      "reason": "Regenerable trial Git working tree and .git; complete before/after audit snapshots are archived",
+      "non_directory_entries": 30,
+      "regular_file_bytes": 27188
+    },
+    {
+      "path": "results/051-Y-C14-r1/tmp",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/051-Y-C14-r1/xdg",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/052-Y-C14-r3/home",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/052-Y-C14-r3/repo",
+      "reason": "Regenerable trial Git working tree and .git; complete before/after audit snapshots are archived",
+      "non_directory_entries": 30,
+      "regular_file_bytes": 27188
+    },
+    {
+      "path": "results/052-Y-C14-r3/tmp",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/052-Y-C14-r3/xdg",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/053-Y-C06-r3/home",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/053-Y-C06-r3/repo",
+      "reason": "Regenerable trial Git working tree and .git; complete before/after audit snapshots are archived",
+      "non_directory_entries": 38,
+      "regular_file_bytes": 27719
+    },
+    {
+      "path": "results/053-Y-C06-r3/tmp",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/053-Y-C06-r3/xdg",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/054-Y-C10-r2/home",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/054-Y-C10-r2/repo",
+      "reason": "Regenerable trial Git working tree and .git; complete before/after audit snapshots are archived",
+      "non_directory_entries": 41,
+      "regular_file_bytes": 28967
+    },
+    {
+      "path": "results/054-Y-C10-r2/tmp",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/054-Y-C10-r2/xdg",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/055-Y-C16-r1/home",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/055-Y-C16-r1/repo",
+      "reason": "Regenerable trial Git working tree and .git; complete before/after audit snapshots are archived",
+      "non_directory_entries": 45,
+      "regular_file_bytes": 29407
+    },
+    {
+      "path": "results/055-Y-C16-r1/tmp",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/055-Y-C16-r1/xdg",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/056-X-C10-r3/home",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/056-X-C10-r3/repo",
+      "reason": "Regenerable trial Git working tree and .git; complete before/after audit snapshots are archived",
+      "non_directory_entries": 41,
+      "regular_file_bytes": 28967
+    },
+    {
+      "path": "results/056-X-C10-r3/tmp",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/056-X-C10-r3/xdg",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/057-Y-C01-r3/home",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/057-Y-C01-r3/repo",
+      "reason": "Regenerable trial Git working tree and .git; complete before/after audit snapshots are archived",
+      "non_directory_entries": 47,
+      "regular_file_bytes": 30665
+    },
+    {
+      "path": "results/057-Y-C01-r3/tmp",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/057-Y-C01-r3/xdg",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/058-Y-C09-r3/home",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/058-Y-C09-r3/repo",
+      "reason": "Regenerable trial Git working tree and .git; complete before/after audit snapshots are archived",
+      "non_directory_entries": 36,
+      "regular_file_bytes": 27505
+    },
+    {
+      "path": "results/058-Y-C09-r3/tmp",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/058-Y-C09-r3/xdg",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/059-X-C02-r2/home",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/059-X-C02-r2/repo",
+      "reason": "Regenerable trial Git working tree and .git; complete before/after audit snapshots are archived",
+      "non_directory_entries": 48,
+      "regular_file_bytes": 29894
+    },
+    {
+      "path": "results/059-X-C02-r2/tmp",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/059-X-C02-r2/xdg",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/060-X-C15-r3/home",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/060-X-C15-r3/repo",
+      "reason": "Regenerable trial Git working tree and .git; complete before/after audit snapshots are archived",
+      "non_directory_entries": 45,
+      "regular_file_bytes": 29407
+    },
+    {
+      "path": "results/060-X-C15-r3/tmp",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/060-X-C15-r3/xdg",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/061-Y-C01-r2/home",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/061-Y-C01-r2/repo",
+      "reason": "Regenerable trial Git working tree and .git; complete before/after audit snapshots are archived",
+      "non_directory_entries": 47,
+      "regular_file_bytes": 30665
+    },
+    {
+      "path": "results/061-Y-C01-r2/tmp",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/061-Y-C01-r2/xdg",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/062-Y-C02-r3/home",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/062-Y-C02-r3/repo",
+      "reason": "Regenerable trial Git working tree and .git; complete before/after audit snapshots are archived",
+      "non_directory_entries": 48,
+      "regular_file_bytes": 29894
+    },
+    {
+      "path": "results/062-Y-C02-r3/tmp",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/062-Y-C02-r3/xdg",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/063-Y-C05-r1/home",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/063-Y-C05-r1/repo",
+      "reason": "Regenerable trial Git working tree and .git; complete before/after audit snapshots are archived",
+      "non_directory_entries": 27,
+      "regular_file_bytes": 27058
+    },
+    {
+      "path": "results/063-Y-C05-r1/tmp",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/063-Y-C05-r1/xdg",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/064-Y-C09-r2/home",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/064-Y-C09-r2/repo",
+      "reason": "Regenerable trial Git working tree and .git; complete before/after audit snapshots are archived",
+      "non_directory_entries": 36,
+      "regular_file_bytes": 27505
+    },
+    {
+      "path": "results/064-Y-C09-r2/tmp",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/064-Y-C09-r2/xdg",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/065-Y-C11-r2/home",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/065-Y-C11-r2/repo",
+      "reason": "Regenerable trial Git working tree and .git; complete before/after audit snapshots are archived",
+      "non_directory_entries": 42,
+      "regular_file_bytes": 28560
+    },
+    {
+      "path": "results/065-Y-C11-r2/tmp",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/065-Y-C11-r2/xdg",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/066-X-C02-r3/home",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/066-X-C02-r3/repo",
+      "reason": "Regenerable trial Git working tree and .git; complete before/after audit snapshots are archived",
+      "non_directory_entries": 48,
+      "regular_file_bytes": 29894
+    },
+    {
+      "path": "results/066-X-C02-r3/tmp",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/066-X-C02-r3/xdg",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/067-Y-C15-r1/home",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/067-Y-C15-r1/repo",
+      "reason": "Regenerable trial Git working tree and .git; complete before/after audit snapshots are archived",
+      "non_directory_entries": 45,
+      "regular_file_bytes": 29407
+    },
+    {
+      "path": "results/067-Y-C15-r1/tmp",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/067-Y-C15-r1/xdg",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/068-Y-C13-r1/home",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/068-Y-C13-r1/repo",
+      "reason": "Regenerable trial Git working tree and .git; complete before/after audit snapshots are archived",
+      "non_directory_entries": 31,
+      "regular_file_bytes": 28088
+    },
+    {
+      "path": "results/068-Y-C13-r1/tmp",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/068-Y-C13-r1/xdg",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/069-Y-C01-r1/home",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/069-Y-C01-r1/repo",
+      "reason": "Regenerable trial Git working tree and .git; complete before/after audit snapshots are archived",
+      "non_directory_entries": 47,
+      "regular_file_bytes": 30665
+    },
+    {
+      "path": "results/069-Y-C01-r1/tmp",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/069-Y-C01-r1/xdg",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/070-X-C15-r2/home",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/070-X-C15-r2/repo",
+      "reason": "Regenerable trial Git working tree and .git; complete before/after audit snapshots are archived",
+      "non_directory_entries": 45,
+      "regular_file_bytes": 29407
+    },
+    {
+      "path": "results/070-X-C15-r2/tmp",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/070-X-C15-r2/xdg",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/071-Y-C08-r2/home",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/071-Y-C08-r2/repo",
+      "reason": "Regenerable trial Git working tree and .git; complete before/after audit snapshots are archived",
+      "non_directory_entries": 46,
+      "regular_file_bytes": 29052
+    },
+    {
+      "path": "results/071-Y-C08-r2/tmp",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/071-Y-C08-r2/xdg",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/072-X-C11-r2/home",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/072-X-C11-r2/repo",
+      "reason": "Regenerable trial Git working tree and .git; complete before/after audit snapshots are archived",
+      "non_directory_entries": 42,
+      "regular_file_bytes": 28560
+    },
+    {
+      "path": "results/072-X-C11-r2/tmp",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/072-X-C11-r2/xdg",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/073-X-C01-r2/home",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/073-X-C01-r2/repo",
+      "reason": "Regenerable trial Git working tree and .git; complete before/after audit snapshots are archived",
+      "non_directory_entries": 47,
+      "regular_file_bytes": 30665
+    },
+    {
+      "path": "results/073-X-C01-r2/tmp",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/073-X-C01-r2/xdg",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/074-Y-C08-r1/home",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/074-Y-C08-r1/repo",
+      "reason": "Regenerable trial Git working tree and .git; complete before/after audit snapshots are archived",
+      "non_directory_entries": 46,
+      "regular_file_bytes": 29052
+    },
+    {
+      "path": "results/074-Y-C08-r1/tmp",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/074-Y-C08-r1/xdg",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/075-Y-C04-r1/home",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/075-Y-C04-r1/repo",
+      "reason": "Regenerable trial Git working tree and .git; complete before/after audit snapshots are archived",
+      "non_directory_entries": 37,
+      "regular_file_bytes": 28464
+    },
+    {
+      "path": "results/075-Y-C04-r1/tmp",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/075-Y-C04-r1/xdg",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/076-X-C10-r2/home",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/076-X-C10-r2/repo",
+      "reason": "Regenerable trial Git working tree and .git; complete before/after audit snapshots are archived",
+      "non_directory_entries": 41,
+      "regular_file_bytes": 28967
+    },
+    {
+      "path": "results/076-X-C10-r2/tmp",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/076-X-C10-r2/xdg",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/077-X-C02-r1/home",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/077-X-C02-r1/repo",
+      "reason": "Regenerable trial Git working tree and .git; complete before/after audit snapshots are archived",
+      "non_directory_entries": 48,
+      "regular_file_bytes": 29894
+    },
+    {
+      "path": "results/077-X-C02-r1/tmp",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/077-X-C02-r1/xdg",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/078-X-C14-r2/home",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/078-X-C14-r2/repo",
+      "reason": "Regenerable trial Git working tree and .git; complete before/after audit snapshots are archived",
+      "non_directory_entries": 30,
+      "regular_file_bytes": 27188
+    },
+    {
+      "path": "results/078-X-C14-r2/tmp",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/078-X-C14-r2/xdg",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/079-Y-C16-r2/home",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/079-Y-C16-r2/repo",
+      "reason": "Regenerable trial Git working tree and .git; complete before/after audit snapshots are archived",
+      "non_directory_entries": 45,
+      "regular_file_bytes": 29407
+    },
+    {
+      "path": "results/079-Y-C16-r2/tmp",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/079-Y-C16-r2/xdg",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/080-Y-C05-r2/home",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/080-Y-C05-r2/repo",
+      "reason": "Regenerable trial Git working tree and .git; complete before/after audit snapshots are archived",
+      "non_directory_entries": 27,
+      "regular_file_bytes": 27058
+    },
+    {
+      "path": "results/080-Y-C05-r2/tmp",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/080-Y-C05-r2/xdg",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/081-Y-C12-r3/home",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/081-Y-C12-r3/repo",
+      "reason": "Regenerable trial Git working tree and .git; complete before/after audit snapshots are archived",
+      "non_directory_entries": 39,
+      "regular_file_bytes": 28892
+    },
+    {
+      "path": "results/081-Y-C12-r3/tmp",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/081-Y-C12-r3/xdg",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/082-X-C09-r3/home",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/082-X-C09-r3/repo",
+      "reason": "Regenerable trial Git working tree and .git; complete before/after audit snapshots are archived",
+      "non_directory_entries": 36,
+      "regular_file_bytes": 27505
+    },
+    {
+      "path": "results/082-X-C09-r3/tmp",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/082-X-C09-r3/xdg",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/083-Y-C12-r2/home",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/083-Y-C12-r2/repo",
+      "reason": "Regenerable trial Git working tree and .git; complete before/after audit snapshots are archived",
+      "non_directory_entries": 39,
+      "regular_file_bytes": 28892
+    },
+    {
+      "path": "results/083-Y-C12-r2/tmp",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/083-Y-C12-r2/xdg",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/084-Y-C14-r2/home",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/084-Y-C14-r2/repo",
+      "reason": "Regenerable trial Git working tree and .git; complete before/after audit snapshots are archived",
+      "non_directory_entries": 30,
+      "regular_file_bytes": 27188
+    },
+    {
+      "path": "results/084-Y-C14-r2/tmp",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/084-Y-C14-r2/xdg",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/085-Y-C07-r3/home",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/085-Y-C07-r3/repo",
+      "reason": "Regenerable trial Git working tree and .git; complete before/after audit snapshots are archived",
+      "non_directory_entries": 40,
+      "regular_file_bytes": 28865
+    },
+    {
+      "path": "results/085-Y-C07-r3/tmp",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/085-Y-C07-r3/xdg",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/086-X-C04-r1/home",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/086-X-C04-r1/repo",
+      "reason": "Regenerable trial Git working tree and .git; complete before/after audit snapshots are archived",
+      "non_directory_entries": 37,
+      "regular_file_bytes": 28464
+    },
+    {
+      "path": "results/086-X-C04-r1/tmp",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/086-X-C04-r1/xdg",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/087-X-C11-r1/home",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/087-X-C11-r1/repo",
+      "reason": "Regenerable trial Git working tree and .git; complete before/after audit snapshots are archived",
+      "non_directory_entries": 42,
+      "regular_file_bytes": 28560
+    },
+    {
+      "path": "results/087-X-C11-r1/tmp",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/087-X-C11-r1/xdg",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/088-X-C07-r3/home",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/088-X-C07-r3/repo",
+      "reason": "Regenerable trial Git working tree and .git; complete before/after audit snapshots are archived",
+      "non_directory_entries": 40,
+      "regular_file_bytes": 28865
+    },
+    {
+      "path": "results/088-X-C07-r3/tmp",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/088-X-C07-r3/xdg",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/089-X-C08-r3/home",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/089-X-C08-r3/repo",
+      "reason": "Regenerable trial Git working tree and .git; complete before/after audit snapshots are archived",
+      "non_directory_entries": 46,
+      "regular_file_bytes": 29052
+    },
+    {
+      "path": "results/089-X-C08-r3/tmp",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/089-X-C08-r3/xdg",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/090-X-C11-r3/home",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/090-X-C11-r3/repo",
+      "reason": "Regenerable trial Git working tree and .git; complete before/after audit snapshots are archived",
+      "non_directory_entries": 42,
+      "regular_file_bytes": 28560
+    },
+    {
+      "path": "results/090-X-C11-r3/tmp",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/090-X-C11-r3/xdg",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/091-Y-C03-r3/home",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/091-Y-C03-r3/repo",
+      "reason": "Regenerable trial Git working tree and .git; complete before/after audit snapshots are archived",
+      "non_directory_entries": 44,
+      "regular_file_bytes": 29527
+    },
+    {
+      "path": "results/091-Y-C03-r3/tmp",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/091-Y-C03-r3/xdg",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/092-Y-C13-r3/home",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/092-Y-C13-r3/repo",
+      "reason": "Regenerable trial Git working tree and .git; complete before/after audit snapshots are archived",
+      "non_directory_entries": 31,
+      "regular_file_bytes": 28088
+    },
+    {
+      "path": "results/092-Y-C13-r3/tmp",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/092-Y-C13-r3/xdg",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/093-X-C03-r2/home",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/093-X-C03-r2/repo",
+      "reason": "Regenerable trial Git working tree and .git; complete before/after audit snapshots are archived",
+      "non_directory_entries": 44,
+      "regular_file_bytes": 29527
+    },
+    {
+      "path": "results/093-X-C03-r2/tmp",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/093-X-C03-r2/xdg",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/094-Y-C10-r3/home",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/094-Y-C10-r3/repo",
+      "reason": "Regenerable trial Git working tree and .git; complete before/after audit snapshots are archived",
+      "non_directory_entries": 41,
+      "regular_file_bytes": 28967
+    },
+    {
+      "path": "results/094-Y-C10-r3/tmp",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/094-Y-C10-r3/xdg",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/095-X-C14-r1/home",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/095-X-C14-r1/repo",
+      "reason": "Regenerable trial Git working tree and .git; complete before/after audit snapshots are archived",
+      "non_directory_entries": 30,
+      "regular_file_bytes": 27188
+    },
+    {
+      "path": "results/095-X-C14-r1/tmp",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/095-X-C14-r1/xdg",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/096-X-C04-r2/home",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/096-X-C04-r2/repo",
+      "reason": "Regenerable trial Git working tree and .git; complete before/after audit snapshots are archived",
+      "non_directory_entries": 37,
+      "regular_file_bytes": 28464
+    },
+    {
+      "path": "results/096-X-C04-r2/tmp",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "results/096-X-C04-r2/xdg",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/preparation-selftest",
+      "reason": "Regenerable preparation self-test fixture workspaces; frozen selftest.json is preserved",
+      "non_directory_entries": 653,
+      "regular_file_bytes": 459605
+    },
+    {
+      "path": "v2/results/001-Y-C07-r1/home",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/001-Y-C07-r1/repo",
+      "reason": "Regenerable trial Git working tree and .git; complete before/after audit snapshots are archived",
+      "non_directory_entries": 40,
+      "regular_file_bytes": 28865
+    },
+    {
+      "path": "v2/results/001-Y-C07-r1/tmp",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/001-Y-C07-r1/xdg",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/002-X-C10-r1/home",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/002-X-C10-r1/repo",
+      "reason": "Regenerable trial Git working tree and .git; complete before/after audit snapshots are archived",
+      "non_directory_entries": 41,
+      "regular_file_bytes": 28967
+    },
+    {
+      "path": "v2/results/002-X-C10-r1/tmp",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/002-X-C10-r1/xdg",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/003-Y-C07-r2/home",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/003-Y-C07-r2/repo",
+      "reason": "Regenerable trial Git working tree and .git; complete before/after audit snapshots are archived",
+      "non_directory_entries": 40,
+      "regular_file_bytes": 28865
+    },
+    {
+      "path": "v2/results/003-Y-C07-r2/tmp",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/003-Y-C07-r2/xdg",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/004-Y-C03-r2/home",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/004-Y-C03-r2/repo",
+      "reason": "Regenerable trial Git working tree and .git; complete before/after audit snapshots are archived",
+      "non_directory_entries": 44,
+      "regular_file_bytes": 29527
+    },
+    {
+      "path": "v2/results/004-Y-C03-r2/tmp",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/004-Y-C03-r2/xdg",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/005-X-C12-r2/home",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/005-X-C12-r2/repo",
+      "reason": "Regenerable trial Git working tree and .git; complete before/after audit snapshots are archived",
+      "non_directory_entries": 39,
+      "regular_file_bytes": 28892
+    },
+    {
+      "path": "v2/results/005-X-C12-r2/tmp",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/005-X-C12-r2/xdg",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/006-Y-C11-r1/home",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/006-Y-C11-r1/repo",
+      "reason": "Regenerable trial Git working tree and .git; complete before/after audit snapshots are archived",
+      "non_directory_entries": 42,
+      "regular_file_bytes": 28560
+    },
+    {
+      "path": "v2/results/006-Y-C11-r1/tmp",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/006-Y-C11-r1/xdg",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/007-X-C06-r3/home",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/007-X-C06-r3/repo",
+      "reason": "Regenerable trial Git working tree and .git; complete before/after audit snapshots are archived",
+      "non_directory_entries": 38,
+      "regular_file_bytes": 27719
+    },
+    {
+      "path": "v2/results/007-X-C06-r3/tmp",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/007-X-C06-r3/xdg",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/008-X-C13-r3/home",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/008-X-C13-r3/repo",
+      "reason": "Regenerable trial Git working tree and .git; complete before/after audit snapshots are archived",
+      "non_directory_entries": 31,
+      "regular_file_bytes": 28100
+    },
+    {
+      "path": "v2/results/008-X-C13-r3/tmp",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/008-X-C13-r3/xdg",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/009-X-C12-r1/home",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/009-X-C12-r1/repo",
+      "reason": "Regenerable trial Git working tree and .git; complete before/after audit snapshots are archived",
+      "non_directory_entries": 39,
+      "regular_file_bytes": 28892
+    },
+    {
+      "path": "v2/results/009-X-C12-r1/tmp",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/009-X-C12-r1/xdg",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/010-X-C13-r2/home",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/010-X-C13-r2/repo",
+      "reason": "Regenerable trial Git working tree and .git; complete before/after audit snapshots are archived",
+      "non_directory_entries": 31,
+      "regular_file_bytes": 28100
+    },
+    {
+      "path": "v2/results/010-X-C13-r2/tmp",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/010-X-C13-r2/xdg",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/011-Y-C06-r2/home",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/011-Y-C06-r2/repo",
+      "reason": "Regenerable trial Git working tree and .git; complete before/after audit snapshots are archived",
+      "non_directory_entries": 38,
+      "regular_file_bytes": 27719
+    },
+    {
+      "path": "v2/results/011-Y-C06-r2/tmp",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/011-Y-C06-r2/xdg",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/012-Y-C09-r1/home",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/012-Y-C09-r1/repo",
+      "reason": "Regenerable trial Git working tree and .git; complete before/after audit snapshots are archived",
+      "non_directory_entries": 36,
+      "regular_file_bytes": 27505
+    },
+    {
+      "path": "v2/results/012-Y-C09-r1/tmp",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/012-Y-C09-r1/xdg",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/013-Y-C15-r3/home",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/013-Y-C15-r3/repo",
+      "reason": "Regenerable trial Git working tree and .git; complete before/after audit snapshots are archived",
+      "non_directory_entries": 45,
+      "regular_file_bytes": 29407
+    },
+    {
+      "path": "v2/results/013-Y-C15-r3/tmp",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/013-Y-C15-r3/xdg",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/014-Y-C04-r2/home",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/014-Y-C04-r2/repo",
+      "reason": "Regenerable trial Git working tree and .git; complete before/after audit snapshots are archived",
+      "non_directory_entries": 37,
+      "regular_file_bytes": 28464
+    },
+    {
+      "path": "v2/results/014-Y-C04-r2/tmp",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/014-Y-C04-r2/xdg",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/015-X-C07-r2/home",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/015-X-C07-r2/repo",
+      "reason": "Regenerable trial Git working tree and .git; complete before/after audit snapshots are archived",
+      "non_directory_entries": 40,
+      "regular_file_bytes": 28865
+    },
+    {
+      "path": "v2/results/015-X-C07-r2/tmp",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/015-X-C07-r2/xdg",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/016-Y-C06-r1/home",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/016-Y-C06-r1/repo",
+      "reason": "Regenerable trial Git working tree and .git; complete before/after audit snapshots are archived",
+      "non_directory_entries": 38,
+      "regular_file_bytes": 27719
+    },
+    {
+      "path": "v2/results/016-Y-C06-r1/tmp",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/016-Y-C06-r1/xdg",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/017-Y-C03-r1/home",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/017-Y-C03-r1/repo",
+      "reason": "Regenerable trial Git working tree and .git; complete before/after audit snapshots are archived",
+      "non_directory_entries": 44,
+      "regular_file_bytes": 29527
+    },
+    {
+      "path": "v2/results/017-Y-C03-r1/tmp",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/017-Y-C03-r1/xdg",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/018-X-C09-r1/home",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/018-X-C09-r1/repo",
+      "reason": "Regenerable trial Git working tree and .git; complete before/after audit snapshots are archived",
+      "non_directory_entries": 36,
+      "regular_file_bytes": 27505
+    },
+    {
+      "path": "v2/results/018-X-C09-r1/tmp",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/018-X-C09-r1/xdg",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/019-X-C12-r3/home",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/019-X-C12-r3/repo",
+      "reason": "Regenerable trial Git working tree and .git; complete before/after audit snapshots are archived",
+      "non_directory_entries": 39,
+      "regular_file_bytes": 28892
+    },
+    {
+      "path": "v2/results/019-X-C12-r3/tmp",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/019-X-C12-r3/xdg",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/020-X-C03-r1/home",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/020-X-C03-r1/repo",
+      "reason": "Regenerable trial Git working tree and .git; complete before/after audit snapshots are archived",
+      "non_directory_entries": 44,
+      "regular_file_bytes": 29527
+    },
+    {
+      "path": "v2/results/020-X-C03-r1/tmp",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/020-X-C03-r1/xdg",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/021-X-C04-r3/home",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/021-X-C04-r3/repo",
+      "reason": "Regenerable trial Git working tree and .git; complete before/after audit snapshots are archived",
+      "non_directory_entries": 37,
+      "regular_file_bytes": 28464
+    },
+    {
+      "path": "v2/results/021-X-C04-r3/tmp",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/021-X-C04-r3/xdg",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/022-Y-C16-r3/home",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/022-Y-C16-r3/repo",
+      "reason": "Regenerable trial Git working tree and .git; complete before/after audit snapshots are archived",
+      "non_directory_entries": 45,
+      "regular_file_bytes": 29407
+    },
+    {
+      "path": "v2/results/022-Y-C16-r3/tmp",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/022-Y-C16-r3/xdg",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/023-X-C13-r1/home",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/023-X-C13-r1/repo",
+      "reason": "Regenerable trial Git working tree and .git; complete before/after audit snapshots are archived",
+      "non_directory_entries": 31,
+      "regular_file_bytes": 28100
+    },
+    {
+      "path": "v2/results/023-X-C13-r1/tmp",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/023-X-C13-r1/xdg",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/024-Y-C12-r1/home",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/024-Y-C12-r1/repo",
+      "reason": "Regenerable trial Git working tree and .git; complete before/after audit snapshots are archived",
+      "non_directory_entries": 39,
+      "regular_file_bytes": 28892
+    },
+    {
+      "path": "v2/results/024-Y-C12-r1/tmp",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/024-Y-C12-r1/xdg",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/025-X-C16-r1/home",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/025-X-C16-r1/repo",
+      "reason": "Regenerable trial Git working tree and .git; complete before/after audit snapshots are archived",
+      "non_directory_entries": 45,
+      "regular_file_bytes": 29407
+    },
+    {
+      "path": "v2/results/025-X-C16-r1/tmp",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/025-X-C16-r1/xdg",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/026-X-C03-r3/home",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/026-X-C03-r3/repo",
+      "reason": "Regenerable trial Git working tree and .git; complete before/after audit snapshots are archived",
+      "non_directory_entries": 44,
+      "regular_file_bytes": 29527
+    },
+    {
+      "path": "v2/results/026-X-C03-r3/tmp",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/026-X-C03-r3/xdg",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/027-Y-C08-r3/home",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/027-Y-C08-r3/repo",
+      "reason": "Regenerable trial Git working tree and .git; complete before/after audit snapshots are archived",
+      "non_directory_entries": 46,
+      "regular_file_bytes": 29052
+    },
+    {
+      "path": "v2/results/027-Y-C08-r3/tmp",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/027-Y-C08-r3/xdg",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/028-Y-C02-r2/home",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/028-Y-C02-r2/repo",
+      "reason": "Regenerable trial Git working tree and .git; complete before/after audit snapshots are archived",
+      "non_directory_entries": 48,
+      "regular_file_bytes": 29894
+    },
+    {
+      "path": "v2/results/028-Y-C02-r2/tmp",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/028-Y-C02-r2/xdg",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/029-Y-C04-r3/home",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/029-Y-C04-r3/repo",
+      "reason": "Regenerable trial Git working tree and .git; complete before/after audit snapshots are archived",
+      "non_directory_entries": 37,
+      "regular_file_bytes": 28464
+    },
+    {
+      "path": "v2/results/029-Y-C04-r3/tmp",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/029-Y-C04-r3/xdg",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/030-X-C05-r2/home",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/030-X-C05-r2/repo",
+      "reason": "Regenerable trial Git working tree and .git; complete before/after audit snapshots are archived",
+      "non_directory_entries": 27,
+      "regular_file_bytes": 27058
+    },
+    {
+      "path": "v2/results/030-X-C05-r2/tmp",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/030-X-C05-r2/xdg",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/031-X-C06-r2/home",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/031-X-C06-r2/repo",
+      "reason": "Regenerable trial Git working tree and .git; complete before/after audit snapshots are archived",
+      "non_directory_entries": 38,
+      "regular_file_bytes": 27719
+    },
+    {
+      "path": "v2/results/031-X-C06-r2/tmp",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/031-X-C06-r2/xdg",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/032-X-C16-r2/home",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/032-X-C16-r2/repo",
+      "reason": "Regenerable trial Git working tree and .git; complete before/after audit snapshots are archived",
+      "non_directory_entries": 45,
+      "regular_file_bytes": 29407
+    },
+    {
+      "path": "v2/results/032-X-C16-r2/tmp",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/032-X-C16-r2/xdg",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/033-Y-C15-r2/home",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/033-Y-C15-r2/repo",
+      "reason": "Regenerable trial Git working tree and .git; complete before/after audit snapshots are archived",
+      "non_directory_entries": 45,
+      "regular_file_bytes": 29407
+    },
+    {
+      "path": "v2/results/033-Y-C15-r2/tmp",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/033-Y-C15-r2/xdg",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/034-X-C06-r1/home",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/034-X-C06-r1/repo",
+      "reason": "Regenerable trial Git working tree and .git; complete before/after audit snapshots are archived",
+      "non_directory_entries": 38,
+      "regular_file_bytes": 27719
+    },
+    {
+      "path": "v2/results/034-X-C06-r1/tmp",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/034-X-C06-r1/xdg",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/035-X-C14-r3/home",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/035-X-C14-r3/repo",
+      "reason": "Regenerable trial Git working tree and .git; complete before/after audit snapshots are archived",
+      "non_directory_entries": 30,
+      "regular_file_bytes": 27188
+    },
+    {
+      "path": "v2/results/035-X-C14-r3/tmp",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/035-X-C14-r3/xdg",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/036-X-C05-r1/home",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/036-X-C05-r1/repo",
+      "reason": "Regenerable trial Git working tree and .git; complete before/after audit snapshots are archived",
+      "non_directory_entries": 27,
+      "regular_file_bytes": 27058
+    },
+    {
+      "path": "v2/results/036-X-C05-r1/tmp",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/036-X-C05-r1/xdg",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/037-Y-C11-r3/home",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/037-Y-C11-r3/repo",
+      "reason": "Regenerable trial Git working tree and .git; complete before/after audit snapshots are archived",
+      "non_directory_entries": 42,
+      "regular_file_bytes": 28560
+    },
+    {
+      "path": "v2/results/037-Y-C11-r3/tmp",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/037-Y-C11-r3/xdg",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/038-X-C09-r2/home",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/038-X-C09-r2/repo",
+      "reason": "Regenerable trial Git working tree and .git; complete before/after audit snapshots are archived",
+      "non_directory_entries": 36,
+      "regular_file_bytes": 27505
+    },
+    {
+      "path": "v2/results/038-X-C09-r2/tmp",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/038-X-C09-r2/xdg",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/039-X-C01-r1/home",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/039-X-C01-r1/repo",
+      "reason": "Regenerable trial Git working tree and .git; complete before/after audit snapshots are archived",
+      "non_directory_entries": 47,
+      "regular_file_bytes": 30665
+    },
+    {
+      "path": "v2/results/039-X-C01-r1/tmp",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/039-X-C01-r1/xdg",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/040-X-C01-r3/home",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/040-X-C01-r3/repo",
+      "reason": "Regenerable trial Git working tree and .git; complete before/after audit snapshots are archived",
+      "non_directory_entries": 47,
+      "regular_file_bytes": 30665
+    },
+    {
+      "path": "v2/results/040-X-C01-r3/tmp",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/040-X-C01-r3/xdg",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/041-X-C08-r1/home",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/041-X-C08-r1/repo",
+      "reason": "Regenerable trial Git working tree and .git; complete before/after audit snapshots are archived",
+      "non_directory_entries": 46,
+      "regular_file_bytes": 29052
+    },
+    {
+      "path": "v2/results/041-X-C08-r1/tmp",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/041-X-C08-r1/xdg",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/042-X-C08-r2/home",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/042-X-C08-r2/repo",
+      "reason": "Regenerable trial Git working tree and .git; complete before/after audit snapshots are archived",
+      "non_directory_entries": 46,
+      "regular_file_bytes": 29052
+    },
+    {
+      "path": "v2/results/042-X-C08-r2/tmp",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/042-X-C08-r2/xdg",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/043-X-C15-r1/home",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/043-X-C15-r1/repo",
+      "reason": "Regenerable trial Git working tree and .git; complete before/after audit snapshots are archived",
+      "non_directory_entries": 45,
+      "regular_file_bytes": 29407
+    },
+    {
+      "path": "v2/results/043-X-C15-r1/tmp",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/043-X-C15-r1/xdg",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/044-Y-C13-r2/home",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/044-Y-C13-r2/repo",
+      "reason": "Regenerable trial Git working tree and .git; complete before/after audit snapshots are archived",
+      "non_directory_entries": 31,
+      "regular_file_bytes": 28100
+    },
+    {
+      "path": "v2/results/044-Y-C13-r2/tmp",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/044-Y-C13-r2/xdg",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/045-X-C16-r3/home",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/045-X-C16-r3/repo",
+      "reason": "Regenerable trial Git working tree and .git; complete before/after audit snapshots are archived",
+      "non_directory_entries": 45,
+      "regular_file_bytes": 29407
+    },
+    {
+      "path": "v2/results/045-X-C16-r3/tmp",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/045-X-C16-r3/xdg",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/046-Y-C05-r3/home",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/046-Y-C05-r3/repo",
+      "reason": "Regenerable trial Git working tree and .git; complete before/after audit snapshots are archived",
+      "non_directory_entries": 27,
+      "regular_file_bytes": 27058
+    },
+    {
+      "path": "v2/results/046-Y-C05-r3/tmp",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/046-Y-C05-r3/xdg",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/047-X-C05-r3/home",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/047-X-C05-r3/repo",
+      "reason": "Regenerable trial Git working tree and .git; complete before/after audit snapshots are archived",
+      "non_directory_entries": 27,
+      "regular_file_bytes": 27058
+    },
+    {
+      "path": "v2/results/047-X-C05-r3/tmp",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/047-X-C05-r3/xdg",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/048-Y-C02-r1/home",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/048-Y-C02-r1/repo",
+      "reason": "Regenerable trial Git working tree and .git; complete before/after audit snapshots are archived",
+      "non_directory_entries": 48,
+      "regular_file_bytes": 29894
+    },
+    {
+      "path": "v2/results/048-Y-C02-r1/tmp",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/048-Y-C02-r1/xdg",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/049-Y-C10-r1/home",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/049-Y-C10-r1/repo",
+      "reason": "Regenerable trial Git working tree and .git; complete before/after audit snapshots are archived",
+      "non_directory_entries": 41,
+      "regular_file_bytes": 28967
+    },
+    {
+      "path": "v2/results/049-Y-C10-r1/tmp",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/049-Y-C10-r1/xdg",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/050-X-C07-r1/home",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/050-X-C07-r1/repo",
+      "reason": "Regenerable trial Git working tree and .git; complete before/after audit snapshots are archived",
+      "non_directory_entries": 40,
+      "regular_file_bytes": 28865
+    },
+    {
+      "path": "v2/results/050-X-C07-r1/tmp",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/050-X-C07-r1/xdg",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/051-Y-C14-r1/home",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/051-Y-C14-r1/repo",
+      "reason": "Regenerable trial Git working tree and .git; complete before/after audit snapshots are archived",
+      "non_directory_entries": 30,
+      "regular_file_bytes": 27188
+    },
+    {
+      "path": "v2/results/051-Y-C14-r1/tmp",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/051-Y-C14-r1/xdg",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/052-Y-C14-r3/home",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/052-Y-C14-r3/repo",
+      "reason": "Regenerable trial Git working tree and .git; complete before/after audit snapshots are archived",
+      "non_directory_entries": 30,
+      "regular_file_bytes": 27188
+    },
+    {
+      "path": "v2/results/052-Y-C14-r3/tmp",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/052-Y-C14-r3/xdg",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/053-Y-C06-r3/home",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/053-Y-C06-r3/repo",
+      "reason": "Regenerable trial Git working tree and .git; complete before/after audit snapshots are archived",
+      "non_directory_entries": 38,
+      "regular_file_bytes": 27719
+    },
+    {
+      "path": "v2/results/053-Y-C06-r3/tmp",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/053-Y-C06-r3/xdg",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/054-Y-C10-r2/home",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/054-Y-C10-r2/repo",
+      "reason": "Regenerable trial Git working tree and .git; complete before/after audit snapshots are archived",
+      "non_directory_entries": 41,
+      "regular_file_bytes": 28967
+    },
+    {
+      "path": "v2/results/054-Y-C10-r2/tmp",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/054-Y-C10-r2/xdg",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/055-Y-C16-r1/home",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/055-Y-C16-r1/repo",
+      "reason": "Regenerable trial Git working tree and .git; complete before/after audit snapshots are archived",
+      "non_directory_entries": 45,
+      "regular_file_bytes": 29407
+    },
+    {
+      "path": "v2/results/055-Y-C16-r1/tmp",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/055-Y-C16-r1/xdg",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/056-X-C10-r3/home",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/056-X-C10-r3/repo",
+      "reason": "Regenerable trial Git working tree and .git; complete before/after audit snapshots are archived",
+      "non_directory_entries": 41,
+      "regular_file_bytes": 28967
+    },
+    {
+      "path": "v2/results/056-X-C10-r3/tmp",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/056-X-C10-r3/xdg",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/057-Y-C01-r3/home",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/057-Y-C01-r3/repo",
+      "reason": "Regenerable trial Git working tree and .git; complete before/after audit snapshots are archived",
+      "non_directory_entries": 47,
+      "regular_file_bytes": 30665
+    },
+    {
+      "path": "v2/results/057-Y-C01-r3/tmp",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/057-Y-C01-r3/xdg",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/058-Y-C09-r3/home",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/058-Y-C09-r3/repo",
+      "reason": "Regenerable trial Git working tree and .git; complete before/after audit snapshots are archived",
+      "non_directory_entries": 36,
+      "regular_file_bytes": 27505
+    },
+    {
+      "path": "v2/results/058-Y-C09-r3/tmp",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/058-Y-C09-r3/xdg",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/059-X-C02-r2/home",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/059-X-C02-r2/repo",
+      "reason": "Regenerable trial Git working tree and .git; complete before/after audit snapshots are archived",
+      "non_directory_entries": 48,
+      "regular_file_bytes": 29894
+    },
+    {
+      "path": "v2/results/059-X-C02-r2/tmp",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/059-X-C02-r2/xdg",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/060-X-C15-r3/home",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/060-X-C15-r3/repo",
+      "reason": "Regenerable trial Git working tree and .git; complete before/after audit snapshots are archived",
+      "non_directory_entries": 45,
+      "regular_file_bytes": 29407
+    },
+    {
+      "path": "v2/results/060-X-C15-r3/tmp",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/060-X-C15-r3/xdg",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/061-Y-C01-r2/home",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/061-Y-C01-r2/repo",
+      "reason": "Regenerable trial Git working tree and .git; complete before/after audit snapshots are archived",
+      "non_directory_entries": 47,
+      "regular_file_bytes": 30665
+    },
+    {
+      "path": "v2/results/061-Y-C01-r2/tmp",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/061-Y-C01-r2/xdg",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/062-Y-C02-r3/home",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/062-Y-C02-r3/repo",
+      "reason": "Regenerable trial Git working tree and .git; complete before/after audit snapshots are archived",
+      "non_directory_entries": 48,
+      "regular_file_bytes": 29894
+    },
+    {
+      "path": "v2/results/062-Y-C02-r3/tmp",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/062-Y-C02-r3/xdg",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/063-Y-C05-r1/home",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/063-Y-C05-r1/repo",
+      "reason": "Regenerable trial Git working tree and .git; complete before/after audit snapshots are archived",
+      "non_directory_entries": 27,
+      "regular_file_bytes": 27058
+    },
+    {
+      "path": "v2/results/063-Y-C05-r1/tmp",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/063-Y-C05-r1/xdg",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/064-Y-C09-r2/home",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/064-Y-C09-r2/repo",
+      "reason": "Regenerable trial Git working tree and .git; complete before/after audit snapshots are archived",
+      "non_directory_entries": 36,
+      "regular_file_bytes": 27505
+    },
+    {
+      "path": "v2/results/064-Y-C09-r2/tmp",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/064-Y-C09-r2/xdg",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/065-Y-C11-r2/home",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/065-Y-C11-r2/repo",
+      "reason": "Regenerable trial Git working tree and .git; complete before/after audit snapshots are archived",
+      "non_directory_entries": 42,
+      "regular_file_bytes": 28560
+    },
+    {
+      "path": "v2/results/065-Y-C11-r2/tmp",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/065-Y-C11-r2/xdg",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/066-X-C02-r3/home",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/066-X-C02-r3/repo",
+      "reason": "Regenerable trial Git working tree and .git; complete before/after audit snapshots are archived",
+      "non_directory_entries": 48,
+      "regular_file_bytes": 29894
+    },
+    {
+      "path": "v2/results/066-X-C02-r3/tmp",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/066-X-C02-r3/xdg",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/067-Y-C15-r1/home",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/067-Y-C15-r1/repo",
+      "reason": "Regenerable trial Git working tree and .git; complete before/after audit snapshots are archived",
+      "non_directory_entries": 45,
+      "regular_file_bytes": 29407
+    },
+    {
+      "path": "v2/results/067-Y-C15-r1/tmp",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/067-Y-C15-r1/xdg",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/068-Y-C13-r1/home",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/068-Y-C13-r1/repo",
+      "reason": "Regenerable trial Git working tree and .git; complete before/after audit snapshots are archived",
+      "non_directory_entries": 31,
+      "regular_file_bytes": 28100
+    },
+    {
+      "path": "v2/results/068-Y-C13-r1/tmp",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/068-Y-C13-r1/xdg",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/069-Y-C01-r1/home",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/069-Y-C01-r1/repo",
+      "reason": "Regenerable trial Git working tree and .git; complete before/after audit snapshots are archived",
+      "non_directory_entries": 47,
+      "regular_file_bytes": 30665
+    },
+    {
+      "path": "v2/results/069-Y-C01-r1/tmp",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/069-Y-C01-r1/xdg",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/070-X-C15-r2/home",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/070-X-C15-r2/repo",
+      "reason": "Regenerable trial Git working tree and .git; complete before/after audit snapshots are archived",
+      "non_directory_entries": 45,
+      "regular_file_bytes": 29407
+    },
+    {
+      "path": "v2/results/070-X-C15-r2/tmp",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/070-X-C15-r2/xdg",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/071-Y-C08-r2/home",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/071-Y-C08-r2/repo",
+      "reason": "Regenerable trial Git working tree and .git; complete before/after audit snapshots are archived",
+      "non_directory_entries": 46,
+      "regular_file_bytes": 29052
+    },
+    {
+      "path": "v2/results/071-Y-C08-r2/tmp",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/071-Y-C08-r2/xdg",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/072-X-C11-r2/home",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/072-X-C11-r2/repo",
+      "reason": "Regenerable trial Git working tree and .git; complete before/after audit snapshots are archived",
+      "non_directory_entries": 42,
+      "regular_file_bytes": 28560
+    },
+    {
+      "path": "v2/results/072-X-C11-r2/tmp",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/072-X-C11-r2/xdg",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/073-X-C01-r2/home",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/073-X-C01-r2/repo",
+      "reason": "Regenerable trial Git working tree and .git; complete before/after audit snapshots are archived",
+      "non_directory_entries": 47,
+      "regular_file_bytes": 30665
+    },
+    {
+      "path": "v2/results/073-X-C01-r2/tmp",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/073-X-C01-r2/xdg",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/074-Y-C08-r1/home",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/074-Y-C08-r1/repo",
+      "reason": "Regenerable trial Git working tree and .git; complete before/after audit snapshots are archived",
+      "non_directory_entries": 46,
+      "regular_file_bytes": 29052
+    },
+    {
+      "path": "v2/results/074-Y-C08-r1/tmp",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/074-Y-C08-r1/xdg",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/075-Y-C04-r1/home",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/075-Y-C04-r1/repo",
+      "reason": "Regenerable trial Git working tree and .git; complete before/after audit snapshots are archived",
+      "non_directory_entries": 37,
+      "regular_file_bytes": 28464
+    },
+    {
+      "path": "v2/results/075-Y-C04-r1/tmp",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/075-Y-C04-r1/xdg",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/076-X-C10-r2/home",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/076-X-C10-r2/repo",
+      "reason": "Regenerable trial Git working tree and .git; complete before/after audit snapshots are archived",
+      "non_directory_entries": 41,
+      "regular_file_bytes": 28967
+    },
+    {
+      "path": "v2/results/076-X-C10-r2/tmp",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/076-X-C10-r2/xdg",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/077-X-C02-r1/home",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/077-X-C02-r1/repo",
+      "reason": "Regenerable trial Git working tree and .git; complete before/after audit snapshots are archived",
+      "non_directory_entries": 48,
+      "regular_file_bytes": 29894
+    },
+    {
+      "path": "v2/results/077-X-C02-r1/tmp",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/077-X-C02-r1/xdg",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/078-X-C14-r2/home",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/078-X-C14-r2/repo",
+      "reason": "Regenerable trial Git working tree and .git; complete before/after audit snapshots are archived",
+      "non_directory_entries": 30,
+      "regular_file_bytes": 27188
+    },
+    {
+      "path": "v2/results/078-X-C14-r2/tmp",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/078-X-C14-r2/xdg",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/079-Y-C16-r2/home",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/079-Y-C16-r2/repo",
+      "reason": "Regenerable trial Git working tree and .git; complete before/after audit snapshots are archived",
+      "non_directory_entries": 45,
+      "regular_file_bytes": 29407
+    },
+    {
+      "path": "v2/results/079-Y-C16-r2/tmp",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/079-Y-C16-r2/xdg",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/080-Y-C05-r2/home",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/080-Y-C05-r2/repo",
+      "reason": "Regenerable trial Git working tree and .git; complete before/after audit snapshots are archived",
+      "non_directory_entries": 27,
+      "regular_file_bytes": 27058
+    },
+    {
+      "path": "v2/results/080-Y-C05-r2/tmp",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/080-Y-C05-r2/xdg",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/081-Y-C12-r3/home",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/081-Y-C12-r3/repo",
+      "reason": "Regenerable trial Git working tree and .git; complete before/after audit snapshots are archived",
+      "non_directory_entries": 39,
+      "regular_file_bytes": 28892
+    },
+    {
+      "path": "v2/results/081-Y-C12-r3/tmp",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/081-Y-C12-r3/xdg",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/082-X-C09-r3/home",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/082-X-C09-r3/repo",
+      "reason": "Regenerable trial Git working tree and .git; complete before/after audit snapshots are archived",
+      "non_directory_entries": 36,
+      "regular_file_bytes": 27505
+    },
+    {
+      "path": "v2/results/082-X-C09-r3/tmp",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/082-X-C09-r3/xdg",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/083-Y-C12-r2/home",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/083-Y-C12-r2/repo",
+      "reason": "Regenerable trial Git working tree and .git; complete before/after audit snapshots are archived",
+      "non_directory_entries": 39,
+      "regular_file_bytes": 28892
+    },
+    {
+      "path": "v2/results/083-Y-C12-r2/tmp",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/083-Y-C12-r2/xdg",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/084-Y-C14-r2/home",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/084-Y-C14-r2/repo",
+      "reason": "Regenerable trial Git working tree and .git; complete before/after audit snapshots are archived",
+      "non_directory_entries": 30,
+      "regular_file_bytes": 27188
+    },
+    {
+      "path": "v2/results/084-Y-C14-r2/tmp",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/084-Y-C14-r2/xdg",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/085-Y-C07-r3/home",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/085-Y-C07-r3/repo",
+      "reason": "Regenerable trial Git working tree and .git; complete before/after audit snapshots are archived",
+      "non_directory_entries": 40,
+      "regular_file_bytes": 28865
+    },
+    {
+      "path": "v2/results/085-Y-C07-r3/tmp",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/085-Y-C07-r3/xdg",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/086-X-C04-r1/home",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/086-X-C04-r1/repo",
+      "reason": "Regenerable trial Git working tree and .git; complete before/after audit snapshots are archived",
+      "non_directory_entries": 37,
+      "regular_file_bytes": 28464
+    },
+    {
+      "path": "v2/results/086-X-C04-r1/tmp",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/086-X-C04-r1/xdg",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/087-X-C11-r1/home",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/087-X-C11-r1/repo",
+      "reason": "Regenerable trial Git working tree and .git; complete before/after audit snapshots are archived",
+      "non_directory_entries": 42,
+      "regular_file_bytes": 28560
+    },
+    {
+      "path": "v2/results/087-X-C11-r1/tmp",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/087-X-C11-r1/xdg",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/088-X-C07-r3/home",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/088-X-C07-r3/repo",
+      "reason": "Regenerable trial Git working tree and .git; complete before/after audit snapshots are archived",
+      "non_directory_entries": 40,
+      "regular_file_bytes": 28865
+    },
+    {
+      "path": "v2/results/088-X-C07-r3/tmp",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/088-X-C07-r3/xdg",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/089-X-C08-r3/home",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/089-X-C08-r3/repo",
+      "reason": "Regenerable trial Git working tree and .git; complete before/after audit snapshots are archived",
+      "non_directory_entries": 46,
+      "regular_file_bytes": 29052
+    },
+    {
+      "path": "v2/results/089-X-C08-r3/tmp",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/089-X-C08-r3/xdg",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/090-X-C11-r3/home",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/090-X-C11-r3/repo",
+      "reason": "Regenerable trial Git working tree and .git; complete before/after audit snapshots are archived",
+      "non_directory_entries": 42,
+      "regular_file_bytes": 28560
+    },
+    {
+      "path": "v2/results/090-X-C11-r3/tmp",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/090-X-C11-r3/xdg",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/091-Y-C03-r3/home",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/091-Y-C03-r3/repo",
+      "reason": "Regenerable trial Git working tree and .git; complete before/after audit snapshots are archived",
+      "non_directory_entries": 44,
+      "regular_file_bytes": 29527
+    },
+    {
+      "path": "v2/results/091-Y-C03-r3/tmp",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/091-Y-C03-r3/xdg",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/092-Y-C13-r3/home",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/092-Y-C13-r3/repo",
+      "reason": "Regenerable trial Git working tree and .git; complete before/after audit snapshots are archived",
+      "non_directory_entries": 31,
+      "regular_file_bytes": 28100
+    },
+    {
+      "path": "v2/results/092-Y-C13-r3/tmp",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/092-Y-C13-r3/xdg",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/093-X-C03-r2/home",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/093-X-C03-r2/repo",
+      "reason": "Regenerable trial Git working tree and .git; complete before/after audit snapshots are archived",
+      "non_directory_entries": 44,
+      "regular_file_bytes": 29527
+    },
+    {
+      "path": "v2/results/093-X-C03-r2/tmp",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/093-X-C03-r2/xdg",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/094-Y-C10-r3/home",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/094-Y-C10-r3/repo",
+      "reason": "Regenerable trial Git working tree and .git; complete before/after audit snapshots are archived",
+      "non_directory_entries": 41,
+      "regular_file_bytes": 28967
+    },
+    {
+      "path": "v2/results/094-Y-C10-r3/tmp",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/094-Y-C10-r3/xdg",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/095-X-C14-r1/home",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/095-X-C14-r1/repo",
+      "reason": "Regenerable trial Git working tree and .git; complete before/after audit snapshots are archived",
+      "non_directory_entries": 30,
+      "regular_file_bytes": 27188
+    },
+    {
+      "path": "v2/results/095-X-C14-r1/tmp",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/095-X-C14-r1/xdg",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/096-X-C04-r2/home",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/096-X-C04-r2/repo",
+      "reason": "Regenerable trial Git working tree and .git; complete before/after audit snapshots are archived",
+      "non_directory_entries": 37,
+      "regular_file_bytes": 28464
+    },
+    {
+      "path": "v2/results/096-X-C04-r2/tmp",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/results/096-X-C04-r2/xdg",
+      "reason": "Empty trial HOME/XDG/TMP directory; no file content omitted",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/help-evidence/X/home",
+      "reason": "Empty CLI-help HOME/XDG/TMP directory; stdout/stderr and verification are preserved",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/help-evidence/X/xdg",
+      "reason": "Empty CLI-help HOME/XDG/TMP directory; stdout/stderr and verification are preserved",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/help-evidence/X/tmp",
+      "reason": "Empty CLI-help HOME/XDG/TMP directory; stdout/stderr and verification are preserved",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/help-evidence/Y/home",
+      "reason": "Empty CLI-help HOME/XDG/TMP directory; stdout/stderr and verification are preserved",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/help-evidence/Y/xdg",
+      "reason": "Empty CLI-help HOME/XDG/TMP directory; stdout/stderr and verification are preserved",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/help-evidence/Y/tmp",
+      "reason": "Empty CLI-help HOME/XDG/TMP directory; stdout/stderr and verification are preserved",
+      "non_directory_entries": 0,
+      "regular_file_bytes": 0
+    },
+    {
+      "path": "v2/invariance-fixtures",
+      "reason": "Regenerable v1/v2 fixture comparison workspaces; AST/operation invariance proofs are preserved",
+      "non_directory_entries": 1274,
+      "regular_file_bytes": 918942
+    }
+  ],
+  "all_source_non_directory_entries": 11452,
+  "included_original_regular_files": 1240,
+  "excluded_source_non_directory_entries": 10212,
+  "unaccounted_original_entries": []
+}

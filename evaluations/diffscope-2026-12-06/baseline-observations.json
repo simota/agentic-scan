@@ -1,0 +1,310 @@
+{
+  "01-uncommitted-branch": {
+    "clean_feature_reported_files": [
+      {
+        "path": "guard.py",
+        "status": "modified",
+        "old_path": null,
+        "binary": false,
+        "changed": [
+          [
+            1,
+            1
+          ]
+        ],
+        "removed_at": [],
+        "added_lines": 1,
+        "removed_lines": 1
+      }
+    ],
+    "dirty_revert_reported_files": [],
+    "head_worktree_reported_files": [
+      {
+        "path": "guard.py",
+        "status": "modified",
+        "old_path": null,
+        "binary": false,
+        "changed": [
+          [
+            1,
+            1
+          ]
+        ],
+        "removed_at": [],
+        "added_lines": 1,
+        "removed_lines": 1
+      }
+    ]
+  },
+  "02-staged-cancellation": {
+    "reported_files": []
+  },
+  "03-subdirectory": {
+    "reported_files": [
+      {
+        "path": "new.py",
+        "status": "untracked",
+        "old_path": null,
+        "binary": false,
+        "changed": [
+          [
+            1,
+            2
+          ]
+        ],
+        "removed_at": [],
+        "added_lines": 2,
+        "removed_lines": 0
+      },
+      {
+        "path": "packages/api/guard.py",
+        "status": "modified",
+        "old_path": null,
+        "binary": false,
+        "changed": [],
+        "removed_at": [],
+        "added_lines": 0,
+        "removed_lines": 0
+      }
+    ],
+    "locations": {
+      "packages/api/guard.py:1": "file",
+      "guard.py:1": "outside",
+      "new.py:1": "changed",
+      "packages/api/new.py:1": "outside"
+    }
+  },
+  "04-literal-paths": {
+    "reported_files": [
+      {
+        "path": "app/[id]/page.tsx",
+        "status": "modified",
+        "old_path": null,
+        "binary": false,
+        "changed": [
+          [
+            1,
+            1
+          ],
+          [
+            9,
+            9
+          ]
+        ],
+        "removed_at": [],
+        "added_lines": 2,
+        "removed_lines": 2
+      },
+      {
+        "path": "app/i/page.tsx",
+        "status": "modified",
+        "old_path": null,
+        "binary": false,
+        "changed": [
+          [
+            9,
+            9
+          ]
+        ],
+        "removed_at": [],
+        "added_lines": 1,
+        "removed_lines": 1
+      }
+    ],
+    "locations": {
+      "app/[id]/page.tsx:9": "changed",
+      "app/[id]/page.tsx:1": "changed",
+      "app/i/page.tsx:9": "changed"
+    }
+  },
+  "05-interhunk-context": {
+    "normal": [
+      {
+        "path": "guard.py",
+        "status": "modified",
+        "old_path": null,
+        "binary": false,
+        "changed": [
+          [
+            2,
+            2
+          ],
+          [
+            7,
+            7
+          ]
+        ],
+        "removed_at": [],
+        "added_lines": 2,
+        "removed_lines": 2
+      }
+    ],
+    "configured": [
+      {
+        "path": "guard.py",
+        "status": "modified",
+        "old_path": null,
+        "binary": false,
+        "changed": [
+          [
+            2,
+            7
+          ]
+        ],
+        "removed_at": [],
+        "added_lines": 6,
+        "removed_lines": 6
+      }
+    ],
+    "locations": {
+      "guard.py:4": "changed"
+    }
+  },
+  "06-noncheckout-head": {
+    "reported_files": [
+      {
+        "path": "guard.py",
+        "status": "modified",
+        "old_path": null,
+        "binary": false,
+        "changed": [
+          [
+            1,
+            1
+          ]
+        ],
+        "removed_at": [],
+        "added_lines": 1,
+        "removed_lines": 1
+      },
+      {
+        "path": "new_route.py",
+        "status": "added",
+        "old_path": null,
+        "binary": false,
+        "changed": [
+          [
+            1,
+            1
+          ]
+        ],
+        "removed_at": [],
+        "added_lines": 1,
+        "removed_lines": 0
+      }
+    ],
+    "current_guard": "allow = False\n",
+    "current_new_route_exists": false
+  },
+  "07-pathspec-magic": {
+    "reported_files": [
+      {
+        "path": ":(exclude)safe.py",
+        "status": "added",
+        "old_path": null,
+        "binary": false,
+        "changed": [
+          [
+            1,
+            1
+          ]
+        ],
+        "removed_at": [],
+        "added_lines": 1,
+        "removed_lines": 0
+      },
+      {
+        "path": "safe.py",
+        "status": "modified",
+        "old_path": null,
+        "binary": false,
+        "changed": [
+          [
+            1,
+            1
+          ]
+        ],
+        "removed_at": [],
+        "added_lines": 1,
+        "removed_lines": 1
+      }
+    ],
+    "locations": {
+      ":(exclude)safe.py:1": "changed",
+      "safe.py:1": "changed"
+    }
+  },
+  "08-nonutf8-filename": {
+    "reported_files": [
+      {
+        "path": "bad-�.py",
+        "status": "added",
+        "old_path": null,
+        "binary": false,
+        "changed": [],
+        "removed_at": [],
+        "added_lines": 0,
+        "removed_lines": 0
+      }
+    ],
+    "reported_path_exists": false
+  },
+  "09-stale-output": {
+    "output_unchanged_after_error": true,
+    "locations": {
+      "guard.py:1": "changed"
+    },
+    "original_scope": "Diff main...HEAD (merge base 69d893faf11d, head c01e0ab26eec): 1 files, +1/-1 lines"
+  },
+  "10-textconv-execution": {
+    "side_effect_existed_before": false,
+    "external_execution_log": "external converter executed\nexternal converter executed\n",
+    "reported_files": [
+      {
+        "path": "guard.py",
+        "status": "modified",
+        "old_path": null,
+        "binary": false,
+        "changed": [],
+        "removed_at": [],
+        "added_lines": 0,
+        "removed_lines": 0
+      }
+    ]
+  },
+  "11-untracked-symlink": {
+    "timed_out": true,
+    "exit_code": null,
+    "untracked_symlink_points_outside_repo": "/workspace/scratch/17834794a54a/failure-audit/final-baseline/11-untracked-symlink/no-writer.fifo",
+    "output_exists": false
+  },
+  "12-pathspec-magic-error": {
+    "scope_failed": true,
+    "output_exists": false,
+    "reported_files": []
+  },
+  "13-ranged-location": {
+    "reported_files": [
+      {
+        "path": "guard.py",
+        "status": "modified",
+        "old_path": null,
+        "binary": false,
+        "changed": [
+          [
+            7,
+            7
+          ]
+        ],
+        "removed_at": [],
+        "added_lines": 1,
+        "removed_lines": 1
+      }
+    ],
+    "locations": {
+      "guard.py:5-8": "file",
+      "guard.py:7": "changed",
+      "guard.py:5:8": "file"
+    }
+  }
+}

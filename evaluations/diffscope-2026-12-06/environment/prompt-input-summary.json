@@ -1,0 +1,13 @@
+{
+  "command": [
+    "/opt/codex/bin/codex",
+    "debug",
+    "prompt-input",
+    "NO_TOOL_AVAILABILITY_CHECK"
+  ],
+  "cwd": "/workspace/scratch/17834794a54a/scratch/eval-environment/smoke-empty",
+  "exit_code": 1,
+  "stderr": "Error: failed to load AGENTS.md instructions for environment `local`: fs sandbox helper failed with status exit status: 1: error building bubblewrap command: No such file or directory (os error 2)\n",
+  "stdout_bytes": 0,
+  "parse_error": "JSONDecodeError"
+}

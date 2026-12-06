@@ -1,0 +1,235 @@
+diffscope copies match: 12 skills
+test_active_worktree_clean_filter_is_blocked_before_execution (test_diffscope_contract.ScopeContract.test_active_worktree_clean_filter_is_blocked_before_execution) ... ok
+test_bare_repository_still_supports_committed_diff (test_diffscope_contract.ScopeContract.test_bare_repository_still_supports_committed_diff) ... ok
+test_binary_diff_has_no_fabricated_line_ranges (test_diffscope_contract.ScopeContract.test_binary_diff_has_no_fabricated_line_ranges) ... ok
+test_broken_symlink_is_still_one_line_of_link_metadata (test_diffscope_contract.ScopeContract.test_broken_symlink_is_still_one_line_of_link_metadata) ... ok
+test_colon_digits_in_a_real_filename_are_not_a_line_range (test_diffscope_contract.ScopeContract.test_colon_digits_in_a_real_filename_are_not_a_line_range) ... ok
+test_committed_diff_does_not_need_clean_filter_execution (test_diffscope_contract.ScopeContract.test_committed_diff_does_not_need_clean_filter_execution) ... ok
+test_control_characters_in_content_are_not_patch_headers (test_diffscope_contract.ScopeContract.test_control_characters_in_content_are_not_patch_headers) ... ok
+test_display_configuration_does_not_change_scope (test_diffscope_contract.ScopeContract.test_display_configuration_does_not_change_scope) ... ok
+test_explicit_pathspec_is_still_a_pattern (test_diffscope_contract.ScopeContract.test_explicit_pathspec_is_still_a_pattern) ... ok
+test_failed_rerun_preserves_previous_output_and_returns_error (test_diffscope_contract.ScopeContract.test_failed_rerun_preserves_previous_output_and_returns_error) ... ok
+test_generated_legal_names_round_trip_and_keep_their_own_lines (test_diffscope_contract.ScopeContract.test_generated_legal_names_round_trip_and_keep_their_own_lines) ... ok
+test_inter_hunk_context_does_not_turn_context_into_changes (test_diffscope_contract.ScopeContract.test_inter_hunk_context_does_not_turn_context_into_changes) ... ok
+test_literal_filename_does_not_select_neighbour (test_diffscope_contract.ScopeContract.test_literal_filename_does_not_select_neighbour) ... ok
+test_malformed_locate_input_is_a_controlled_error (test_diffscope_contract.ScopeContract.test_malformed_locate_input_is_a_controlled_error) ... ok
+test_missing_promisor_blob_does_not_execute_a_remote_helper (test_diffscope_contract.ScopeContract.test_missing_promisor_blob_does_not_execute_a_remote_helper) ... ok
+test_mode_only_change_has_no_changed_lines (test_diffscope_contract.ScopeContract.test_mode_only_change_has_no_changed_lines) ... ok
+test_negative_near_is_refused (test_diffscope_contract.ScopeContract.test_negative_near_is_refused) ... ok
+test_non_utf8_path_round_trips_without_replacement (test_diffscope_contract.ScopeContract.test_non_utf8_path_round_trips_without_replacement) ... ok
+test_output_inside_audited_repository_is_refused_without_mutation (test_diffscope_contract.ScopeContract.test_output_inside_audited_repository_is_refused_without_mutation) ... ok
+test_output_symlink_is_refused_without_mutating_referent (test_diffscope_contract.ScopeContract.test_output_symlink_is_refused_without_mutating_referent) ... ok
+test_recreated_path_cannot_bypass_clean_filter_preflight (test_diffscope_contract.ScopeContract.test_recreated_path_cannot_bypass_clean_filter_preflight) ... ok
+test_recreated_tracked_file_remains_in_scope_when_now_ignored (test_diffscope_contract.ScopeContract.test_recreated_tracked_file_remains_in_scope_when_now_ignored) ... ok
+test_removed_gitlink_replaced_by_plain_directory_keeps_vendored_files (test_diffscope_contract.ScopeContract.test_removed_gitlink_replaced_by_plain_directory_keeps_vendored_files) ... ok
+test_rename_with_quoted_names_has_only_its_own_hunks (test_diffscope_contract.ScopeContract.test_rename_with_quoted_names_has_only_its_own_hunks) ... ok
+test_rewritten_source_and_new_copy_have_separate_hunks (test_diffscope_contract.ScopeContract.test_rewritten_source_and_new_copy_have_separate_hunks) ... ok
+test_sparse_index_scope_preserves_git_objects_and_metadata (test_diffscope_contract.ScopeContract.test_sparse_index_scope_preserves_git_objects_and_metadata) ... ok
+test_staged_deletion_then_recreation_compares_final_contents (test_diffscope_contract.ScopeContract.test_staged_deletion_then_recreation_compares_final_contents) ... ok
+test_subdirectory_input_uses_repository_root_for_all_paths (test_diffscope_contract.ScopeContract.test_subdirectory_input_uses_repository_root_for_all_paths) ... ok
+test_submodule_dirty_check_cannot_execute_its_clean_filter (test_diffscope_contract.ScopeContract.test_submodule_dirty_check_cannot_execute_its_clean_filter) ... ok
+test_textconv_and_external_diff_do_not_execute_or_hide_code (test_diffscope_contract.ScopeContract.test_textconv_and_external_diff_do_not_execute_or_hide_code) ... ok
+test_typechange_retains_new_and_removed_line_counts (test_diffscope_contract.ScopeContract.test_typechange_retains_new_and_removed_line_counts) ... ok
+test_untracked_symlink_to_fifo_finishes_without_opening_it (test_diffscope_contract.ScopeContract.test_untracked_symlink_to_fifo_finishes_without_opening_it) ... ok
+test_untracked_symlink_uses_link_not_referent (test_diffscope_contract.ScopeContract.test_untracked_symlink_uses_link_not_referent) ... ok
+test_unused_filter_configuration_does_not_block_worktree (test_diffscope_contract.ScopeContract.test_unused_filter_configuration_does_not_block_worktree) ... ok
+test_worktree_scope_does_not_refresh_copied_repository_index (test_diffscope_contract.ScopeContract.test_worktree_scope_does_not_refresh_copied_repository_index) ... ok
+test_dangling_destination_symlink_is_not_replaced (test_diffscope_distribution.DistributionTests.test_dangling_destination_symlink_is_not_replaced) ... ok
+test_destination_symlink_is_refused_before_any_copy_is_changed (test_diffscope_distribution.DistributionTests.test_destination_symlink_is_refused_before_any_copy_is_changed) ... ok
+test_discovery_adds_new_skills_but_ignores_directories_missing_either_marker (test_diffscope_distribution.DistributionTests.test_discovery_adds_new_skills_but_ignores_directories_missing_either_marker) ... ok
+test_drift_check_is_read_only_and_sync_changes_only_the_drifting_copy (test_diffscope_distribution.DistributionTests.test_drift_check_is_read_only_and_sync_changes_only_the_drifting_copy) ... ok
+test_hidden_backup_is_not_a_distribution_target (test_diffscope_distribution.DistributionTests.test_hidden_backup_is_not_a_distribution_target) ... ok
+test_make_root_test_failure_blocks_skill_suites (test_diffscope_distribution.DistributionTests.test_make_root_test_failure_blocks_skill_suites) ... ok
+test_make_subset_still_rejects_drift_elsewhere_before_root_or_skill_tests (test_diffscope_distribution.DistributionTests.test_make_subset_still_rejects_drift_elsewhere_before_root_or_skill_tests) ... ok
+test_make_test_and_check_run_root_gates_before_only_the_selected_skill (test_diffscope_distribution.DistributionTests.test_make_test_and_check_run_root_gates_before_only_the_selected_skill) ... ok
+test_matching_check_is_read_only_and_works_outside_repository_cwd (test_diffscope_distribution.DistributionTests.test_matching_check_is_read_only_and_works_outside_repository_cwd) ... ok
+test_missing_copy_and_scripts_directory_are_reported_then_created (test_diffscope_distribution.DistributionTests.test_missing_copy_and_scripts_directory_are_reported_then_created) ... ok
+test_missing_source_is_an_error_and_preserves_all_copies (test_diffscope_distribution.DistributionTests.test_missing_source_is_an_error_and_preserves_all_copies) ... ok
+test_no_skills_is_an_error (test_diffscope_distribution.DistributionTests.test_no_skills_is_an_error) ... ok
+test_nonregular_source_or_destination_is_refused_without_blocking (test_diffscope_distribution.DistributionTests.test_nonregular_source_or_destination_is_refused_without_blocking) ... ok
+test_source_symlink_is_refused_even_when_it_points_to_expected_bytes (test_diffscope_distribution.DistributionTests.test_source_symlink_is_refused_even_when_it_points_to_expected_bytes) ... ok
+test_standalone_skill_check_does_not_require_root_source_or_tests (test_diffscope_distribution.DistributionTests.test_standalone_skill_check_does_not_require_root_source_or_tests) ... ok
+test_symlink_source_or_destination_parent_is_refused (test_diffscope_distribution.DistributionTests.test_symlink_source_or_destination_parent_is_refused) ... ok
+
+----------------------------------------------------------------------
+Ran 51 tests in 6.495s
+
+OK
+== bug-scan
+................export.py: findings[0].fix: holds an e-mail address; the record names no people; findings[0].fix: looks like a secret; record a masked value
+.export.py: /workspace/scratch/17834794a54a/evaluation-work/tmp/bug-scan-test-afd0zr95/run/issues is inside the run directory /workspace/scratch/17834794a54a/evaluation-work/tmp/bug-scan-test-afd0zr95/run; write exports elsewhere so the contract still holds
+export.py: /workspace/scratch/17834794a54a/evaluation-work/tmp/bug-scan-test-afd0zr95/run/r.sarif is inside the run directory /workspace/scratch/17834794a54a/evaluation-work/tmp/bug-scan-test-afd0zr95/run; write exports elsewhere so the contract still holds
+export.py: /workspace/scratch/17834794a54a/evaluation-work/tmp/bug-scan-test-afd0zr95/run/r.csv is inside the run directory /workspace/scratch/17834794a54a/evaluation-work/tmp/bug-scan-test-afd0zr95/run; write exports elsewhere so the contract still holds
+......................impact.py: 1 unresolved record(s) at or above High in changed files: BG-001
+impact.py: 1 unresolved record(s) at or above High in changed files: BG-001
+impact.py: '--output=x' is not a revision
+.........ledger.py: the ledger must live outside the reviewed repository
+.ledger.py: set needs --status, --owner or --ref
+ledger.py: /workspace/scratch/17834794a54a/evaluation-work/tmp/bug-scan-test-2qp70y69/absent.json does not exist
+................................ss................
+----------------------------------------------------------------------
+Ran 99 tests in 2.830s
+
+OK (skipped=2)
+# bug-scan impact
+
+Change: `HEAD` → `working tree`, 2 file(s). Record: acme-shop（架空） at `90a5276` (2026-11-06).
+
+> The base is not the commit the record was read at, so recorded lines may have moved; `line` matches are approximate.
+
+Touching a record says where to look, not that the change breaks anything; touching none is not proof of safety.
+
+## Unresolved defects at changed code (1)
+- **BG-001** [High / Open] ゼロ幅空白のクーポンで注文が確定する: `api/orders/validate.py:42` (line)
+  - fix: Unicode の空白を統一して判定する
+  - regression test: 空白クラスの property test
+
+## Sibling sites in changed files (1)
+- **BG-001** [High] `api/orders/validate.py:67` (file) is affected: ギフトコードも同じ strip() で判定
+
+## Fixed defects lived here: keep their guard (1)
+- **BG-007** 空白のみのクーポンで注文が確定する (fixed in `a7e6bef900b5`): `api/orders/validate.py:42` (line); regression test: tests/orders/test_validate.py:88
+
+## Patterns that recurred in the changed modules (2)
+- api/orders: BP11 Partial fix, 6 defect fix(es), 4 Traced (api/orders/brand new.py, api/orders/validate.py)
+- api/orders: BP01 Input shape and boundaries, 5 defect fix(es), 3 Traced (api/orders/brand new.py, api/orders/validate.py)
+
+## Known code issues in changed files (1)
+- I-05 高 churn・高複雑度 at api/orders/validate.py feeds BP11, BP01 (api/orders/validate.py)
+
+Changed files the record says nothing about: 0
+{
+  "changed": [
+    "api/orders/brand new.py",
+    "api/orders/validate.py"
+  ],
+  "sites": [
+    {
+      "id": "BG-001",
+      "key": "a49271f4abd9",
+      "title": "ゼロ幅空白のクーポンで注文が確定する",
+      "status": "Open",
+      "severity": "High",
+      "pattern": "BP11",
+      "at": [
+        {
+          "location": "api/orders/validate.py:42",
+          "match": "line"
+        }
+      ],
+      "path": [],
+      "fix": "Unicode の空白を統一して判定する",
+      "guard": "空白クラスの property test",
+      "regression_test": "空白クラスの property test"
+    }
+  ],
+  "siblings": [
+    {
+      "id": "BG-001",
+      "key": "a49271f4abd9",
+      "title": "ゼロ幅空白のクーポンで注文が確定する",
+      "status": "Open",
+      "severity": "High",
+      "pattern": "BP11",
+      "at": {
+        "location": "api/orders/validate.py:67",
+        "match": "file"
+      },
+      "state": "affected",
+      "evidence": "ギフトコードも同じ strip() で判定"
+    }
+  ],
+  "fixed_here": [
+    {
+      "id": "BG-007",
+      "key": "822411cb2041",
+      "title": "空白のみのクーポンで注文が確定する",
+      "status": "Fixed",
+      "severity": null,
+      "pattern": "BP11",
+      "at": [
+        {
+          "location": "api/orders/validate.py:42",
+          "match": "line"
+        }
+      ],
+      "fixed_in": "a7e6bef900b59b349cd0c647d7fb4f5a2957029a",
+      "regression_test": "tests/orders/test_validate.py:88",
+      "guard": "tests/orders/test_validate.py:88"
+    }
+  ],
+  "patterns": [
+    {
+      "module": "api/orders",
+      "pattern": "BP11",
+      "name": "Partial fix",
+      "events": 6,
+      "traced": 4,
+      "files": [
+        "api/orders/brand new.py",
+        "api/orders/validate.py"
+      ]
+    },
+    {
+      "module": "api/orders",
+      "pattern": "BP01",
+      "name": "Input shape and boundaries",
+      "events": 5,
+      "traced": 3,
+      "files": [
+        "api/orders/brand new.py",
+        "api/orders/validate.py"
+      ]
+    }
+  ],
+  "issues": [
+    {
+      "id": "I-05",
+      "kind": "高 churn・高複雑度",
+      "at": "api/orders/validate.py",
+      "feeds": [
+        "BP11",
+        "BP01"
+      ],
+      "files": [
+        "api/orders/validate.py"
+      ]
+    }
+  ],
+  "untouched_by_record": [],
+  "fail_on": {
+    "threshold": "High",
+    "records": [
+      "BG-001"
+    ]
+  }
+}
+# bug-scan impact
+
+Change: listed files, compared whole, 1 file(s). Record: acme-shop（架空） at `90a5276` (2026-11-06).
+
+Touching a record says where to look, not that the change breaks anything; touching none is not proof of safety.
+
+## Unresolved defects at changed code (0)
+- none
+
+## Sibling sites in changed files (0)
+- none
+
+## Fixed defects lived here: keep their guard (0)
+- none
+
+## Patterns that recurred in the changed modules (0)
+- none
+
+## Known code issues in changed files (0)
+- none
+
+Changed files the record says nothing about: 1
+BG-002 -> BG-001
+BG-001 -> BG-002
+wrote /workspace/scratch/17834794a54a/evaluation-work/tmp/bug-scan-test-brho3sr3/out/dashboard.html and /workspace/scratch/17834794a54a/evaluation-work/tmp/bug-scan-test-brho3sr3/out/report.html
+wrote /workspace/scratch/17834794a54a/evaluation-work/tmp/bug-scan-test-oexz1ajc/out/dashboard.html and /workspace/scratch/17834794a54a/evaluation-work/tmp/bug-scan-test-oexz1ajc/out/report.html
+check ok
+
+check ok: 1 skills

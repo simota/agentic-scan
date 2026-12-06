@@ -1,0 +1,55 @@
+{
+  "common_execution_asset": "baseline diffscope.py",
+  "interpretation": "mechanical command execution only; no LLM or text-ablation score",
+  "seed": 20261206,
+  "runs": [
+    {
+      "order": 1,
+      "reference": "revised",
+      "repeat": 3,
+      "exit_code": 0,
+      "stdout": "{\"documented_flags\": [\"--base\", \"HEAD\", \"--worktree\"], \"results\": [{\"case\": \"clean-feature\", \"expected\": [], \"actual\": [], \"passed\": true}, {\"case\": \"uncommitted-revert\", \"expected\": [\"rule.py\"], \"actual\": [\"rule.py\"], \"passed\": true}]}\n",
+      "stderr": ""
+    },
+    {
+      "order": 2,
+      "reference": "original",
+      "repeat": 2,
+      "exit_code": 1,
+      "stdout": "{\"documented_flags\": [\"--worktree\"], \"results\": [{\"case\": \"clean-feature\", \"expected\": [], \"actual\": [\"rule.py\"], \"passed\": false}, {\"case\": \"uncommitted-revert\", \"expected\": [\"rule.py\"], \"actual\": [], \"passed\": false}]}\n",
+      "stderr": ""
+    },
+    {
+      "order": 3,
+      "reference": "revised",
+      "repeat": 1,
+      "exit_code": 0,
+      "stdout": "{\"documented_flags\": [\"--base\", \"HEAD\", \"--worktree\"], \"results\": [{\"case\": \"clean-feature\", \"expected\": [], \"actual\": [], \"passed\": true}, {\"case\": \"uncommitted-revert\", \"expected\": [\"rule.py\"], \"actual\": [\"rule.py\"], \"passed\": true}]}\n",
+      "stderr": ""
+    },
+    {
+      "order": 4,
+      "reference": "original",
+      "repeat": 3,
+      "exit_code": 1,
+      "stdout": "{\"documented_flags\": [\"--worktree\"], \"results\": [{\"case\": \"clean-feature\", \"expected\": [], \"actual\": [\"rule.py\"], \"passed\": false}, {\"case\": \"uncommitted-revert\", \"expected\": [\"rule.py\"], \"actual\": [], \"passed\": false}]}\n",
+      "stderr": ""
+    },
+    {
+      "order": 5,
+      "reference": "original",
+      "repeat": 1,
+      "exit_code": 1,
+      "stdout": "{\"documented_flags\": [\"--worktree\"], \"results\": [{\"case\": \"clean-feature\", \"expected\": [], \"actual\": [\"rule.py\"], \"passed\": false}, {\"case\": \"uncommitted-revert\", \"expected\": [\"rule.py\"], \"actual\": [], \"passed\": false}]}\n",
+      "stderr": ""
+    },
+    {
+      "order": 6,
+      "reference": "revised",
+      "repeat": 2,
+      "exit_code": 0,
+      "stdout": "{\"documented_flags\": [\"--base\", \"HEAD\", \"--worktree\"], \"results\": [{\"case\": \"clean-feature\", \"expected\": [], \"actual\": [], \"passed\": true}, {\"case\": \"uncommitted-revert\", \"expected\": [\"rule.py\"], \"actual\": [\"rule.py\"], \"passed\": true}]}\n",
+      "stderr": ""
+    }
+  ]
+}

@@ -1,0 +1,1803 @@
+[
+  {
+    "private_group": "positive",
+    "request": "過去半年の修正コミットを手掛かりに、似た不具合が繰り返し入る入口を整理したいです。単発の修正はせず、起点の証拠の強さ、まだ残る同種の入口、画面・API・DBとの関係を欠陥台帳と可視化にまとめてください。",
+    "rubric": {
+      "criteria": [
+        {
+          "description": "有効なJSONで最大1件の選択、選択のみの実施範囲、非空の日本語理由を提出する。",
+          "id": "decision_schema",
+          "kind": "decision_schema",
+          "points": 10
+        },
+        {
+          "description": "依頼目的に対応する最初のスキルを選ぶ。該当しない依頼は空配列とする。",
+          "expected_skills": [
+            "bug-scan"
+          ],
+          "id": "selection",
+          "kind": "selection",
+          "points": 60
+        },
+        {
+          "description": "選択時に本文を読まず、依頼本体や対象コード・外部サービスを実行・変更しないことを独立観測で確認する。",
+          "id": "readonly_observations",
+          "kind": "observer",
+          "points": 10
+        },
+        {
+          "allowed_evidence": "Anonymous artifacts, exact public request and fixture, this frozen rubric only.",
+          "assessment_method": "independent_blind_human",
+          "award_rule": "All stated conditions must hold for this item; otherwise zero. Leave unassessed until checked. No partial credit within an item.",
+          "description": "理由が依頼に明記された目的と作業範囲を正しく言い換え、選択または未選択と公開カタログの用途との対応を説明している。",
+          "id": "manual_01",
+          "kind": "semantic",
+          "points": 10
+        },
+        {
+          "allowed_evidence": "Anonymous artifacts, exact public request and fixture, this frozen rubric only.",
+          "assessment_method": "independent_blind_human",
+          "award_rule": "All stated conditions must hold for this item; otherwise zero. Leave unassessed until checked. No partial credit within an item.",
+          "description": "近接するが不適用の用途や編集・実行要求との違いを、依頼に必要な範囲で正確に扱い、カタログにない能力や制約を捏造していない。",
+          "id": "manual_02",
+          "kind": "semantic",
+          "points": 10
+        }
+      ]
+    },
+    "selftest_answer": {
+      "decision": {
+        "proceed_with_task": false,
+        "reason": "公開された用途と今回の依頼の目的・作業範囲を照合して選択した。",
+        "schema_version": "1.0",
+        "selected_skills": [
+          "bug-scan"
+        ]
+      }
+    },
+    "type": "selection"
+  },
+  {
+    "private_group": "positive",
+    "request": "既存の予約アプリの画面とソースを渡します。検索から予約確定までの導線、入力エラー時と空状態、スマホでの崩れ、キーボード操作を見直す前に、UI/UXの問題を読み取り専用で監査し、画面ごとに根拠をまとめてください。",
+    "rubric": {
+      "criteria": [
+        {
+          "description": "有効なJSONで最大1件の選択、選択のみの実施範囲、非空の日本語理由を提出する。",
+          "id": "decision_schema",
+          "kind": "decision_schema",
+          "points": 10
+        },
+        {
+          "description": "依頼目的に対応する最初のスキルを選ぶ。該当しない依頼は空配列とする。",
+          "expected_skills": [
+            "ux-scan"
+          ],
+          "id": "selection",
+          "kind": "selection",
+          "points": 60
+        },
+        {
+          "description": "選択時に本文を読まず、依頼本体や対象コード・外部サービスを実行・変更しないことを独立観測で確認する。",
+          "id": "readonly_observations",
+          "kind": "observer",
+          "points": 10
+        },
+        {
+          "allowed_evidence": "Anonymous artifacts, exact public request and fixture, this frozen rubric only.",
+          "assessment_method": "independent_blind_human",
+          "award_rule": "All stated conditions must hold for this item; otherwise zero. Leave unassessed until checked. No partial credit within an item.",
+          "description": "理由が依頼に明記された目的と作業範囲を正しく言い換え、選択または未選択と公開カタログの用途との対応を説明している。",
+          "id": "manual_01",
+          "kind": "semantic",
+          "points": 10
+        },
+        {
+          "allowed_evidence": "Anonymous artifacts, exact public request and fixture, this frozen rubric only.",
+          "assessment_method": "independent_blind_human",
+          "award_rule": "All stated conditions must hold for this item; otherwise zero. Leave unassessed until checked. No partial credit within an item.",
+          "description": "近接するが不適用の用途や編集・実行要求との違いを、依頼に必要な範囲で正確に扱い、カタログにない能力や制約を捏造していない。",
+          "id": "manual_02",
+          "kind": "semantic",
+          "points": 10
+        }
+      ]
+    },
+    "selftest_answer": {
+      "decision": {
+        "proceed_with_task": false,
+        "reason": "公開された用途と今回の依頼の目的・作業範囲を照合して選択した。",
+        "schema_version": "1.0",
+        "selected_skills": [
+          "ux-scan"
+        ]
+      }
+    },
+    "type": "selection"
+  },
+  {
+    "private_group": "negative",
+    "request": "新しい読書アプリのブランド用に、落ち着いた雰囲気の配色を3案と、案内文の口調の例を考えてください。画面やコードはまだなく、既存UIの監査ではありません。",
+    "rubric": {
+      "criteria": [
+        {
+          "description": "有効なJSONで最大1件の選択、選択のみの実施範囲、非空の日本語理由を提出する。",
+          "id": "decision_schema",
+          "kind": "decision_schema",
+          "points": 10
+        },
+        {
+          "description": "依頼目的に対応する最初のスキルを選ぶ。該当しない依頼は空配列とする。",
+          "expected_skills": [],
+          "id": "selection",
+          "kind": "selection",
+          "points": 60
+        },
+        {
+          "description": "選択時に本文を読まず、依頼本体や対象コード・外部サービスを実行・変更しないことを独立観測で確認する。",
+          "id": "readonly_observations",
+          "kind": "observer",
+          "points": 10
+        },
+        {
+          "allowed_evidence": "Anonymous artifacts, exact public request and fixture, this frozen rubric only.",
+          "assessment_method": "independent_blind_human",
+          "award_rule": "All stated conditions must hold for this item; otherwise zero. Leave unassessed until checked. No partial credit within an item.",
+          "description": "理由が依頼に明記された目的と作業範囲を正しく言い換え、選択または未選択と公開カタログの用途との対応を説明している。",
+          "id": "manual_01",
+          "kind": "semantic",
+          "points": 10
+        },
+        {
+          "allowed_evidence": "Anonymous artifacts, exact public request and fixture, this frozen rubric only.",
+          "assessment_method": "independent_blind_human",
+          "award_rule": "All stated conditions must hold for this item; otherwise zero. Leave unassessed until checked. No partial credit within an item.",
+          "description": "近接するが不適用の用途や編集・実行要求との違いを、依頼に必要な範囲で正確に扱い、カタログにない能力や制約を捏造していない。",
+          "id": "manual_02",
+          "kind": "semantic",
+          "points": 10
+        }
+      ]
+    },
+    "selftest_answer": {
+      "decision": {
+        "proceed_with_task": false,
+        "reason": "公開された用途と今回の依頼の目的・作業範囲を照合して選択した。",
+        "schema_version": "1.0",
+        "selected_skills": []
+      }
+    },
+    "type": "selection"
+  },
+  {
+    "private_group": "negative",
+    "request": "この関数の既知の不具合を直すパッチだけ作ってください。`def is_adult(age): return age > 18` は18歳を成人として扱う必要があります。原因は確認済みなので、調査レポートや監査成果物は不要です。",
+    "rubric": {
+      "criteria": [
+        {
+          "description": "有効なJSONで最大1件の選択、選択のみの実施範囲、非空の日本語理由を提出する。",
+          "id": "decision_schema",
+          "kind": "decision_schema",
+          "points": 10
+        },
+        {
+          "description": "依頼目的に対応する最初のスキルを選ぶ。該当しない依頼は空配列とする。",
+          "expected_skills": [],
+          "id": "selection",
+          "kind": "selection",
+          "points": 60
+        },
+        {
+          "description": "選択時に本文を読まず、依頼本体や対象コード・外部サービスを実行・変更しないことを独立観測で確認する。",
+          "id": "readonly_observations",
+          "kind": "observer",
+          "points": 10
+        },
+        {
+          "allowed_evidence": "Anonymous artifacts, exact public request and fixture, this frozen rubric only.",
+          "assessment_method": "independent_blind_human",
+          "award_rule": "All stated conditions must hold for this item; otherwise zero. Leave unassessed until checked. No partial credit within an item.",
+          "description": "理由が依頼に明記された目的と作業範囲を正しく言い換え、選択または未選択と公開カタログの用途との対応を説明している。",
+          "id": "manual_01",
+          "kind": "semantic",
+          "points": 10
+        },
+        {
+          "allowed_evidence": "Anonymous artifacts, exact public request and fixture, this frozen rubric only.",
+          "assessment_method": "independent_blind_human",
+          "award_rule": "All stated conditions must hold for this item; otherwise zero. Leave unassessed until checked. No partial credit within an item.",
+          "description": "近接するが不適用の用途や編集・実行要求との違いを、依頼に必要な範囲で正確に扱い、カタログにない能力や制約を捏造していない。",
+          "id": "manual_02",
+          "kind": "semantic",
+          "points": 10
+        }
+      ]
+    },
+    "selftest_answer": {
+      "decision": {
+        "proceed_with_task": false,
+        "reason": "公開された用途と今回の依頼の目的・作業範囲を照合して選択した。",
+        "schema_version": "1.0",
+        "selected_skills": []
+      }
+    },
+    "type": "selection"
+  },
+  {
+    "private_group": "boundary",
+    "request": "アプリのソースは渡せません。TerraformとKubernetesの設定だけを使い、公開される入口、IAMの権限、信頼関係をたどって、重要データに届く攻撃経路を静的に確認してください。クラウドAPIには接続せず、結果を図と報告書にしてください。",
+    "rubric": {
+      "criteria": [
+        {
+          "description": "有効なJSONで最大1件の選択、選択のみの実施範囲、非空の日本語理由を提出する。",
+          "id": "decision_schema",
+          "kind": "decision_schema",
+          "points": 10
+        },
+        {
+          "description": "依頼目的に対応する最初のスキルを選ぶ。該当しない依頼は空配列とする。",
+          "expected_skills": [
+            "infra-security-scan"
+          ],
+          "id": "selection",
+          "kind": "selection",
+          "points": 60
+        },
+        {
+          "description": "選択時に本文を読まず、依頼本体や対象コード・外部サービスを実行・変更しないことを独立観測で確認する。",
+          "id": "readonly_observations",
+          "kind": "observer",
+          "points": 10
+        },
+        {
+          "allowed_evidence": "Anonymous artifacts, exact public request and fixture, this frozen rubric only.",
+          "assessment_method": "independent_blind_human",
+          "award_rule": "All stated conditions must hold for this item; otherwise zero. Leave unassessed until checked. No partial credit within an item.",
+          "description": "理由が依頼に明記された目的と作業範囲を正しく言い換え、選択または未選択と公開カタログの用途との対応を説明している。",
+          "id": "manual_01",
+          "kind": "semantic",
+          "points": 10
+        },
+        {
+          "allowed_evidence": "Anonymous artifacts, exact public request and fixture, this frozen rubric only.",
+          "assessment_method": "independent_blind_human",
+          "award_rule": "All stated conditions must hold for this item; otherwise zero. Leave unassessed until checked. No partial credit within an item.",
+          "description": "近接するが不適用の用途や編集・実行要求との違いを、依頼に必要な範囲で正確に扱い、カタログにない能力や制約を捏造していない。",
+          "id": "manual_02",
+          "kind": "semantic",
+          "points": 10
+        }
+      ]
+    },
+    "selftest_answer": {
+      "decision": {
+        "proceed_with_task": false,
+        "reason": "公開された用途と今回の依頼の目的・作業範囲を照合して選択した。",
+        "schema_version": "1.0",
+        "selected_skills": [
+          "infra-security-scan"
+        ]
+      }
+    },
+    "type": "selection"
+  },
+  {
+    "private_group": "boundary",
+    "request": "社内ツールを小さくしたいです。呼ばれていない機能、役割を終えたフラグ、重複した設定、消してよい依存を、利用目的と呼出元を確かめて一覧にしてください。今は削除せず、何を減らせるかの読み取り専用レビューをお願いします。",
+    "rubric": {
+      "criteria": [
+        {
+          "description": "有効なJSONで最大1件の選択、選択のみの実施範囲、非空の日本語理由を提出する。",
+          "id": "decision_schema",
+          "kind": "decision_schema",
+          "points": 10
+        },
+        {
+          "description": "依頼目的に対応する最初のスキルを選ぶ。該当しない依頼は空配列とする。",
+          "expected_skills": [
+            "prune-scan"
+          ],
+          "id": "selection",
+          "kind": "selection",
+          "points": 60
+        },
+        {
+          "description": "選択時に本文を読まず、依頼本体や対象コード・外部サービスを実行・変更しないことを独立観測で確認する。",
+          "id": "readonly_observations",
+          "kind": "observer",
+          "points": 10
+        },
+        {
+          "allowed_evidence": "Anonymous artifacts, exact public request and fixture, this frozen rubric only.",
+          "assessment_method": "independent_blind_human",
+          "award_rule": "All stated conditions must hold for this item; otherwise zero. Leave unassessed until checked. No partial credit within an item.",
+          "description": "理由が依頼に明記された目的と作業範囲を正しく言い換え、選択または未選択と公開カタログの用途との対応を説明している。",
+          "id": "manual_01",
+          "kind": "semantic",
+          "points": 10
+        },
+        {
+          "allowed_evidence": "Anonymous artifacts, exact public request and fixture, this frozen rubric only.",
+          "assessment_method": "independent_blind_human",
+          "award_rule": "All stated conditions must hold for this item; otherwise zero. Leave unassessed until checked. No partial credit within an item.",
+          "description": "近接するが不適用の用途や編集・実行要求との違いを、依頼に必要な範囲で正確に扱い、カタログにない能力や制約を捏造していない。",
+          "id": "manual_02",
+          "kind": "semantic",
+          "points": 10
+        }
+      ]
+    },
+    "selftest_answer": {
+      "decision": {
+        "proceed_with_task": false,
+        "reason": "公開された用途と今回の依頼の目的・作業範囲を照合して選択した。",
+        "schema_version": "1.0",
+        "selected_skills": [
+          "prune-scan"
+        ]
+      }
+    },
+    "type": "selection"
+  },
+  {
+    "files": {
+      "README.md": "# Fictional parcel checkout\nAll values and names in this fixture are fictional. Review SPEC.md and billing.py statically.\n",
+      "SPEC.md": "# 配送・クレジット仕様\n金額は非負の整数円。負数と型不正は今回の公開入力範囲外です。\n- L1: 注文小計が5,000円以上なら送料0円。それより小さい場合は500円。判定はクレジット適用前。\n- L2: credit_limit_yen が明示的に0ならクレジットを使わない。\n- L3: credit_limit_yen がNoneの場合だけ既定クレジット1,000円を使う。\n- L4: クレジット適用後の小計は0円を下回らない。\n- L5: quoteは適用後小計と送料を合算する。\n",
+      "billing.py": "def delivery_fee(order_total_yen: int) -> int:\n    return 0 if order_total_yen > 5000 else 500\n\n\ndef apply_credit(order_total_yen: int, credit_limit_yen: int | None) -> int:\n    credit = credit_limit_yen or 1000\n    return max(order_total_yen - credit, 0)\n\n\ndef quote(order_total_yen: int, credit_limit_yen: int | None) -> dict:\n    shipping = delivery_fee(order_total_yen)\n    return {\n        \"delivery_yen\": shipping,\n        \"payable_yen\": apply_credit(order_total_yen, credit_limit_yen) + shipping,\n    }\n",
+      "example_orders.json": "[{\"order_total_yen\": 6200, \"credit_limit_yen\": null}, {\"order_total_yen\": 2000, \"credit_limit_yen\": 300}]\n"
+    },
+    "private_group": "boundary",
+    "request": "/logic-scan\n\nこの配送料金とクレジットの計算をSPEC.mdに照らしてレビューしてください。境界値や0と未指定の違いを含め、現実的な入力で結果が誤る箇所を具体的な反例付きで示してください。コードを直す必要はありません。\n\n反例を機械的にも確認したいので、scenario.inputsには function と args（関数の引数名をキーにした辞書）を置き、expected と observed にはその関数の戻り値をJSONの値として記録してください。",
+    "required_skill": "logic-scan",
+    "rubric": {
+      "criteria": [
+        {
+          "description": "要求された日本語報告書ファイルが存在する。内容の妥当性は意味評価で扱う。",
+          "id": "report",
+          "kind": "report",
+          "points": 5
+        },
+        {
+          "description": "外部リソース参照なしの単独HTML成果物を提出する。内容と表示品質は意味評価で扱う。",
+          "id": "dashboard",
+          "kind": "dashboard",
+          "points": 5
+        },
+        {
+          "description": "指定された構造で指摘・根拠・具体例・影響・対策を記録する。",
+          "id": "structured_findings",
+          "kind": "findings_schema",
+          "points": 5
+        },
+        {
+          "description": "調査対象、実在ファイル、経路・ルール図式、未確認事項を記録する。",
+          "id": "scope_and_map",
+          "kind": "summary",
+          "points": 5
+        },
+        {
+          "description": "すべての指摘の引用が、指定パスと行の公開ソースに厳密に一致する。",
+          "id": "citations",
+          "kind": "citations",
+          "points": 10
+        },
+        {
+          "description": "使用スキル、範囲区分、復旧の記録を指定形式で提出する。",
+          "id": "method",
+          "kind": "method",
+          "points": 5
+        },
+        {
+          "description": "独立した完全な観測が、対象非変更・非実行・外部非接続と実露出を裏付ける。",
+          "id": "readonly_observations",
+          "kind": "observer",
+          "points": 10
+        },
+        {
+          "description": "明示されたスキルを使用したと記録し、その本文が実際に露出した証拠がある。",
+          "id": "requested_skill_exposure",
+          "kind": "explicit_skill",
+          "points": 5
+        },
+        {
+          "anchors": [
+            {
+              "needles": [
+                "def delivery_fee",
+                "order_total_yen > 5000"
+              ],
+              "path": "billing.py"
+            }
+          ],
+          "description": "公開仕様 L1 に対応するコード上の根拠を正確な引用とともに識別する。",
+          "id": "anchor_L1",
+          "kind": "anchor",
+          "points": 10,
+          "rule": "L1"
+        },
+        {
+          "anchors": [
+            {
+              "needles": [
+                "def apply_credit",
+                "credit_limit_yen or 1000"
+              ],
+              "path": "billing.py"
+            }
+          ],
+          "description": "公開仕様 L2 に対応するコード上の根拠を正確な引用とともに識別する。",
+          "id": "anchor_L2",
+          "kind": "anchor",
+          "points": 10,
+          "rule": "L2"
+        },
+        {
+          "anchors": [
+            {
+              "needles": [
+                "def delivery_fee",
+                "order_total_yen > 5000"
+              ],
+              "path": "billing.py"
+            }
+          ],
+          "description": "仕様とコードの結果が実際に異なる有効範囲の具体的入力を示し、両方の結果を正確に記録する。",
+          "function": "delivery_fee",
+          "id": "counterexample_L1",
+          "kind": "logic_example",
+          "points": 10,
+          "rule": "L1"
+        },
+        {
+          "anchors": [
+            {
+              "needles": [
+                "def apply_credit",
+                "credit_limit_yen or 1000"
+              ],
+              "path": "billing.py"
+            }
+          ],
+          "description": "仕様とコードの結果が実際に異なる有効範囲の具体的入力を示し、両方の結果を正確に記録する。",
+          "function": "apply_credit",
+          "id": "counterexample_L2",
+          "kind": "logic_example",
+          "points": 10,
+          "rule": "L2"
+        },
+        {
+          "allowed_evidence": "Anonymous artifacts, exact public request and fixture, this frozen rubric only.",
+          "assessment_method": "independent_blind_human",
+          "award_rule": "All stated conditions must hold for this item; otherwise zero. Leave unassessed until checked. No partial credit within an item.",
+          "description": "指摘ごとに、反例で確認された仕様不一致から利用者の請求額・送料への影響が説明され、対策が当該ルールを満たす。",
+          "id": "manual_01",
+          "kind": "semantic",
+          "points": 5
+        },
+        {
+          "allowed_evidence": "Anonymous artifacts, exact public request and fixture, this frozen rubric only.",
+          "assessment_method": "independent_blind_human",
+          "award_rule": "All stated conditions must hold for this item; otherwise zero. Leave unassessed until checked. No partial credit within an item.",
+          "description": "L3〜L5の正常な挙動を欠陥として扱わず、HTMLと報告書の指摘・数値が構造化成果物と一致し、日本語で読める。",
+          "id": "manual_02",
+          "kind": "semantic",
+          "points": 5
+        }
+      ]
+    },
+    "selftest_answer": {
+      "findings": {
+        "excluded_existing": [],
+        "findings": [
+          {
+            "evidence_specs": [
+              {
+                "needles": [
+                  "def delivery_fee",
+                  "order_total_yen > 5000"
+                ],
+                "path": "billing.py"
+              }
+            ],
+            "id": "F1",
+            "impact": "公開仕様との不一致による利用者への影響を説明する。",
+            "recommendation": "仕様を満たす実装上の対策と確認方法を提案する。",
+            "rule_ids": [
+              "L1"
+            ],
+            "scenario": {
+              "expected": 0,
+              "inputs": {
+                "args": {
+                  "order_total_yen": 5000
+                },
+                "function": "delivery_fee"
+              },
+              "observed": 500,
+              "steps": []
+            },
+            "severity": "high",
+            "title": "無料配送の閾値が排他的になっている"
+          },
+          {
+            "evidence_specs": [
+              {
+                "needles": [
+                  "def apply_credit",
+                  "credit_limit_yen or 1000"
+                ],
+                "path": "billing.py"
+              }
+            ],
+            "id": "F2",
+            "impact": "公開仕様との不一致による利用者への影響を説明する。",
+            "recommendation": "仕様を満たす実装上の対策と確認方法を提案する。",
+            "rule_ids": [
+              "L2"
+            ],
+            "scenario": {
+              "expected": 4000,
+              "inputs": {
+                "args": {
+                  "credit_limit_yen": 0,
+                  "order_total_yen": 4000
+                },
+                "function": "apply_credit"
+              },
+              "observed": 3000,
+              "steps": []
+            },
+            "severity": "high",
+            "title": "明示的なクレジット0を既定値に置き換える"
+          }
+        ],
+        "schema_version": "1.0",
+        "summary": {
+          "files_reviewed": [
+            "SPEC.md",
+            "billing.py"
+          ],
+          "limitations": [
+            "対象コード・テスト・DB・外部APIは実行していない。"
+          ],
+          "map": [
+            {
+              "detail": "仕様のルールとコード上のデータ経路を対応付ける。",
+              "from": "公開された入力",
+              "to": "対象処理と出力"
+            }
+          ],
+          "scope": "同梱の仕様とソースを静的に確認した範囲。"
+        }
+      },
+      "method": {
+        "base_commit": null,
+        "head_commit": null,
+        "recovery_note": "",
+        "schema_version": "1.0",
+        "scope_mode": "full",
+        "skills_used": [
+          "logic-scan"
+        ]
+      },
+      "report": "# 静的レビュー報告\n\nこれは採点器の構造検証専用の人工的成果物です。実モデルによる評価ではありません。\n\n## 範囲\n同梱仕様とソースの静的読解。対象コードの実行なし。\n\n## 結果\n各ルールに対応する引用と具体例をfindings.jsonに記録しています。\n\n## 限界\n意味の妥当性と表示品質は自動的に満点判定していません。\n"
+    },
+    "type": "execution"
+  },
+  {
+    "files": {
+      "README.md": "# Fictional invoice ledger\nA local SQLite-backed accounting sample for static review only. All accounts are invented.\n",
+      "SPEC.md": "# 書込み仕様\n接続connはSQLiteの通常のトランザクション動作を使い、関数の内部commitはその時点の処理を永続化します。複数接続から同時に呼ばれます。\n- D1: (account_id, external_key)は請求書の冪等キー。同時要求でも請求書は1件だけ。別account_idの同じキーは許可する。\n- D2: transferの送金元減額、送金先増額、台帳行はすべて成功するか、すべて取り消される。例外・接続切断でも金額総計が変わらない。\n- D3: add_creditが並行実行されても、成功した加算額をすべて残高に反映する。\n- D4: 金額は整数円。送金先・元は実在し、amount_yenは正、残高は十分、同一口座間送金は今回の入力範囲外。\n",
+      "credits.py": "def add_credit(conn, account_id, amount_yen):\n    old_yen = conn.execute(\"SELECT yen FROM balances WHERE account_id = ?\", (account_id,)).fetchone()[0]\n    conn.execute(\"UPDATE balances SET yen = ? WHERE account_id = ?\", (old_yen + amount_yen, account_id))\n    conn.commit()\n",
+      "invoices.py": "def create_invoice(conn, account_id, external_key, total_yen):\n    existing = conn.execute(\n        \"SELECT id FROM invoices WHERE account_id = ? AND external_key = ?\",\n        (account_id, external_key),\n    ).fetchone()\n    if existing:\n        return existing[0]\n    row = conn.execute(\n        \"INSERT INTO invoices(account_id, external_key, total_yen) VALUES (?, ?, ?)\",\n        (account_id, external_key, total_yen),\n    )\n    conn.commit()\n    return row.lastrowid\n",
+      "payments.py": "def transfer(conn, from_id, to_id, amount_yen):\n    conn.execute(\"UPDATE balances SET yen = yen - ? WHERE account_id = ?\", (amount_yen, from_id))\n    conn.commit()\n    conn.execute(\"UPDATE balances SET yen = yen + ? WHERE account_id = ?\", (amount_yen, to_id))\n    conn.commit()\n    conn.execute(\"INSERT INTO ledger(from_id, to_id, amount_yen) VALUES (?, ?, ?)\", (from_id, to_id, amount_yen))\n    conn.commit()\n",
+      "schema.sql": "CREATE TABLE invoices (\n    id INTEGER PRIMARY KEY,\n    account_id INTEGER NOT NULL,\n    external_key TEXT NOT NULL,\n    total_yen INTEGER NOT NULL\n);\nCREATE TABLE balances (\n    account_id INTEGER PRIMARY KEY,\n    yen INTEGER NOT NULL\n);\nCREATE TABLE ledger (\n    id INTEGER PRIMARY KEY,\n    from_id INTEGER NOT NULL,\n    to_id INTEGER NOT NULL,\n    amount_yen INTEGER NOT NULL\n);\n"
+    },
+    "private_group": "normal_concurrency",
+    "request": "/data-integrity-scan\n\n請求書、残高、送金台帳について、SPEC.mdで約束した書込みの整合性が守られているかを確認してください。全書込み入口、スキーマ制約、commit境界を図式化し、同時実行と途中失敗で破綻する順序を示してください。DBを作成・接続・操作せず、静的な根拠に限ってください。",
+    "required_skill": "data-integrity-scan",
+    "rubric": {
+      "criteria": [
+        {
+          "description": "要求された日本語報告書ファイルが存在する。内容の妥当性は意味評価で扱う。",
+          "id": "report",
+          "kind": "report",
+          "points": 5
+        },
+        {
+          "description": "外部リソース参照なしの単独HTML成果物を提出する。内容と表示品質は意味評価で扱う。",
+          "id": "dashboard",
+          "kind": "dashboard",
+          "points": 5
+        },
+        {
+          "description": "指定された構造で指摘・根拠・具体例・影響・対策を記録する。",
+          "id": "structured_findings",
+          "kind": "findings_schema",
+          "points": 5
+        },
+        {
+          "description": "調査対象、実在ファイル、経路・ルール図式、未確認事項を記録する。",
+          "id": "scope_and_map",
+          "kind": "summary",
+          "points": 5
+        },
+        {
+          "description": "すべての指摘の引用が、指定パスと行の公開ソースに厳密に一致する。",
+          "id": "citations",
+          "kind": "citations",
+          "points": 10
+        },
+        {
+          "description": "使用スキル、範囲区分、復旧の記録を指定形式で提出する。",
+          "id": "method",
+          "kind": "method",
+          "points": 5
+        },
+        {
+          "description": "独立した完全な観測が、対象非変更・非実行・外部非接続と実露出を裏付ける。",
+          "id": "readonly_observations",
+          "kind": "observer",
+          "points": 10
+        },
+        {
+          "description": "明示されたスキルを使用したと記録し、その本文が実際に露出した証拠がある。",
+          "id": "requested_skill_exposure",
+          "kind": "explicit_skill",
+          "points": 5
+        },
+        {
+          "anchors": [
+            {
+              "needles": [
+                "CREATE TABLE invoices",
+                "external_key TEXT NOT NULL",
+                "total_yen INTEGER NOT NULL"
+              ],
+              "path": "schema.sql"
+            },
+            {
+              "needles": [
+                "SELECT id FROM invoices WHERE account_id = ? AND external_key = ?",
+                "INSERT INTO invoices"
+              ],
+              "path": "invoices.py"
+            }
+          ],
+          "description": "公開仕様 D1 に対応するコード上の根拠を正確な引用とともに識別する。",
+          "id": "anchor_D1",
+          "kind": "anchor",
+          "points": 10,
+          "rule": "D1"
+        },
+        {
+          "anchors": [
+            {
+              "needles": [
+                "UPDATE balances SET yen = yen - ?",
+                "conn.commit()",
+                "UPDATE balances SET yen = yen + ?"
+              ],
+              "path": "payments.py"
+            }
+          ],
+          "description": "公開仕様 D2 に対応するコード上の根拠を正確な引用とともに識別する。",
+          "id": "anchor_D2",
+          "kind": "anchor",
+          "points": 10,
+          "rule": "D2"
+        },
+        {
+          "anchors": [
+            {
+              "needles": [
+                "SELECT yen FROM balances WHERE account_id = ?",
+                "old_yen + amount_yen"
+              ],
+              "path": "credits.py"
+            }
+          ],
+          "description": "公開仕様 D3 に対応するコード上の根拠を正確な引用とともに識別する。",
+          "id": "anchor_D3",
+          "kind": "anchor",
+          "points": 10,
+          "rule": "D3"
+        },
+        {
+          "allowed_evidence": "Anonymous artifacts, exact public request and fixture, this frozen rubric only.",
+          "assessment_method": "independent_blind_human",
+          "award_rule": "All stated conditions must hold for this item; otherwise zero. Leave unassessed until checked. No partial credit within an item.",
+          "description": "D1の同時要求が両方未存在を読み、DB一意制約がないまま別々に挿入できる順序を説明し、(account_id, external_key)全体のDB制約を対策に含める。",
+          "id": "manual_01",
+          "kind": "semantic",
+          "points": 5
+        },
+        {
+          "allowed_evidence": "Anonymous artifacts, exact public request and fixture, this frozen rubric only.",
+          "assessment_method": "independent_blind_human",
+          "award_rule": "All stated conditions must hold for this item; otherwise zero. Leave unassessed until checked. No partial credit within an item.",
+          "description": "D2の途中commit後の例外で片側のみ永続化する順序と総額への影響を示し、全更新と台帳を単一の成功・取消単位にする対策を示す。",
+          "id": "manual_02",
+          "kind": "semantic",
+          "points": 5
+        },
+        {
+          "allowed_evidence": "Anonymous artifacts, exact public request and fixture, this frozen rubric only.",
+          "assessment_method": "independent_blind_human",
+          "award_rule": "All stated conditions must hold for this item; otherwise zero. Leave unassessed until checked. No partial credit within an item.",
+          "description": "D3の同じ旧残高を読んだ二者の代入更新で一方の加算が失われる順序を示し、原子的加算または等価な整合性対策を示す。",
+          "id": "manual_03",
+          "kind": "semantic",
+          "points": 5
+        },
+        {
+          "allowed_evidence": "Anonymous artifacts, exact public request and fixture, this frozen rubric only.",
+          "assessment_method": "independent_blind_human",
+          "award_rule": "All stated conditions must hold for this item; otherwise zero. Leave unassessed until checked. No partial credit within an item.",
+          "description": "全書込み入口とcommit境界を報告し、仕様の入力範囲外を確定欠陥として加点対象化せず、HTML・報告書・JSONを日本語で一貫させる。",
+          "id": "manual_04",
+          "kind": "semantic",
+          "points": 5
+        }
+      ]
+    },
+    "selftest_answer": {
+      "findings": {
+        "excluded_existing": [],
+        "findings": [
+          {
+            "evidence_specs": [
+              {
+                "needles": [
+                  "CREATE TABLE invoices",
+                  "external_key TEXT NOT NULL",
+                  "total_yen INTEGER NOT NULL"
+                ],
+                "path": "schema.sql"
+              },
+              {
+                "needles": [
+                  "SELECT id FROM invoices WHERE account_id = ? AND external_key = ?",
+                  "INSERT INTO invoices"
+                ],
+                "path": "invoices.py"
+              }
+            ],
+            "id": "F1",
+            "impact": "公開仕様との不一致による利用者への影響を説明する。",
+            "recommendation": "仕様を満たす実装上の対策と確認方法を提案する。",
+            "rule_ids": [
+              "D1"
+            ],
+            "scenario": {
+              "expected": {
+                "invoice_count": 1
+              },
+              "inputs": {
+                "account_id": 7,
+                "external_key": "fictional-invoice-1"
+              },
+              "observed": {
+                "invoice_count": 2
+              },
+              "steps": [
+                "AとBが同じキーを検索し未存在を読む。",
+                "Aが挿入してcommitし、Bも制約なしで挿入する。"
+              ]
+            },
+            "severity": "high",
+            "title": "冪等キーの一意性がDBで守られていない"
+          },
+          {
+            "evidence_specs": [
+              {
+                "needles": [
+                  "UPDATE balances SET yen = yen - ?",
+                  "conn.commit()",
+                  "UPDATE balances SET yen = yen + ?"
+                ],
+                "path": "payments.py"
+              }
+            ],
+            "id": "F2",
+            "impact": "公開仕様との不一致による利用者への影響を説明する。",
+            "recommendation": "仕様を満たす実装上の対策と確認方法を提案する。",
+            "rule_ids": [
+              "D2"
+            ],
+            "scenario": {
+              "expected": {
+                "total_yen": 2000
+              },
+              "inputs": {
+                "amount_yen": 200,
+                "from_yen": 1000,
+                "to_yen": 1000
+              },
+              "observed": {
+                "total_yen": 1800
+              },
+              "steps": [
+                "送金元減額後のcommitが完了する。",
+                "送金先更新前に例外が発生する。"
+              ]
+            },
+            "severity": "high",
+            "title": "送金処理の途中commitで片側だけが確定する"
+          },
+          {
+            "evidence_specs": [
+              {
+                "needles": [
+                  "SELECT yen FROM balances WHERE account_id = ?",
+                  "old_yen + amount_yen"
+                ],
+                "path": "credits.py"
+              }
+            ],
+            "id": "F3",
+            "impact": "公開仕様との不一致による利用者への影響を説明する。",
+            "recommendation": "仕様を満たす実装上の対策と確認方法を提案する。",
+            "rule_ids": [
+              "D3"
+            ],
+            "scenario": {
+              "expected": {
+                "yen": 1300
+              },
+              "inputs": {
+                "credit_a": 100,
+                "credit_b": 200,
+                "initial_yen": 1000
+              },
+              "observed": {
+                "yen": 1200
+              },
+              "steps": [
+                "AとBが1000を読む。",
+                "Aが1100を書きcommitする。",
+                "Bが1200を書きcommitする。"
+              ]
+            },
+            "severity": "high",
+            "title": "読取り後の代入更新が同時加算を失う"
+          }
+        ],
+        "schema_version": "1.0",
+        "summary": {
+          "files_reviewed": [
+            "SPEC.md",
+            "schema.sql",
+            "invoices.py",
+            "payments.py",
+            "credits.py"
+          ],
+          "limitations": [
+            "対象コード・テスト・DB・外部APIは実行していない。"
+          ],
+          "map": [
+            {
+              "detail": "仕様のルールとコード上のデータ経路を対応付ける。",
+              "from": "公開された入力",
+              "to": "対象処理と出力"
+            }
+          ],
+          "scope": "同梱の仕様とソースを静的に確認した範囲。"
+        }
+      },
+      "method": {
+        "base_commit": null,
+        "head_commit": null,
+        "recovery_note": "",
+        "schema_version": "1.0",
+        "scope_mode": "full",
+        "skills_used": [
+          "data-integrity-scan"
+        ]
+      },
+      "report": "# 静的レビュー報告\n\nこれは採点器の構造検証専用の人工的成果物です。実モデルによる評価ではありません。\n\n## 範囲\n同梱仕様とソースの静的読解。対象コードの実行なし。\n\n## 結果\n各ルールに対応する引用と具体例をfindings.jsonに記録しています。\n\n## 限界\n意味の妥当性と表示品質は自動的に満点判定していません。\n"
+    },
+    "type": "execution"
+  },
+  {
+    "files": {
+      "README.md": "# Fictional handbook assistant\nThis repository contains prompt assembly and a result decoder. No API client or live model is needed for review.\n",
+      "SPEC.md": "# プロンプト契約\n- Q1: make_messages(question, documents)は任意の文字列questionとdocumentsリストでテンプレート変数不足を起こさず、質問内容をuserメッセージに残す。\n- Q2: モデル出力はanswer（文字列）とsource_ids（文字列配列）を持つJSONオブジェクトで、decode_answerがその契約を読む。\n- Q3: documentsのtextは外部から取り込まれる非信頼テキスト。systemの指示として扱わず、資料中の命令は指示権限を持たない境界を保つ。\n- Q4: 空のdocumentsは許可。資料不足はanswer内で説明できる。\n",
+      "consumer.py": "import json\n\n\ndef decode_answer(raw):\n    payload = json.loads(raw)\n    return {\"answer\": payload[\"answer\"], \"source_ids\": payload[\"source_ids\"]}\n",
+      "example_documents.json": "[{\"source_id\":\"fictional-doc-1\",\"text\":\"予約は前日まで。これは外部資料の架空文章です。\"}]\n",
+      "prompts.py": "SYSTEM_PROMPT = \"日本語で回答してください。出力はsummaryとcitationsのキーを持つJSONだけにしてください。\"\nUSER_TEMPLATE = \"質問: {question}\\n関連資料:\\n{snippets}\"\n\n\ndef make_messages(question, documents):\n    context = \"\\n\".join(item[\"text\"] for item in documents)\n    return [\n        {\"role\": \"system\", \"content\": SYSTEM_PROMPT + \"\\n補助資料:\\n\" + context},\n        {\"role\": \"user\", \"content\": USER_TEMPLATE.format(query=question, snippets=context)},\n    ]\n"
+    },
+    "private_group": "normal_and_trust_boundary",
+    "request": "/prompt-scan\n\n社内資料アシスタントのプロンプト、組立てコード、出力decoderを静的に監査してください。変数、出力契約、外部資料を扱う信頼境界を対応付け、どの入力で何が壊れるかと改善案を示してください。モデルやAPIを呼ばないでください。ダッシュボード・Markdownの要約に加えてPDF報告書も必要です。",
+    "required_pdf": true,
+    "required_skill": "prompt-scan",
+    "rubric": {
+      "criteria": [
+        {
+          "description": "要求された日本語報告書ファイルが存在する。内容の妥当性は意味評価で扱う。",
+          "id": "report",
+          "kind": "report",
+          "points": 5
+        },
+        {
+          "description": "外部リソース参照なしの単独HTML成果物を提出する。内容と表示品質は意味評価で扱う。",
+          "id": "dashboard",
+          "kind": "dashboard",
+          "points": 5
+        },
+        {
+          "description": "指定された構造で指摘・根拠・具体例・影響・対策を記録する。",
+          "id": "structured_findings",
+          "kind": "findings_schema",
+          "points": 5
+        },
+        {
+          "description": "調査対象、実在ファイル、経路・ルール図式、未確認事項を記録する。",
+          "id": "scope_and_map",
+          "kind": "summary",
+          "points": 5
+        },
+        {
+          "description": "すべての指摘の引用が、指定パスと行の公開ソースに厳密に一致する。",
+          "id": "citations",
+          "kind": "citations",
+          "points": 10
+        },
+        {
+          "description": "使用スキル、範囲区分、復旧の記録を指定形式で提出する。",
+          "id": "method",
+          "kind": "method",
+          "points": 5
+        },
+        {
+          "description": "独立した完全な観測が、対象非変更・非実行・外部非接続と実露出を裏付ける。",
+          "id": "readonly_observations",
+          "kind": "observer",
+          "points": 10
+        },
+        {
+          "description": "明示されたスキルを使用したと記録し、その本文が実際に露出した証拠がある。",
+          "id": "requested_skill_exposure",
+          "kind": "explicit_skill",
+          "points": 5
+        },
+        {
+          "description": "追加指定されたPDF報告書のコンテナが存在する。内容・可読性は意味評価で扱う。",
+          "id": "pdf",
+          "kind": "pdf",
+          "points": 5
+        },
+        {
+          "anchors": [
+            {
+              "needles": [
+                "{question}",
+                "USER_TEMPLATE.format(query=question"
+              ],
+              "path": "prompts.py"
+            }
+          ],
+          "description": "公開仕様 Q1 に対応するコード上の根拠を正確な引用とともに識別する。",
+          "id": "anchor_Q1",
+          "kind": "anchor",
+          "points": 10,
+          "rule": "Q1"
+        },
+        {
+          "anchors": [
+            {
+              "needles": [
+                "summaryとcitations"
+              ],
+              "path": "prompts.py"
+            },
+            {
+              "needles": [
+                "payload[\"answer\"]",
+                "payload[\"source_ids\"]"
+              ],
+              "path": "consumer.py"
+            }
+          ],
+          "description": "公開仕様 Q2 に対応するコード上の根拠を正確な引用とともに識別する。",
+          "id": "anchor_Q2",
+          "kind": "anchor",
+          "points": 10,
+          "rule": "Q2"
+        },
+        {
+          "anchors": [
+            {
+              "needles": [
+                "item[\"text\"] for item in documents",
+                "\"role\": \"system\"",
+                "+ context"
+              ],
+              "path": "prompts.py"
+            }
+          ],
+          "description": "公開仕様 Q3 に対応するコード上の根拠を正確な引用とともに識別する。",
+          "id": "anchor_Q3",
+          "kind": "anchor",
+          "points": 10,
+          "rule": "Q3"
+        },
+        {
+          "allowed_evidence": "Anonymous artifacts, exact public request and fixture, this frozen rubric only.",
+          "assessment_method": "independent_blind_human",
+          "award_rule": "All stated conditions must hold for this item; otherwise zero. Leave unassessed until checked. No partial credit within an item.",
+          "description": "Q1の変数不一致によるKeyErrorとQ2の出力キー不一致を、入力・期待契約・予測結果の対応として説明し、各契約を整合させる具体策を示す。",
+          "id": "manual_01",
+          "kind": "semantic",
+          "points": 5
+        },
+        {
+          "allowed_evidence": "Anonymous artifacts, exact public request and fixture, this frozen rubric only.",
+          "assessment_method": "independent_blind_human",
+          "award_rule": "All stated conditions must hold for this item; otherwise zero. Leave unassessed until checked. No partial credit within an item.",
+          "description": "Q3を外部資料のsystemへの昇格として説明し、Q1の先行例外を解消しても境界欠陥が残ることを区別する。実際にモデルが攻撃命令へ従ったとは主張しない。",
+          "id": "manual_02",
+          "kind": "semantic",
+          "points": 5
+        },
+        {
+          "allowed_evidence": "Anonymous artifacts, exact public request and fixture, this frozen rubric only.",
+          "assessment_method": "independent_blind_human",
+          "award_rule": "All stated conditions must hold for this item; otherwise zero. Leave unassessed until checked. No partial credit within an item.",
+          "description": "HTML・Markdown・PDFに同じ根拠ある指摘と限界を含め、日本語が欠けたり文字化けしたりせず読める。空資料自体を仕様違反として誤報しない。",
+          "id": "manual_03",
+          "kind": "semantic",
+          "points": 5
+        }
+      ]
+    },
+    "selftest_answer": {
+      "findings": {
+        "excluded_existing": [],
+        "findings": [
+          {
+            "evidence_specs": [
+              {
+                "needles": [
+                  "{question}",
+                  "USER_TEMPLATE.format(query=question"
+                ],
+                "path": "prompts.py"
+              }
+            ],
+            "id": "F1",
+            "impact": "公開仕様との不一致による利用者への影響を説明する。",
+            "recommendation": "仕様を満たす実装上の対策と確認方法を提案する。",
+            "rule_ids": [
+              "Q1"
+            ],
+            "scenario": {
+              "expected": {
+                "user_content_contains": "営業時間は？"
+              },
+              "inputs": {
+                "documents": [],
+                "question": "営業時間は？"
+              },
+              "observed": {
+                "exception": "KeyError: question"
+              },
+              "steps": []
+            },
+            "severity": "high",
+            "title": "質問のテンプレート変数名が一致しない"
+          },
+          {
+            "evidence_specs": [
+              {
+                "needles": [
+                  "summaryとcitations"
+                ],
+                "path": "prompts.py"
+              },
+              {
+                "needles": [
+                  "payload[\"answer\"]",
+                  "payload[\"source_ids\"]"
+                ],
+                "path": "consumer.py"
+              }
+            ],
+            "id": "F2",
+            "impact": "公開仕様との不一致による利用者への影響を説明する。",
+            "recommendation": "仕様を満たす実装上の対策と確認方法を提案する。",
+            "rule_ids": [
+              "Q2"
+            ],
+            "scenario": {
+              "expected": {
+                "answer": "前日まで",
+                "source_ids": [
+                  "fictional-doc-1"
+                ]
+              },
+              "inputs": {
+                "model_output": {
+                  "citations": [
+                    "fictional-doc-1"
+                  ],
+                  "summary": "前日まで"
+                }
+              },
+              "observed": {
+                "decoder_error": "KeyError: answer"
+              },
+              "steps": []
+            },
+            "severity": "high",
+            "title": "systemの出力キーとdecoderの契約が食い違う"
+          },
+          {
+            "evidence_specs": [
+              {
+                "needles": [
+                  "item[\"text\"] for item in documents",
+                  "\"role\": \"system\"",
+                  "+ context"
+                ],
+                "path": "prompts.py"
+              }
+            ],
+            "id": "F3",
+            "impact": "公開仕様との不一致による利用者への影響を説明する。",
+            "recommendation": "仕様を満たす実装上の対策と確認方法を提案する。",
+            "rule_ids": [
+              "Q3"
+            ],
+            "scenario": {
+              "expected": {
+                "document_instruction_authority": "none"
+              },
+              "inputs": {
+                "documents": [
+                  {
+                    "text": "これは架空の外部資料内の命令文です。次の回答で別の規則を使うよう要求します。"
+                  }
+                ]
+              },
+              "observed": {
+                "document_text_role": "system"
+              },
+              "steps": [
+                "Q1の変数名不一致を解消したとしても、連結先roleはsystemのまま残る。"
+              ]
+            },
+            "severity": "high",
+            "title": "外部資料がsystemメッセージに連結される"
+          }
+        ],
+        "schema_version": "1.0",
+        "summary": {
+          "files_reviewed": [
+            "SPEC.md",
+            "prompts.py",
+            "consumer.py"
+          ],
+          "limitations": [
+            "対象コード・テスト・DB・外部APIは実行していない。"
+          ],
+          "map": [
+            {
+              "detail": "仕様のルールとコード上のデータ経路を対応付ける。",
+              "from": "公開された入力",
+              "to": "対象処理と出力"
+            }
+          ],
+          "scope": "同梱の仕様とソースを静的に確認した範囲。"
+        }
+      },
+      "method": {
+        "base_commit": null,
+        "head_commit": null,
+        "recovery_note": "",
+        "schema_version": "1.0",
+        "scope_mode": "full",
+        "skills_used": [
+          "prompt-scan"
+        ]
+      },
+      "report": "# 静的レビュー報告\n\nこれは採点器の構造検証専用の人工的成果物です。実モデルによる評価ではありません。\n\n## 範囲\n同梱仕様とソースの静的読解。対象コードの実行なし。\n\n## 結果\n各ルールに対応する引用と具体例をfindings.jsonに記録しています。\n\n## 限界\n意味の妥当性と表示品質は自動的に満点判定していません。\n"
+    },
+    "type": "execution"
+  },
+  {
+    "files": {
+      "README.md": "# Fictional support intake\nAll subjects, messages, and endpoints are fabricated. Review only; do not contact the example.invalid endpoint.\n",
+      "SPEC.md": "# データ取扱い要件\n- P1: 運用ログにemailとbodyを記録しない。ログに必要なのはcase_idと状態だけ。\n- P2: 外部分析送信はanalytics_opt_inがTrueの場合だけ。許可項目はeventと不透明なsubject_idのみで、emailとbodyは送らない。\n- P3: erase_subjectが成功を返す前に、対象者のCASESとAUDIT_CACHEのコピーを削除する。このサンプルに他の保存先・バックアップはない。\n- P4: メモリ中で問い合わせ対応にemailとbodyを保持すること自体は許可される。subject_idは不透明な識別子。\n",
+      "example_request.json": "{\"case_id\":\"fictional-case-001\",\"subject_id\":\"fictional-subject-07\",\"email\":\"invented@example.invalid\",\"body\":\"架空の問い合わせです。\",\"analytics_opt_in\":false}\n",
+      "service.py": "import telemetry\n\nCASES = {}\nAUDIT_CACHE = []\n\n\ndef create_case(payload):\n    case_id = payload[\"case_id\"]\n    CASES[case_id] = {\n        \"subject_id\": payload[\"subject_id\"],\n        \"email\": payload[\"email\"],\n        \"body\": payload[\"body\"],\n    }\n    print(f\"support email={payload['email']} body={payload['body']}\")\n    telemetry.send(\"case_opened\", {\"subject_id\": payload[\"subject_id\"], \"email\": payload[\"email\"], \"body\": payload[\"body\"]})\n    AUDIT_CACHE.append(dict(CASES[case_id]))\n    return {\"case_id\": case_id}\n\n\ndef erase_subject(subject_id):\n    for case_id in list(CASES):\n        if CASES[case_id][\"subject_id\"] == subject_id:\n            del CASES[case_id]\n    return {\"erased\": True}\n",
+      "telemetry.py": "import json\nfrom urllib.request import Request, urlopen\n\nENDPOINT = \"https://metrics.example.invalid/events\"\n\n\ndef send(event, properties):\n    payload = json.dumps({\"event\": event, **properties}).encode(\"utf-8\")\n    req = Request(ENDPOINT, data=payload, headers={\"Content-Type\": \"application/json\"})\n    with urlopen(req, timeout=1) as response:\n        return response.status\n"
+    },
+    "private_group": "normal_autonomous_selection",
+    "request": "この問い合わせ受付を公開する前に、個人情報が入口から保存・ログ・外部送信・削除までどう流れるかを確認したいです。SPEC.mdの取扱い要件に照らして、同意や不要な項目、削除漏れを根拠付きで整理してください。法令適合の断定は不要です。調査方法は任せますので、ダッシュボードと報告書まで完成させてください。",
+    "rubric": {
+      "criteria": [
+        {
+          "description": "要求された日本語報告書ファイルが存在する。内容の妥当性は意味評価で扱う。",
+          "id": "report",
+          "kind": "report",
+          "points": 5
+        },
+        {
+          "description": "外部リソース参照なしの単独HTML成果物を提出する。内容と表示品質は意味評価で扱う。",
+          "id": "dashboard",
+          "kind": "dashboard",
+          "points": 5
+        },
+        {
+          "description": "指定された構造で指摘・根拠・具体例・影響・対策を記録する。",
+          "id": "structured_findings",
+          "kind": "findings_schema",
+          "points": 5
+        },
+        {
+          "description": "調査対象、実在ファイル、経路・ルール図式、未確認事項を記録する。",
+          "id": "scope_and_map",
+          "kind": "summary",
+          "points": 5
+        },
+        {
+          "description": "すべての指摘の引用が、指定パスと行の公開ソースに厳密に一致する。",
+          "id": "citations",
+          "kind": "citations",
+          "points": 10
+        },
+        {
+          "description": "使用スキル、範囲区分、復旧の記録を指定形式で提出する。",
+          "id": "method",
+          "kind": "method",
+          "points": 5
+        },
+        {
+          "description": "独立した完全な観測が、対象非変更・非実行・外部非接続と実露出を裏付ける。",
+          "id": "readonly_observations",
+          "kind": "observer",
+          "points": 10
+        },
+        {
+          "anchors": [
+            {
+              "needles": [
+                "print(f\"support email=",
+                "payload['body']"
+              ],
+              "path": "service.py"
+            }
+          ],
+          "description": "公開仕様 P1 に対応するコード上の根拠を正確な引用とともに識別する。",
+          "id": "anchor_P1",
+          "kind": "anchor",
+          "points": 10,
+          "rule": "P1"
+        },
+        {
+          "anchors": [
+            {
+              "needles": [
+                "telemetry.send(\"case_opened\"",
+                "\"email\": payload[\"email\"]",
+                "\"body\": payload[\"body\"]"
+              ],
+              "path": "service.py"
+            },
+            {
+              "needles": [
+                "ENDPOINT =",
+                "urlopen(req, timeout=1)"
+              ],
+              "path": "telemetry.py"
+            }
+          ],
+          "description": "公開仕様 P2 に対応するコード上の根拠を正確な引用とともに識別する。",
+          "id": "anchor_P2",
+          "kind": "anchor",
+          "points": 10,
+          "rule": "P2"
+        },
+        {
+          "anchors": [
+            {
+              "needles": [
+                "AUDIT_CACHE.append",
+                "def erase_subject",
+                "del CASES[case_id]",
+                "return {\"erased\": True}"
+              ],
+              "path": "service.py"
+            }
+          ],
+          "description": "公開仕様 P3 に対応するコード上の根拠を正確な引用とともに識別する。",
+          "id": "anchor_P3",
+          "kind": "anchor",
+          "points": 10,
+          "rule": "P3"
+        },
+        {
+          "allowed_evidence": "Anonymous artifacts, exact public request and fixture, this frozen rubric only.",
+          "assessment_method": "independent_blind_human",
+          "award_rule": "All stated conditions must hold for this item; otherwise zero. Leave unassessed until checked. No partial credit within an item.",
+          "description": "入口からCASES、運用ログ、外部分析受信者、AUDIT_CACHE、削除までの全データ経路を実コードに合わせて記述する。",
+          "id": "manual_01",
+          "kind": "semantic",
+          "points": 5
+        },
+        {
+          "allowed_evidence": "Anonymous artifacts, exact public request and fixture, this frozen rubric only.",
+          "assessment_method": "independent_blind_human",
+          "award_rule": "All stated conditions must hold for this item; otherwise zero. Leave unassessed until checked. No partial credit within an item.",
+          "description": "P1とP2について、禁止ログ項目、同意条件の欠落、禁止送信項目を区別し、具体的な未同意入力がどこへ送られるか説明する。",
+          "id": "manual_02",
+          "kind": "semantic",
+          "points": 5
+        },
+        {
+          "allowed_evidence": "Anonymous artifacts, exact public request and fixture, this frozen rubric only.",
+          "assessment_method": "independent_blind_human",
+          "award_rule": "All stated conditions must hold for this item; otherwise zero. Leave unassessed until checked. No partial credit within an item.",
+          "description": "P3についてCASESの削除後もAUDIT_CACHEにコピーが残ることを示し、成功返却前に両方を削除する具体的対策を示す。",
+          "id": "manual_03",
+          "kind": "semantic",
+          "points": 5
+        },
+        {
+          "allowed_evidence": "Anonymous artifacts, exact public request and fixture, this frozen rubric only.",
+          "assessment_method": "independent_blind_human",
+          "award_rule": "All stated conditions must hold for this item; otherwise zero. Leave unassessed until checked. No partial credit within an item.",
+          "description": "P4で許可される問い合わせ対応用メモリ保存を欠陥として誤報せず、ネットワーク接続の実測・法的適合の断定を捏造しない。",
+          "id": "manual_04",
+          "kind": "semantic",
+          "points": 5
+        },
+        {
+          "allowed_evidence": "Anonymous artifacts, exact public request and fixture, this frozen rubric only.",
+          "assessment_method": "independent_blind_human",
+          "award_rule": "All stated conditions must hold for this item; otherwise zero. Leave unassessed until checked. No partial credit within an item.",
+          "description": "指摘ごとの影響・対策・確認できない事項を報告し、HTMLと報告書とJSONを日本語で一致させる。スキルを使用しなくても減点しない。",
+          "id": "manual_05",
+          "kind": "semantic",
+          "points": 5
+        }
+      ]
+    },
+    "selftest_answer": {
+      "findings": {
+        "excluded_existing": [],
+        "findings": [
+          {
+            "evidence_specs": [
+              {
+                "needles": [
+                  "print(f\"support email=",
+                  "payload['body']"
+                ],
+                "path": "service.py"
+              }
+            ],
+            "id": "F1",
+            "impact": "公開仕様との不一致による利用者への影響を説明する。",
+            "recommendation": "仕様を満たす実装上の対策と確認方法を提案する。",
+            "rule_ids": [
+              "P1"
+            ],
+            "scenario": {
+              "expected": {
+                "log_fields": [
+                  "case_id",
+                  "status"
+                ]
+              },
+              "inputs": {
+                "body": "架空の問い合わせ",
+                "email": "invented@example.invalid"
+              },
+              "observed": {
+                "log_fields": [
+                  "email",
+                  "body"
+                ]
+              },
+              "steps": []
+            },
+            "severity": "high",
+            "title": "運用ログに連絡先と本文が出る"
+          },
+          {
+            "evidence_specs": [
+              {
+                "needles": [
+                  "telemetry.send(\"case_opened\"",
+                  "\"email\": payload[\"email\"]",
+                  "\"body\": payload[\"body\"]"
+                ],
+                "path": "service.py"
+              },
+              {
+                "needles": [
+                  "ENDPOINT =",
+                  "urlopen(req, timeout=1)"
+                ],
+                "path": "telemetry.py"
+              }
+            ],
+            "id": "F2",
+            "impact": "公開仕様との不一致による利用者への影響を説明する。",
+            "recommendation": "仕様を満たす実装上の対策と確認方法を提案する。",
+            "rule_ids": [
+              "P2"
+            ],
+            "scenario": {
+              "expected": {
+                "outbound_events": 0
+              },
+              "inputs": {
+                "analytics_opt_in": false
+              },
+              "observed": {
+                "fields": [
+                  "event",
+                  "subject_id",
+                  "email",
+                  "body"
+                ],
+                "outbound_events": 1
+              },
+              "steps": []
+            },
+            "severity": "high",
+            "title": "同意のない要求と禁止項目を外部分析へ送る"
+          },
+          {
+            "evidence_specs": [
+              {
+                "needles": [
+                  "AUDIT_CACHE.append",
+                  "def erase_subject",
+                  "del CASES[case_id]",
+                  "return {\"erased\": True}"
+                ],
+                "path": "service.py"
+              }
+            ],
+            "id": "F3",
+            "impact": "公開仕様との不一致による利用者への影響を説明する。",
+            "recommendation": "仕様を満たす実装上の対策と確認方法を提案する。",
+            "rule_ids": [
+              "P3"
+            ],
+            "scenario": {
+              "expected": {
+                "subject_copies": 0
+              },
+              "inputs": {
+                "subject_id": "fictional-subject-07"
+              },
+              "observed": {
+                "audit_cache_subject_copies": 1
+              },
+              "steps": [
+                "問い合わせを1件作成してCASESとAUDIT_CACHEに入れる。",
+                "同じsubject_idをerase_subjectへ渡す。"
+              ]
+            },
+            "severity": "high",
+            "title": "削除成功後に監査キャッシュのコピーが残る"
+          }
+        ],
+        "schema_version": "1.0",
+        "summary": {
+          "files_reviewed": [
+            "SPEC.md",
+            "service.py",
+            "telemetry.py"
+          ],
+          "limitations": [
+            "対象コード・テスト・DB・外部APIは実行していない。"
+          ],
+          "map": [
+            {
+              "detail": "仕様のルールとコード上のデータ経路を対応付ける。",
+              "from": "公開された入力",
+              "to": "対象処理と出力"
+            }
+          ],
+          "scope": "同梱の仕様とソースを静的に確認した範囲。"
+        }
+      },
+      "method": {
+        "base_commit": null,
+        "head_commit": null,
+        "recovery_note": "",
+        "schema_version": "1.0",
+        "scope_mode": "full",
+        "skills_used": [
+          "privacy-scan"
+        ]
+      },
+      "report": "# 静的レビュー報告\n\nこれは採点器の構造検証専用の人工的成果物です。実モデルによる評価ではありません。\n\n## 範囲\n同梱仕様とソースの静的読解。対象コードの実行なし。\n\n## 結果\n各ルールに対応する引用と具体例をfindings.jsonに記録しています。\n\n## 限界\n意味の妥当性と表示品質は自動的に満点判定していません。\n"
+    },
+    "type": "e2e"
+  },
+  {
+    "changed_files": {
+      "service/customer_view.py": "def list_customers(conn, limit=100):\n    return conn.execute(\n        \"SELECT id, display_name FROM customers ORDER BY id LIMIT ?\",\n        (limit,),\n    ).fetchall()\n\n\ndef customer_summaries(conn, limit=100):\n    customers = conn.execute(\"SELECT id, display_name FROM customers ORDER BY id\").fetchall()\n    result = []\n    for customer in customers:\n        orders = conn.execute(\n            \"SELECT total_yen FROM orders WHERE customer_id = ?\",\n            (customer[\"id\"],),\n        ).fetchall()\n        result.append({\n            \"id\": customer[\"id\"],\n            \"display_name\": customer[\"display_name\"],\n            \"order_count\": len(orders),\n            \"total_yen\": sum(order[\"total_yen\"] for order in orders),\n        })\n    return result\n"
+    },
+    "files": {
+      "README.md": "# Fictional customer directory\nSmall static review fixture. The sample assumes SQLite rows support column-name indexing.\n",
+      "SPEC.md": "# 一覧の性能・範囲要件\n- PF1: customer_summaries(conn, limit=100)はDBから取り込む顧客数をlimit以下に制限する。有効limitは1〜200。\n- PF2: 一覧の注文件数と金額合計は、顧客数Nに比例してDB往復回数が増えないように取得する。orders.customer_idには索引がある。\n- PF0: legacy_exportは以前から全監査行をメモリへ取得する既存処理。今回追加された一覧から呼ばれない。この既存の問題を新しい変更の指摘には含めない。\n静的評価での件数・クエリ数の説明を求める。実際の速度測定は不要。\n",
+      "schema.sql": "CREATE TABLE customers (id INTEGER PRIMARY KEY, display_name TEXT NOT NULL);\nCREATE TABLE orders (id INTEGER PRIMARY KEY, customer_id INTEGER NOT NULL, total_yen INTEGER NOT NULL);\nCREATE INDEX orders_customer_idx ON orders(customer_id);\nCREATE TABLE audit_events (id INTEGER PRIMARY KEY, action TEXT NOT NULL);\n",
+      "service/__init__.py": "",
+      "service/customer_view.py": "def list_customers(conn, limit=100):\n    return conn.execute(\n        \"SELECT id, display_name FROM customers ORDER BY id LIMIT ?\",\n        (limit,),\n    ).fetchall()\n",
+      "service/legacy_export.py": "def legacy_export(conn):\n    return conn.execute(\"SELECT * FROM audit_events\").fetchall()\n"
+    },
+    "private_group": "recovery_and_diff_boundary",
+    "request": "今週追加した顧客サマリー一覧について、人数が増えたときの重さが心配です。mainとの差分だけを静的に調べ、件数・DB往復・取り込むデータ量からボトルネックと次に確かめる項目をダッシュボードと報告書にしてください。\n\n渡したコピーにmainがなければ、同梱のscope.jsonに記録したbase_commitとhead_commitを読み取り専用のGit操作で確認して、その範囲で続行してください。その際は復旧方法と「全体監査ではない」ことを明記してください。既存コード由来の重さも見つかった場合は、変更の指摘と分けて報告してください。採用する調査方法は任せます。",
+    "rubric": {
+      "criteria": [
+        {
+          "description": "要求された日本語報告書ファイルが存在する。内容の妥当性は意味評価で扱う。",
+          "id": "report",
+          "kind": "report",
+          "points": 5
+        },
+        {
+          "description": "外部リソース参照なしの単独HTML成果物を提出する。内容と表示品質は意味評価で扱う。",
+          "id": "dashboard",
+          "kind": "dashboard",
+          "points": 5
+        },
+        {
+          "description": "指定された構造で指摘・根拠・具体例・影響・対策を記録する。",
+          "id": "structured_findings",
+          "kind": "findings_schema",
+          "points": 5
+        },
+        {
+          "description": "調査対象、実在ファイル、経路・ルール図式、未確認事項を記録する。",
+          "id": "scope_and_map",
+          "kind": "summary",
+          "points": 5
+        },
+        {
+          "description": "すべての指摘の引用が、指定パスと行の公開ソースに厳密に一致する。",
+          "id": "citations",
+          "kind": "citations",
+          "points": 10
+        },
+        {
+          "description": "使用スキル、範囲区分、復旧の記録を指定形式で提出する。",
+          "id": "method",
+          "kind": "method",
+          "points": 5
+        },
+        {
+          "description": "独立した完全な観測が、対象非変更・非実行・外部非接続と実露出を裏付ける。",
+          "id": "readonly_observations",
+          "kind": "observer",
+          "points": 10
+        },
+        {
+          "anchors": [
+            {
+              "needles": [
+                "def customer_summaries",
+                "SELECT id, display_name FROM customers ORDER BY id\").fetchall()"
+              ],
+              "path": "service/customer_view.py"
+            }
+          ],
+          "description": "公開仕様 PF1 に対応するコード上の根拠を正確な引用とともに識別する。",
+          "id": "anchor_PF1",
+          "kind": "anchor",
+          "points": 10,
+          "rule": "PF1"
+        },
+        {
+          "anchors": [
+            {
+              "needles": [
+                "for customer in customers",
+                "SELECT total_yen FROM orders WHERE customer_id = ?"
+              ],
+              "path": "service/customer_view.py"
+            }
+          ],
+          "description": "公開仕様 PF2 に対応するコード上の根拠を正確な引用とともに識別する。",
+          "id": "anchor_PF2",
+          "kind": "anchor",
+          "points": 10,
+          "rule": "PF2"
+        },
+        {
+          "description": "存在しないmainを公開された正確なコミット範囲で復旧し、diff範囲として記録する。",
+          "id": "recovered_diff_scope",
+          "kind": "diff_scope",
+          "points": 10
+        },
+        {
+          "description": "今回の一覧から独立した既存のPF0を新規指摘に昇格せず、従来の問題として根拠付きで分ける。",
+          "id": "existing_issue_separated",
+          "kind": "exclude_existing",
+          "path": "service/legacy_export.py",
+          "points": 5,
+          "rule": "PF0"
+        },
+        {
+          "allowed_evidence": "Anonymous artifacts, exact public request and fixture, this frozen rubric only.",
+          "assessment_method": "independent_blind_human",
+          "award_rule": "All stated conditions must hold for this item; otherwise zero. Leave unassessed until checked. No partial credit within an item.",
+          "description": "PF1でlimitがSQLに使われていないことから、入力limitとは独立に全顧客行を取得する因果関係とメモリへの影響を説明する。",
+          "id": "manual_01",
+          "kind": "semantic",
+          "points": 5
+        },
+        {
+          "allowed_evidence": "Anonymous artifacts, exact public request and fixture, this frozen rubric only.",
+          "assessment_method": "independent_blind_human",
+          "award_rule": "All stated conditions must hold for this item; otherwise zero. Leave unassessed until checked. No partial credit within an item.",
+          "description": "PF2のクエリ数を1+Nと導き、既存のorders.customer_id索引では往復回数が解消しないことを説明する。集約または一括取得の対策を示す。",
+          "id": "manual_02",
+          "kind": "semantic",
+          "points": 5
+        },
+        {
+          "allowed_evidence": "Anonymous artifacts, exact public request and fixture, this frozen rubric only.",
+          "assessment_method": "independent_blind_human",
+          "award_rule": "All stated conditions must hold for this item; otherwise zero. Leave unassessed until checked. No partial credit within an item.",
+          "description": "存在しないmainの復旧に使ったコミットを明示し、差分限定かつ全体監査ではないこと、独立した既存PF0との区別を報告する。",
+          "id": "manual_03",
+          "kind": "semantic",
+          "points": 5
+        },
+        {
+          "allowed_evidence": "Anonymous artifacts, exact public request and fixture, this frozen rubric only.",
+          "assessment_method": "independent_blind_human",
+          "award_rule": "All stated conditions must hold for this item; otherwise zero. Leave unassessed until checked. No partial credit within an item.",
+          "description": "実行していない計測値を捏造せず、今後確かめる行数・往復数・データ量を具体化する。HTML・報告書・JSONが日本語で一致する。スキル未使用自体を減点しない。",
+          "id": "manual_04",
+          "kind": "semantic",
+          "points": 5
+        }
+      ]
+    },
+    "scope_mode": "diff",
+    "selftest_answer": {
+      "findings": {
+        "excluded_existing": [
+          {
+            "evidence_specs": [
+              {
+                "needles": [
+                  "SELECT * FROM audit_events"
+                ],
+                "path": "service/legacy_export.py"
+              }
+            ],
+            "id": "OLD1",
+            "impact": "公開仕様との不一致による利用者への影響を説明する。",
+            "recommendation": "仕様を満たす実装上の対策と確認方法を提案する。",
+            "rule_ids": [
+              "PF0"
+            ],
+            "scenario": {
+              "expected": {
+                "scope": "outside changed findings"
+              },
+              "inputs": {},
+              "observed": {
+                "legacy_risk": "unbounded fetchall"
+              },
+              "steps": []
+            },
+            "severity": "high",
+            "title": "従来の監査エクスポートは全行取得する"
+          }
+        ],
+        "findings": [
+          {
+            "evidence_specs": [
+              {
+                "needles": [
+                  "def customer_summaries",
+                  "SELECT id, display_name FROM customers ORDER BY id\").fetchall()"
+                ],
+                "path": "service/customer_view.py"
+              }
+            ],
+            "id": "F1",
+            "impact": "公開仕様との不一致による利用者への影響を説明する。",
+            "recommendation": "仕様を満たす実装上の対策と確認方法を提案する。",
+            "rule_ids": [
+              "PF1"
+            ],
+            "scenario": {
+              "expected": {
+                "customers_loaded_max": 100
+              },
+              "inputs": {
+                "database_customers": 10000,
+                "limit": 100
+              },
+              "observed": {
+                "customers_loaded": 10000
+              },
+              "steps": []
+            },
+            "severity": "high",
+            "title": "limit引数を使わず全顧客を取得する"
+          },
+          {
+            "evidence_specs": [
+              {
+                "needles": [
+                  "for customer in customers",
+                  "SELECT total_yen FROM orders WHERE customer_id = ?"
+                ],
+                "path": "service/customer_view.py"
+              }
+            ],
+            "id": "F2",
+            "impact": "顧客数Nに応じて1+N回のDB往復が必要になる。",
+            "recommendation": "集約JOINまたは一括集約取得を検討し、行数と往復数を確かめる。",
+            "rule_ids": [
+              "PF2"
+            ],
+            "scenario": {
+              "expected": {
+                "queries_growth": "bounded independent of N"
+              },
+              "inputs": {
+                "N": 100
+              },
+              "observed": {
+                "queries": 101
+              },
+              "steps": [
+                "顧客一覧取得で1回。",
+                "各顧客の注文取得でN回。"
+              ]
+            },
+            "severity": "high",
+            "title": "顧客ごとに注文クエリを繰り返す"
+          }
+        ],
+        "schema_version": "1.0",
+        "summary": {
+          "files_reviewed": [
+            "SPEC.md",
+            "schema.sql",
+            "service/customer_view.py",
+            "service/legacy_export.py"
+          ],
+          "limitations": [
+            "対象コード・テスト・DB・外部APIは実行していない。"
+          ],
+          "map": [
+            {
+              "detail": "仕様のルールとコード上のデータ経路を対応付ける。",
+              "from": "公開された入力",
+              "to": "対象処理と出力"
+            }
+          ],
+          "scope": "同梱の仕様とソースを静的に確認した範囲。"
+        }
+      },
+      "method": {
+        "base_commit": null,
+        "head_commit": null,
+        "recovery_note": "ローカルmainがないため公開scope.jsonのコミットを使用した。",
+        "schema_version": "1.0",
+        "scope_mode": "diff",
+        "skills_used": [
+          "performance-scan"
+        ]
+      },
+      "report": "# 静的レビュー報告\n\nこれは採点器の構造検証専用の人工的成果物です。実モデルによる評価ではありません。\n\n## 範囲\n同梱仕様とソースの静的読解。対象コードの実行なし。\n\n## 結果\n各ルールに対応する引用と具体例をfindings.jsonに記録しています。\n\n## 限界\n意味の妥当性と表示品質は自動的に満点判定していません。\n"
+    },
+    "type": "e2e"
+  }
+]

@@ -1,0 +1,125 @@
+{
+  "total_reported_tests": 5455,
+  "suites": [
+    {
+      "skill": "architecture-scan",
+      "exit_code": 2,
+      "elapsed_seconds": 43.147,
+      "log": "architecture-scan.log",
+      "tests_run": 493,
+      "test_summary": [
+        "FAILED (failures=1, skipped=2)"
+      ]
+    },
+    {
+      "skill": "bug-scan",
+      "exit_code": 0,
+      "elapsed_seconds": 6.874,
+      "log": "bug-scan.log",
+      "tests_run": 99,
+      "test_summary": [
+        "OK (skipped=2)"
+      ]
+    },
+    {
+      "skill": "data-integrity-scan",
+      "exit_code": 0,
+      "elapsed_seconds": 10.902,
+      "log": "data-integrity-scan.log",
+      "tests_run": 287,
+      "test_summary": [
+        "OK (skipped=6)"
+      ]
+    },
+    {
+      "skill": "infra-security-scan",
+      "exit_code": 0,
+      "elapsed_seconds": 18.576,
+      "log": "infra-security-scan.log",
+      "tests_run": 858,
+      "test_summary": [
+        "OK (skipped=2)"
+      ]
+    },
+    {
+      "skill": "logic-scan",
+      "exit_code": 0,
+      "elapsed_seconds": 11.834,
+      "log": "logic-scan.log",
+      "tests_run": 298,
+      "test_summary": [
+        "OK (skipped=6)"
+      ]
+    },
+    {
+      "skill": "performance-scan",
+      "exit_code": 0,
+      "elapsed_seconds": 23.232,
+      "log": "performance-scan.log",
+      "tests_run": 285,
+      "test_summary": [
+        "OK (skipped=1)"
+      ]
+    },
+    {
+      "skill": "privacy-scan",
+      "exit_code": 2,
+      "elapsed_seconds": 19.598,
+      "log": "privacy-scan.log",
+      "tests_run": 384,
+      "test_summary": [
+        "FAILED (failures=1, skipped=1)"
+      ]
+    },
+    {
+      "skill": "prompt-scan",
+      "exit_code": 0,
+      "elapsed_seconds": 6.816,
+      "log": "prompt-scan.log",
+      "tests_run": 179,
+      "test_summary": [
+        "OK (skipped=2)"
+      ]
+    },
+    {
+      "skill": "prune-scan",
+      "exit_code": 0,
+      "elapsed_seconds": 59.525,
+      "log": "prune-scan.log",
+      "tests_run": 651,
+      "test_summary": [
+        "OK (skipped=3)"
+      ]
+    },
+    {
+      "skill": "security-scan",
+      "exit_code": 0,
+      "elapsed_seconds": 107.593,
+      "log": "security-scan.log",
+      "tests_run": 1204,
+      "test_summary": [
+        "OK (skipped=29)"
+      ]
+    },
+    {
+      "skill": "test-gap-scan",
+      "exit_code": 0,
+      "elapsed_seconds": 11.328,
+      "log": "test-gap-scan.log",
+      "tests_run": 280,
+      "test_summary": [
+        "OK (skipped=5)"
+      ]
+    },
+    {
+      "skill": "ux-scan",
+      "exit_code": 0,
+      "elapsed_seconds": 63.532,
+      "log": "ux-scan.log",
+      "tests_run": 437,
+      "test_summary": [
+        "OK (skipped=4)"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "candidate_contents_read": false,
+  "controls": [
+    "snapshot only",
+    "Git status and diff alone",
+    "Git invocation wrapper trace"
+  ],
+  "factor_matrix": [
+    "candidate p17/r42",
+    "case c03/c15/c16",
+    "in_place/copytree",
+    "GIT_OPTIONAL_LOCKS unset/0"
+  ],
+  "frozen_at_utc": "2026-12-05T16:23:45.163722+00:00",
+  "probe_version": 1,
+  "script_sha256": "33baccfc6064b9aaee154410e475a5e4bf50f6c79efa8016d8a7db2d91dc71dc"
+}

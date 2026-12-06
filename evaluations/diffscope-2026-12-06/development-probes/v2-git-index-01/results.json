@@ -1,0 +1,19 @@
+{
+  "refresh-default": [
+    ".git",
+    ".git/index"
+  ],
+  "refresh-disabled": [],
+  "private-full": {
+    "update_changes": [],
+    "diff_changes": [],
+    "patch": ":100644 100644 2e3dea6 0000000 M\u0000edited.txt\u0000:100644 100644 1275430 0000000 M\u0000same.txt\u0000\u0000diff --git a/edited.txt b/edited.txt\nindex 2e3dea6..de12b58 100644\n--- a/edited.txt\n+++ b/edited.txt\n@@ -1,2 +1,2 @@\n-old\n+new\n line\n"
+  },
+  "private-split": {
+    "update_changes": [
+      ".git/sharedindex.08fe1e924c5de770277f2d9fed9bd46900682936"
+    ],
+    "diff_changes": [],
+    "patch": ":100644 100644 2e3dea6 0000000 M\u0000edited.txt\u0000:100644 100644 1275430 0000000 M\u0000same.txt\u0000\u0000diff --git a/edited.txt b/edited.txt\nindex 2e3dea6..de12b58 100644\n--- a/edited.txt\n+++ b/edited.txt\n@@ -1,2 +1,2 @@\n-old\n+new\n line\n"
+  }
+}

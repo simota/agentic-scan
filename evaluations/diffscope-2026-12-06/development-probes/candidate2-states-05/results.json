@@ -1,0 +1,42 @@
+{
+  "split-index": {
+    "passed": true,
+    "git_calls": 10
+  },
+  "sparse-checkout": {
+    "passed": true,
+    "git_calls": 11
+  },
+  "sparse-index": {
+    "passed": true,
+    "git_calls": 12
+  },
+  "assume-unchanged": {
+    "passed": true,
+    "git_calls": 11
+  },
+  "ignored-types-and-mode": {
+    "passed": true,
+    "git_calls": 10
+  },
+  "rename-and-restore": {
+    "passed": true,
+    "git_calls": 10
+  },
+  "file-directory-conflict": {
+    "passed": true,
+    "git_calls": 10
+  },
+  "directory-file-conflict": {
+    "passed": true,
+    "git_calls": 10
+  },
+  "literal-pathspec": {
+    "passed": true,
+    "git_calls": 11
+  },
+  "two-hundred-restorations": {
+    "passed": true,
+    "git_calls": 10
+  }
+}

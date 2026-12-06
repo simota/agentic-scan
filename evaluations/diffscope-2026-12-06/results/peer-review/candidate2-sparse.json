@@ -1,0 +1,24 @@
+{
+  "source_sha256": "bf2c2860ef50fe95bbcf8929c42008724b43cc1661e18a02a83ebe8e63d834e3",
+  "exit_code": 0,
+  "stderr": "",
+  "paths": [
+    "included/real.txt",
+    "included/restored.txt"
+  ],
+  "expected_paths": [
+    "included/real.txt",
+    "included/restored.txt"
+  ],
+  "metadata_unchanged": false,
+  "changed_metadata": [
+    ".git/objects/17",
+    ".git/objects/c7/8ac7e8a806ac98dcab915dfb947d3065451079",
+    ".git/objects",
+    ".git/objects/17/daa7d46dc7632e66ea2c2635e6dc825a5aa077",
+    ".git/objects/f6/fe05c5df43a93f18e0daf5b09dcec79e465cd8",
+    ".git/objects/f6"
+  ],
+  "original_sparse_flags": "S 040000 c78ac7e8a806ac98dcab915dfb947d3065451079 0\texcluded/\nH 100644 3367afdbbf91e638efe983616377c60477cc6612 0\tincluded/real.txt\n",
+  "sparse_flags_unchanged": true
+}

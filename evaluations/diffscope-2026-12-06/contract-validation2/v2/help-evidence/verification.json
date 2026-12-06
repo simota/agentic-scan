@@ -1,0 +1,28 @@
+{
+  "v1_freeze": {
+    "manifest_sha256": "9653734c07a6d6b1bac081f93db580a80d52cf0b3e7e91529577256669864780",
+    "task_count": 16,
+    "repetitions": 3,
+    "seed": 20261207,
+    "trials_per_candidate": 48,
+    "total_trials": 96,
+    "selftests": 435,
+    "all_selftests_pass": true,
+    "timeout_seconds": 30,
+    "fifo_timeout_seconds": 2
+  },
+  "candidates": {
+    "X": {
+      "returncode": 0,
+      "sha256": "e08f372911e48382294582fd6e50cb9954b8874e7c99cc7154d649447ea98254",
+      "stdout": "usage: X.py scope [-h] [--base BASE] [--head HEAD | --worktree] [--path PATH]\n                  --out OUT\n                  repo\n\npositional arguments:\n  repo\n\noptions:\n  -h, --help   show this help message and exit\n  --base BASE  base branch or commit (default: origin/HEAD, main, master)\n  --head HEAD  head commit (default: HEAD)\n  --worktree   diff against the working tree, untracked files included\n  --path PATH  git pathspec to limit the diff (repeatable)\n  --out OUT    where to write the JSON (outside the reviewed repository)\n",
+      "stderr": ""
+    },
+    "Y": {
+      "returncode": 0,
+      "sha256": "5df1d42edb3234842e955826bcce9e74e3c7963dcb0889f9d30662946f171c3c",
+      "stdout": "usage: Y.py scope [-h] [--base BASE] [--head HEAD | --worktree] [--path PATH]\n                  --out OUT\n                  repo\n\npositional arguments:\n  repo\n\noptions:\n  -h, --help   show this help message and exit\n  --base BASE  base branch or commit (default: origin/HEAD, main, master)\n  --head HEAD  head commit (default: HEAD)\n  --worktree   diff against the working tree, untracked files included\n  --path PATH  git pathspec to limit the diff (repeatable)\n  --out OUT    where to write the JSON\n",
+      "stderr": ""
+    }
+  }
+}

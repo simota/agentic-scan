@@ -1,0 +1,13 @@
+{
+  "correction": "In worktree mode, accept head_commit=null. V1 required current HEAD without a public-contract requirement; this was an evaluator overconstraint.",
+  "dataset_status": "development-only after v1 disclosure",
+  "field_presence_still_required": true,
+  "fixtures_changed": false,
+  "other_rubric_changes": false,
+  "repetitions": 3,
+  "seed": 20261205,
+  "v1_asset_freeze_sha256": "0c2cc497dbc7bd31fd488fc6f8123fc45caaaee3849bac27be8b566926b2abd8",
+  "v1_assets_and_results_verified_unchanged_before_v2": true,
+  "v1_result_freeze_sha256": "c9c4893589d8a8817e19fd6d16d9fb2562836a475bb186d63bd6335346821e20",
+  "version": 2
+}

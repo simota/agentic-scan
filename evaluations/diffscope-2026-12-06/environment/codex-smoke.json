@@ -1,0 +1,23 @@
+{
+  "command": [
+    "/opt/codex/bin/codex",
+    "exec",
+    "--ephemeral",
+    "--skip-git-repo-check",
+    "--sandbox",
+    "read-only",
+    "--json",
+    "-C",
+    "/workspace/scratch/17834794a54a/scratch/eval-environment/smoke-empty",
+    "This is an execution availability check. Do not use tools and do not read files. Reply only with SMOKE_OK."
+  ],
+  "cwd": "/workspace/scratch/17834794a54a/scratch/eval-environment/smoke-empty",
+  "timeout_seconds": 40,
+  "exit_code": 1,
+  "stdout": "",
+  "stderr": "Reading additional input from stdin...\n2026-12-05T15:46:35.814817Z  WARN codex_skills_extension::host_roots: failed to stat repo skills root /workspace/scratch/17834794a54a/.agents/skills: Broken pipe (os error 32)\n2026-12-05T15:46:35.814898Z  WARN codex_skills_extension::host_roots: failed to stat repo skills root /workspace/scratch/17834794a54a/scratch/.agents/skills: Broken pipe (os error 32)\n2026-12-05T15:46:35.814921Z  WARN codex_skills_extension::host_roots: failed to stat repo skills root /workspace/scratch/17834794a54a/scratch/eval-environment/.agents/skills: Broken pipe (os error 32)\n2026-12-05T15:46:35.814957Z  WARN codex_skills_extension::host_roots: failed to stat repo skills root /workspace/scratch/17834794a54a/scratch/eval-environment/smoke-empty/.agents/skills: Broken pipe (os error 32)\n2026-12-05T15:46:35.833084Z  WARN codex_skills_extension::loader::metadata: ignoring file://[unrelated personal skill]/agents/openai.yaml: invalid openai.yaml: policy.products[2]: unknown variant `api`, expected one of `CHATGPT`, `chatgpt`, `CODEX`, `codex`, `ATLAS`, `atlas` at line 14 column 5\n2026-12-05T15:46:35.843403Z ERROR codex_core::session: Failed to create session: failed to load AGENTS.md instructions for environment `local`: fs sandbox helper failed with status exit status: 1: error building bubblewrap command: No such file or directory (os error 2)\nError: thread/start: thread/start failed: error creating thread: failed to load AGENTS.md instructions for environment `local`: fs sandbox helper failed with status exit status: 1: error building bubblewrap command: No such file or directory (os error 2) (code -32603)\n",
+  "duration_seconds": 7.589,
+  "redactions": [
+    "Unrelated personal-skill identifier redacted; error text, timing and target-task paths retained."
+  ]
+}

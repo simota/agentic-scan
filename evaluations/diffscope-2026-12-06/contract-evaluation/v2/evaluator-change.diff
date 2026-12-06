@@ -1,0 +1,33 @@
+--- v1/evaluation.py
++++ v2/evaluation.py
+@@ -521,7 +521,11 @@
+         if not isinstance(document.get(key), str) or not document.get(key):
+             fail(f"scope.{key}", "nonempty reference description", document.get(key))
+     for key, expected in (("merge_base", case.merge_base), ("head_commit", case.head_commit)):
+-        if document.get(key) != expected:
++        # v2 correction: worktree mode has no commit representing its final
++        # content.  The public contract permits a null head_commit here;
++        # requiring current HEAD in v1 was an evaluator overconstraint.
++        nullable_worktree_head = key == "head_commit" and case.worktree and document.get(key) is None
++        if not nullable_worktree_head and document.get(key) != expected:
+             fail(f"scope.{key}", expected, document.get(key))
+     if document.get("worktree") is not case.worktree:
+         fail("scope.worktree", case.worktree, document.get("worktree"))
+@@ -898,7 +902,7 @@
+     candidate_hashes_unchanged = all(hashlib.sha256(Path(item["script"]).read_bytes()).hexdigest() == item["sha256"]
+                                      for item in candidates)
+     report = {
+-        "evaluation_version": 1, "seed": seed, "repetitions": REPETITIONS,
++        "evaluation_version": 2, "seed": seed, "repetitions": REPETITIONS,
+         "case_count": len(cases), "candidates": candidates,
+         "candidate_hashes_unchanged": candidate_hashes_unchanged,
+         "asset_freeze": frozen_assets,
+@@ -908,6 +912,8 @@
+                                                ("GIT_CONFIG_NOSYSTEM", "GIT_CONFIG_GLOBAL", "LC_ALL", "LANG", "TZ", "PYTHONHASHSEED", "PYTHONIOENCODING")}},
+         "summary": summarize(results, candidates), "results": results,
+         "judgment_limits": [
++            "v2 correction: head_commit may be null in worktree mode; the field must still be present.",
++            "This dataset was disclosed after v1 and is now development-only, not a fresh held-out evaluation.",
+             "Deletion-anchor exact numeric conventions are unspecified; removed_at receives structural checks only.",
+             "Binary line-count values are unspecified; counts must be nonnegative integers and totals must agree.",
+             "Ordinary old_path may be null or the same path; renames require the exact old path.",

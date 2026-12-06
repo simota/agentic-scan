@@ -1,0 +1,41 @@
+{
+  "complete": true,
+  "freeze_verified": {
+    "manifest_sha256": "9653734c07a6d6b1bac081f93db580a80d52cf0b3e7e91529577256669864780",
+    "task_count": 16,
+    "repetitions": 3,
+    "seed": 20261207,
+    "trials_per_candidate": 48,
+    "total_trials": 96,
+    "selftests": 435,
+    "all_selftests_pass": true,
+    "timeout_seconds": 30,
+    "fifo_timeout_seconds": 2
+  },
+  "candidate_hashes_unchanged": true,
+  "candidate_artifacts": {
+    "X": {
+      "path": "/workspace/scratch/17834794a54a/contract-validation2/artifacts/X.py",
+      "sha256": "e08f372911e48382294582fd6e50cb9954b8874e7c99cc7154d649447ea98254"
+    },
+    "Y": {
+      "path": "/workspace/scratch/17834794a54a/contract-validation2/artifacts/Y.py",
+      "sha256": "5df1d42edb3234842e955826bcce9e74e3c7963dcb0889f9d30662946f171c3c"
+    }
+  },
+  "trial_count": 96,
+  "cli_calls": 210,
+  "randomized_order_matches_frozen": true,
+  "timeouts": 0,
+  "task_passes_total": 75,
+  "task_failures_total": 21,
+  "result_hashes": {
+    "records.json": "e77774c6848ff246a218e2d4bf4241c58bb51d7f1b52ae29d6f11c69e4e8e288",
+    "summary.json": "45de7ca6cb554d8236a364fc40bc2e5761c2d8d12cf90ac925f0b65085fb31e2",
+    "report.md": "3622bb92cf3437cacbd5fecd537f63016cfaf7969fc83fdd3b1b657c6bbb4723",
+    "report-ja.md": "326728514c6d24a4acf5c7b3b9090f9190a6d04273d6f791423eb2812829a529",
+    "audit-and-location-details.json": "281a1201e91d6a831ecf0679c9aabbc6e562ac2730539494ce047dc1077a89ba"
+  },
+  "candidate_source_was_not_inspected": true,
+  "scoring_changes_after_execution": false
+}

@@ -1,0 +1,28 @@
+{
+  "investigation_date_utc": "2026-12-05",
+  "independent_llm_evaluation_performed": false,
+  "model_response_observed": false,
+  "actual_token_usage_available": false,
+  "exact_model_input_available": false,
+  "blockers_observed": [
+    {
+      "id": "cli_authentication_unavailable",
+      "evidence": "codex login status: exit 1, Not logged in; no standard auth.json; OPENAI_API_KEY and CODEX_API_KEY absent"
+    },
+    {
+      "id": "filesystem_sandbox_startup_failed",
+      "evidence": "codex exec: thread/start failed before model response; failed to load AGENTS.md; fs sandbox helper: error building bubblewrap command: No such file or directory (os error 2)"
+    }
+  ],
+  "minimum_resume_requirements": [
+    "Authenticated fresh-session runtime supporting a fixed exact model and identical evaluation settings",
+    "Verified filesystem isolation that prevents reading other conditions, parent conversation files, and Git history",
+    "Per-run logs of actual input/output token usage and all model-visible prompt/tool file exposures"
+  ],
+  "settings_credentials_permissions_changed": false,
+  "evidence_files": [
+    "README.md",
+    "codex-smoke.json",
+    "prompt-input-summary.json"
+  ]
+}

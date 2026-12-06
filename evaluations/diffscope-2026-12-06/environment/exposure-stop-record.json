@@ -1,0 +1,37 @@
+{
+  "record_type": "independence_exposure_stop_record",
+  "agent": "/root/llm_eval_assets",
+  "status": "stopped_not_adopted",
+  "evaluations_executed": 0,
+  "cases_created_by_agent": 0,
+  "candidate_files_or_git_history_read": false,
+  "authorized_content_read": [
+    "/workspace/scratch/17834794a54a/agentic-scan/README.md",
+    "12 skill SKILL.md YAML frontmatters only"
+  ],
+  "incidental_path_listing": {
+    "tool": "functions.exec / rg --files",
+    "detail": "The path-only listing unintentionally included evaluations/diffscope-2026-12-06/environment/README.md. That file was not opened."
+  },
+  "exposure": {
+    "tool": "collaboration.list_agents",
+    "reason_for_call": "Check whether an independent review slot was available.",
+    "unexpected_content": "Completed inventory-agent final response was included in the result.",
+    "exposed_summary": [
+      "Implementation of scripts/sync_diffscope.py, tests/test_diffscope_distribution.py and root Makefile changes.",
+      "Shared diffscope distribution synchronization and check behavior, discovered skill directories, symlink and special-file protection, atomic replacement, and unchanged-file preservation.",
+      "Root test/check target ordering and the reported success of 15 distribution-related tests."
+    ]
+  },
+  "mitigation": [
+    "Immediately disclosed the incidental exposure to /root.",
+    "A fresh fork_turns=none child had already been started before the stop instruction arrived.",
+    "Interrupted that child immediately after /root ordered this assignment stopped.",
+    "No task, answer key, grader, fixture, manifest, candidate evaluation or LLM evaluation was created by this agent.",
+    "This assignment is not to be adopted; /root will reassign independent work."
+  ],
+  "child_agent": "/root/llm_eval_assets/blind_cases",
+  "child_file_status": "The child explicitly confirmed it created no files and has completed.",
+  "files_present_before_this_record": [],
+  "record_file": "/workspace/scratch/17834794a54a/llm-eval-assets/exposure-stop-record.json"
+}

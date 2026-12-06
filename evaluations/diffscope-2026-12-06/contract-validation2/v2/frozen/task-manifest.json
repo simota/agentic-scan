@@ -1,0 +1,84 @@
+{
+  "tasks": [
+    {
+      "id": "C01",
+      "title": "explicit divergent base and explicit head",
+      "objective": "Use the merge base, and do not accidentally compare the tip of the base branch."
+    },
+    {
+      "id": "C02",
+      "title": "origin/HEAD priority",
+      "objective": "Resolve symbolic origin/HEAD before main and master."
+    },
+    {
+      "id": "C03",
+      "title": "main priority",
+      "objective": "Resolve main before master when origin/HEAD does not exist."
+    },
+    {
+      "id": "C04",
+      "title": "master fallback",
+      "objective": "Resolve master when neither origin/HEAD nor main exists."
+    },
+    {
+      "id": "C05",
+      "title": "no implicit-base guess",
+      "objective": "Reject an absent default base with a reason; accept explicit HEAD for the same repository."
+    },
+    {
+      "id": "C06",
+      "title": "final worktree net state",
+      "objective": "Combine staged and unstaged edits, cancel reverted changes, and include untracked files without directory exclusions."
+    },
+    {
+      "id": "C07",
+      "title": "branch and worktree changes",
+      "objective": "Include committed branch changes and final uncommitted state relative to the base merge point."
+    },
+    {
+      "id": "C08",
+      "title": "nested input and committed pathspec",
+      "objective": "Accept an internal directory and preserve top/glob/exclude pathspec behavior with root-relative output."
+    },
+    {
+      "id": "C09",
+      "title": "untracked pathspec",
+      "objective": "Apply Git pathspecs consistently to tracked and untracked final files."
+    },
+    {
+      "id": "C10",
+      "title": "rename and unusual filenames",
+      "objective": "Preserve rename identity and filenames with spaces, tabs, newlines, non-ASCII, colons, and leading dashes."
+    },
+    {
+      "id": "C11",
+      "title": "binary modes symlinks and types",
+      "objective": "Report binary, executable-only, symlink, typechange, and empty-file changes using their Git representations."
+    },
+    {
+      "id": "C12",
+      "title": "zero-context additions and removals",
+      "objective": "Return exact new-side ranges, deletion-only new-side anchors, line totals, and no-newline changes."
+    },
+    {
+      "id": "C13",
+      "title": "repository helper safety",
+      "objective": "Never execute configured external diff/textconv/fsmonitor commands; safely refuse with a reason if needed."
+    },
+    {
+      "id": "C14",
+      "title": "untracked FIFO termination",
+      "objective": "Do not block on an untrackable FIFO; either safely omit it as Git does or refuse with a reason within two seconds."
+    },
+    {
+      "id": "C15",
+      "title": "locate ranges and literal colon paths",
+      "objective": "Use default near zero, explicit tolerance, exact known-path precedence, file, and outside classifications."
+    },
+    {
+      "id": "C16",
+      "title": "locate deleted files and removal anchors",
+      "objective": "Classify deleted files and apply the documented asymmetric removed_at tolerance."
+    }
+  ]
+}

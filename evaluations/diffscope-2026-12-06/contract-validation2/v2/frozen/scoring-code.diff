@@ -1,0 +1,12 @@
+--- v1/frozen/fixtures.py
++++ v2/frozen/fixtures.py
+@@ -216,7 +216,8 @@
+         if worktree:
+             args += ["--worktree"]
+         if paths:
+-            args += ["--path", *paths]
++            for pathspec in paths:
++                args += ["--path", pathspec]
+         args += ["--out", str(out)]
+         expected = None if error else expected_scope(repo, expected_base or base or "HEAD", head or "HEAD", worktree, paths)
+         operations.append({"kind": "error" if error else "scope", "args": args, "out": str(out),

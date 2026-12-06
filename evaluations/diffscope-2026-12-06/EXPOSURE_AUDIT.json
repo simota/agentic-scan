@@ -1,0 +1,139 @@
+{
+  "audit_scope": "evaluation executors, not manager/inventory tool reads",
+  "valid_evaluation_model_sessions": 0,
+  "do_not_infer": [
+    "not opened does not imply not injected",
+    "not observed does not imply not useful",
+    "file bytes are not model tokens"
+  ],
+  "startup_smoke": {
+    "model_response_observed": false,
+    "exact_model_input_available": false,
+    "parent_shared_skill_metadata_discovery_observed": true,
+    "body_injection_to_model": "unobservable: startup failed before input capture"
+  },
+  "metrics": {
+    "actual_visible_text_bytes": null,
+    "input_tokens": null,
+    "duplicate_read_bytes": null,
+    "retrieval_count": null,
+    "llm_wall_time": null
+  },
+  "skills": [
+    {
+      "name": "architecture-scan",
+      "metadata_list_presented": "not_executed",
+      "automatic_body_injection": "not_executed",
+      "explicit_model_visible_read": "not_executed",
+      "search_excerpt_exposure": "not_executed",
+      "available_but_not_observed": "no_valid_evaluation_session",
+      "reading_status": "unmeasured"
+    },
+    {
+      "name": "bug-scan",
+      "metadata_list_presented": "not_executed",
+      "automatic_body_injection": "not_executed",
+      "explicit_model_visible_read": "not_executed",
+      "search_excerpt_exposure": "not_executed",
+      "available_but_not_observed": "no_valid_evaluation_session",
+      "reading_status": "unmeasured"
+    },
+    {
+      "name": "data-integrity-scan",
+      "metadata_list_presented": "not_executed",
+      "automatic_body_injection": "not_executed",
+      "explicit_model_visible_read": "not_executed",
+      "search_excerpt_exposure": "not_executed",
+      "available_but_not_observed": "no_valid_evaluation_session",
+      "reading_status": "unmeasured"
+    },
+    {
+      "name": "infra-security-scan",
+      "metadata_list_presented": "not_executed",
+      "automatic_body_injection": "not_executed",
+      "explicit_model_visible_read": "not_executed",
+      "search_excerpt_exposure": "not_executed",
+      "available_but_not_observed": "no_valid_evaluation_session",
+      "reading_status": "unmeasured"
+    },
+    {
+      "name": "logic-scan",
+      "metadata_list_presented": "not_executed",
+      "automatic_body_injection": "not_executed",
+      "explicit_model_visible_read": "not_executed",
+      "search_excerpt_exposure": "not_executed",
+      "available_but_not_observed": "no_valid_evaluation_session",
+      "reading_status": "unmeasured"
+    },
+    {
+      "name": "performance-scan",
+      "metadata_list_presented": "not_executed",
+      "automatic_body_injection": "not_executed",
+      "explicit_model_visible_read": "not_executed",
+      "search_excerpt_exposure": "not_executed",
+      "available_but_not_observed": "no_valid_evaluation_session",
+      "reading_status": "unmeasured"
+    },
+    {
+      "name": "privacy-scan",
+      "metadata_list_presented": "not_executed",
+      "automatic_body_injection": "not_executed",
+      "explicit_model_visible_read": "not_executed",
+      "search_excerpt_exposure": "not_executed",
+      "available_but_not_observed": "no_valid_evaluation_session",
+      "reading_status": "unmeasured"
+    },
+    {
+      "name": "prompt-scan",
+      "metadata_list_presented": "not_executed",
+      "automatic_body_injection": "not_executed",
+      "explicit_model_visible_read": "not_executed",
+      "search_excerpt_exposure": "not_executed",
+      "available_but_not_observed": "no_valid_evaluation_session",
+      "reading_status": "unmeasured"
+    },
+    {
+      "name": "prune-scan",
+      "metadata_list_presented": "not_executed",
+      "automatic_body_injection": "not_executed",
+      "explicit_model_visible_read": "not_executed",
+      "search_excerpt_exposure": "not_executed",
+      "available_but_not_observed": "no_valid_evaluation_session",
+      "reading_status": "unmeasured"
+    },
+    {
+      "name": "security-scan",
+      "metadata_list_presented": "not_executed",
+      "automatic_body_injection": "not_executed",
+      "explicit_model_visible_read": "not_executed",
+      "search_excerpt_exposure": "not_executed",
+      "available_but_not_observed": "no_valid_evaluation_session",
+      "reading_status": "unmeasured"
+    },
+    {
+      "name": "test-gap-scan",
+      "metadata_list_presented": "not_executed",
+      "automatic_body_injection": "not_executed",
+      "explicit_model_visible_read": "not_executed",
+      "search_excerpt_exposure": "not_executed",
+      "available_but_not_observed": "no_valid_evaluation_session",
+      "reading_status": "unmeasured"
+    },
+    {
+      "name": "ux-scan",
+      "metadata_list_presented": "not_executed",
+      "automatic_body_injection": "not_executed",
+      "explicit_model_visible_read": "not_executed",
+      "search_excerpt_exposure": "not_executed",
+      "available_but_not_observed": "no_valid_evaluation_session",
+      "reading_status": "unmeasured"
+    }
+  ],
+  "filesystem_route_check": "24 CLI routes read SKILL/reference and compare payload hashes; this is not model exposure",
+  "sources": [
+    "environment/status.json",
+    "environment/codex-smoke.json",
+    "environment/prompt-input-summary.json",
+    "results/installation-candidate2/results.json"
+  ]
+}

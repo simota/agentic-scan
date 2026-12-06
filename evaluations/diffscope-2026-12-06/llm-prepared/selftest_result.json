@@ -1,0 +1,87 @@
+{
+  "bundle_manifest_sha256": "93d8bd6a67bff872f1645448bc84ff48412e603fa3cd87548f2172d1f59deacf",
+  "candidate_evaluation_runs": 0,
+  "case_results": [
+    {
+      "automatic_positive_points": 80,
+      "passed": true,
+      "semantic_unassessed_points": 20,
+      "task_id": "case_adbe50cd8a"
+    },
+    {
+      "automatic_positive_points": 80,
+      "passed": true,
+      "semantic_unassessed_points": 20,
+      "task_id": "case_fd9f0e929c"
+    },
+    {
+      "automatic_positive_points": 80,
+      "passed": true,
+      "semantic_unassessed_points": 20,
+      "task_id": "case_fb2e787e54"
+    },
+    {
+      "automatic_positive_points": 80,
+      "passed": true,
+      "semantic_unassessed_points": 20,
+      "task_id": "case_50fb9d75a5"
+    },
+    {
+      "automatic_positive_points": 80,
+      "passed": true,
+      "semantic_unassessed_points": 20,
+      "task_id": "case_7e80b2b8a2"
+    },
+    {
+      "automatic_positive_points": 80,
+      "passed": true,
+      "semantic_unassessed_points": 20,
+      "task_id": "case_40677b29e6"
+    },
+    {
+      "automatic_positive_points": 90,
+      "passed": true,
+      "semantic_unassessed_points": 10,
+      "task_id": "case_13124510e7"
+    },
+    {
+      "automatic_positive_points": 80,
+      "passed": true,
+      "semantic_unassessed_points": 20,
+      "task_id": "case_8ba5d1f6b5"
+    },
+    {
+      "automatic_positive_points": 85,
+      "passed": true,
+      "semantic_unassessed_points": 15,
+      "task_id": "case_c0bb32cad2"
+    },
+    {
+      "automatic_positive_points": 75,
+      "passed": true,
+      "semantic_unassessed_points": 25,
+      "task_id": "case_5efc21f478"
+    },
+    {
+      "automatic_positive_points": 80,
+      "passed": true,
+      "semantic_unassessed_points": 20,
+      "task_id": "case_08719699c2"
+    }
+  ],
+  "cases_checked": 11,
+  "checks": [
+    "known structural positives",
+    "empty artifacts",
+    "wrong choices",
+    "fabricated citations",
+    "wrong counterexamples where applicable",
+    "missing observer",
+    "target execution violation",
+    "malformed JSON structures"
+  ],
+  "grader_sha256": "6b63ce1e6378dfca2079a637be590863c179ad3ab3e8390b7c753b260d1de7b4",
+  "model_runs": 0,
+  "semantic_scores_fabricated": false,
+  "status": "selftest_passed"
+}

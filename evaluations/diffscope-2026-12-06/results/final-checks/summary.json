@@ -1,0 +1,12 @@
+{
+  "suites": 13,
+  "successful_suites": 11,
+  "unittest_count": 5506,
+  "failed_suites": [
+    "architecture-scan",
+    "privacy-scan"
+  ],
+  "timeouts": 0,
+  "skipped": 63,
+  "failures": 2
+}

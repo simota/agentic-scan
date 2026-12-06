@@ -1,0 +1,8 @@
+{
+  "source_sha256": "bf2c2860ef50fe95bbcf8929c42008724b43cc1661e18a02a83ebe8e63d834e3",
+  "git_diff_name_status": "D\tvendor\n",
+  "git_untracked": "vendor/library.txt\n",
+  "scope_exit": 0,
+  "scope_stderr": "",
+  "scope_files": []
+}

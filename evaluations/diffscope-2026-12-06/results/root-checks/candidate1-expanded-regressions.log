@@ -1,0 +1,82 @@
+test_active_worktree_clean_filter_is_blocked_before_execution (test_diffscope_contract.ScopeContract.test_active_worktree_clean_filter_is_blocked_before_execution) ... ok
+test_bare_repository_still_supports_committed_diff (test_diffscope_contract.ScopeContract.test_bare_repository_still_supports_committed_diff) ... ok
+test_binary_diff_has_no_fabricated_line_ranges (test_diffscope_contract.ScopeContract.test_binary_diff_has_no_fabricated_line_ranges) ... ok
+test_broken_symlink_is_still_one_line_of_link_metadata (test_diffscope_contract.ScopeContract.test_broken_symlink_is_still_one_line_of_link_metadata) ... ok
+test_colon_digits_in_a_real_filename_are_not_a_line_range (test_diffscope_contract.ScopeContract.test_colon_digits_in_a_real_filename_are_not_a_line_range) ... ok
+test_committed_diff_does_not_need_clean_filter_execution (test_diffscope_contract.ScopeContract.test_committed_diff_does_not_need_clean_filter_execution) ... ok
+test_control_characters_in_content_are_not_patch_headers (test_diffscope_contract.ScopeContract.test_control_characters_in_content_are_not_patch_headers) ... ok
+test_display_configuration_does_not_change_scope (test_diffscope_contract.ScopeContract.test_display_configuration_does_not_change_scope) ... ok
+test_explicit_pathspec_is_still_a_pattern (test_diffscope_contract.ScopeContract.test_explicit_pathspec_is_still_a_pattern) ... ok
+test_failed_rerun_preserves_previous_output_and_returns_error (test_diffscope_contract.ScopeContract.test_failed_rerun_preserves_previous_output_and_returns_error) ... ok
+test_generated_legal_names_round_trip_and_keep_their_own_lines (test_diffscope_contract.ScopeContract.test_generated_legal_names_round_trip_and_keep_their_own_lines) ... FAIL
+test_inter_hunk_context_does_not_turn_context_into_changes (test_diffscope_contract.ScopeContract.test_inter_hunk_context_does_not_turn_context_into_changes) ... ok
+test_literal_filename_does_not_select_neighbour (test_diffscope_contract.ScopeContract.test_literal_filename_does_not_select_neighbour) ... ok
+test_malformed_locate_input_is_a_controlled_error (test_diffscope_contract.ScopeContract.test_malformed_locate_input_is_a_controlled_error) ... ok
+test_mode_only_change_has_no_changed_lines (test_diffscope_contract.ScopeContract.test_mode_only_change_has_no_changed_lines) ... ok
+test_negative_near_is_refused (test_diffscope_contract.ScopeContract.test_negative_near_is_refused) ... ok
+test_non_utf8_path_round_trips_without_replacement (test_diffscope_contract.ScopeContract.test_non_utf8_path_round_trips_without_replacement) ... ok
+test_output_inside_audited_repository_is_refused_without_mutation (test_diffscope_contract.ScopeContract.test_output_inside_audited_repository_is_refused_without_mutation) ... ok
+test_output_symlink_is_refused_without_mutating_referent (test_diffscope_contract.ScopeContract.test_output_symlink_is_refused_without_mutating_referent) ... ok
+test_rename_with_quoted_names_has_only_its_own_hunks (test_diffscope_contract.ScopeContract.test_rename_with_quoted_names_has_only_its_own_hunks) ... ok
+test_rewritten_source_and_new_copy_have_separate_hunks (test_diffscope_contract.ScopeContract.test_rewritten_source_and_new_copy_have_separate_hunks) ... ok
+test_staged_deletion_then_recreation_compares_final_contents (test_diffscope_contract.ScopeContract.test_staged_deletion_then_recreation_compares_final_contents) ... FAIL
+test_subdirectory_input_uses_repository_root_for_all_paths (test_diffscope_contract.ScopeContract.test_subdirectory_input_uses_repository_root_for_all_paths) ... ok
+test_submodule_dirty_check_cannot_execute_its_clean_filter (test_diffscope_contract.ScopeContract.test_submodule_dirty_check_cannot_execute_its_clean_filter) ... ok
+test_textconv_and_external_diff_do_not_execute_or_hide_code (test_diffscope_contract.ScopeContract.test_textconv_and_external_diff_do_not_execute_or_hide_code) ... ok
+test_typechange_retains_new_and_removed_line_counts (test_diffscope_contract.ScopeContract.test_typechange_retains_new_and_removed_line_counts) ... ok
+test_untracked_symlink_to_fifo_finishes_without_opening_it (test_diffscope_contract.ScopeContract.test_untracked_symlink_to_fifo_finishes_without_opening_it) ... ok
+test_untracked_symlink_uses_link_not_referent (test_diffscope_contract.ScopeContract.test_untracked_symlink_uses_link_not_referent) ... ok
+test_unused_filter_configuration_does_not_block_worktree (test_diffscope_contract.ScopeContract.test_unused_filter_configuration_does_not_block_worktree) ... ok
+test_worktree_scope_does_not_refresh_copied_repository_index (test_diffscope_contract.ScopeContract.test_worktree_scope_does_not_refresh_copied_repository_index) ... FAIL
+
+======================================================================
+FAIL: test_generated_legal_names_round_trip_and_keep_their_own_lines (test_diffscope_contract.ScopeContract.test_generated_legal_names_round_trip_and_keep_their_own_lines)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/17834794a54a/agentic-scan/tests/test_diffscope_contract.py", line 99, in test_generated_legal_names_round_trip_and_keep_their_own_lines
+    self.assertEqual(self.locate(*locations, extra=("--near", "0")), locations)
+AssertionError: {'a\t[82 chars]4': 'outside', 'x.py:5': 'changed', 'a space.p[149 chars]ged'} != {'a\t[82 chars]4': 'changed', 'x.py:5': 'changed', 'a space.p[149 chars]ged'}
+  {':(audit)file.py:8': 'changed',
+   '[xy].py:7': 'changed',
+   'a\ttab.py:1': 'changed',
+-  'a\nline.py:4': 'outside',
+?                   ^^^^^ -
+
++  'a\nline.py:4': 'changed',
+?                   ^^^^^^
+
+   'a space.py:6': 'changed',
+   'a"quote.py:9': 'changed',
+   'a\\slash.py:10': 'changed',
+   'star*.py:2': 'changed',
+   'star1.py:11': 'changed',
+   'x.py:5': 'changed',
+   '日本語.py:3': 'changed'}
+
+======================================================================
+FAIL: test_staged_deletion_then_recreation_compares_final_contents (test_diffscope_contract.ScopeContract.test_staged_deletion_then_recreation_compares_final_contents)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/17834794a54a/agentic-scan/tests/test_diffscope_contract.py", line 112, in test_staged_deletion_then_recreation_compares_final_contents
+    self.assertEqual(set(files), {"changed.txt", "longer.txt"})
+AssertionError: Items in the first set but not the second:
+'restored.txt'
+
+======================================================================
+FAIL: test_worktree_scope_does_not_refresh_copied_repository_index (test_diffscope_contract.ScopeContract.test_worktree_scope_does_not_refresh_copied_repository_index)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/17834794a54a/agentic-scan/tests/test_diffscope_contract.py", line 135, in test_worktree_scope_does_not_refresh_copied_repository_index
+    self.assertEqual((index.read_bytes(), index.stat().st_mtime_ns,
+AssertionError: Tuples differ: (b'DI[273 chars]xea\n\xe1\x80\xc3k\x149\xea\nT\xec\xc0\x00\x00[366 chars]3157) != (b'DI[273 chars]xea\nT\xec\xc0k\x149\xea\nT\xec\xc0\x00\x00\xf[345 chars]7390)
+
+First differing element 0:
+b'DIR[272 chars]xea\n\xe1\x80\xc3k\x149\xea\nT\xec\xc0\x00\x00[323 chars]xadq'
+b'DIR[272 chars]xea\nT\xec\xc0k\x149\xea\nT\xec\xc0\x00\x00\xf[302 chars]x1fv'
+
+Diff is 1150 characters long. Set self.maxDiff to None to see it.
+
+----------------------------------------------------------------------
+Ran 30 tests in 3.879s
+
+FAILED (failures=3)

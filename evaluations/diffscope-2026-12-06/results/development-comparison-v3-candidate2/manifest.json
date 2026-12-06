@@ -1,0 +1,43 @@
+{
+  "seed": 20261206,
+  "repeats": 3,
+  "order": [
+    [
+      "B",
+      3
+    ],
+    [
+      "A",
+      2
+    ],
+    [
+      "B",
+      1
+    ],
+    [
+      "A",
+      3
+    ],
+    [
+      "A",
+      1
+    ],
+    [
+      "B",
+      2
+    ]
+  ],
+  "wrapper_sha256": "7535a7a229f68791ce9bd81379bf6250440e2b686fc530b05ab4cfa1c8c14e6a",
+  "evaluator_sha256": "56949e6c3e57a74b94c63a6f7602e083e8e73efa614f4d42da1b7a4bae759263",
+  "expectations_sha256": "ec4670b64a5701c7784c9ba8d087d1ca0eaaf43176ec8b21af0020a2b53dafd1",
+  "scripts": {
+    "A": {
+      "path": "/workspace/scratch/17834794a54a/contract-validation2/artifacts/Y.py",
+      "sha256": "5df1d42edb3234842e955826bcce9e74e3c7963dcb0889f9d30662946f171c3c"
+    },
+    "B": {
+      "path": "/workspace/scratch/17834794a54a/contract-validation2/artifacts/X.py",
+      "sha256": "e08f372911e48382294582fd6e50cb9954b8874e7c99cc7154d649447ea98254"
+    }
+  }
+}

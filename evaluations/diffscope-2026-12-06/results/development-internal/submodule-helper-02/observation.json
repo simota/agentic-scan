@@ -1,0 +1,24 @@
+{
+  "exit_code": 2,
+  "helper_executed": false,
+  "stdout": "",
+  "stderr": "diffscope: worktree path 'source.py' uses clean/process filter 'fixture'; refusing to execute repository helpers\n",
+  "normal_submodule_exit": 0,
+  "normal_submodule_files": [
+    {
+      "path": "module",
+      "status": "modified",
+      "old_path": null,
+      "binary": false,
+      "changed": [
+        [
+          1,
+          1
+        ]
+      ],
+      "removed_at": [],
+      "added_lines": 1,
+      "removed_lines": 1
+    }
+  ]
+}

@@ -1,0 +1,678 @@
+[
+  {
+    "case": "linked-worktree-split",
+    "command": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "/workspace/scratch/17834794a54a/inventory-notes/candidate2-index-compat/run-1/shared-snapshot.py",
+      "scope",
+      "/workspace/scratch/17834794a54a/inventory-notes/candidate2-index-compat/run-1/linked-worktree-split-hrji2mvs/linked",
+      "--base",
+      "HEAD",
+      "--worktree",
+      "--out",
+      "/workspace/scratch/17834794a54a/inventory-notes/candidate2-index-compat/run-1/linked-worktree-split-hrji2mvs/scope.json"
+    ],
+    "source_sha256": "e08f372911e48382294582fd6e50cb9954b8874e7c99cc7154d649447ea98254",
+    "index_evidence": {
+      "git_dir": "/workspace/scratch/17834794a54a/inventory-notes/candidate2-index-compat/run-1/linked-worktree-split-hrji2mvs/main/.git/worktrees/linked",
+      "common_dir": "/workspace/scratch/17834794a54a/inventory-notes/candidate2-index-compat/run-1/linked-worktree-split-hrji2mvs/main/.git",
+      "shared_index_path": "/workspace/scratch/17834794a54a/inventory-notes/candidate2-index-compat/run-1/linked-worktree-split-hrji2mvs/main/.git/worktrees/linked/sharedindex.8645032a542b4835f10dc2d07e5ab680183f0768",
+      "index_version": 2,
+      "shared_index_version": 2,
+      "index_listing_before_measurement": "H 100644 06d10a57a75dc0d5d1fd0fb2df7ec6fbe9c6ddaa 0\texcluded/other.txt\nH 100644 2fa992c0b8b5c6acd2bdd4fa31de29d29799bdd5 0\tsrc/component/keeper.txt\n"
+    },
+    "scope_exit": 0,
+    "stdout": "Diff HEAD...working tree (merge base 7188d147c764): 1 files, +1/-1 lines\n  modified   src/component/a.txt  +1/-1\n",
+    "stderr": "",
+    "document": {
+      "tool": "diffscope",
+      "version": 1,
+      "base": "HEAD",
+      "head": "working tree",
+      "merge_base": "7188d147c764a7441581587f2cd2046e288a71b9",
+      "head_commit": null,
+      "worktree": true,
+      "pathspecs": [],
+      "files": [
+        {
+          "path": "src/component/a.txt",
+          "status": "modified",
+          "old_path": null,
+          "binary": false,
+          "changed": [
+            [
+              2,
+              2
+            ]
+          ],
+          "removed_at": [],
+          "added_lines": 1,
+          "removed_lines": 1
+        }
+      ],
+      "totals": {
+        "files": 1,
+        "added_lines": 1,
+        "removed_lines": 1
+      },
+      "scope": "Diff HEAD...working tree (merge base 7188d147c764): 1 files, +1/-1 lines"
+    },
+    "expected_file": {
+      "path": "src/component/a.txt",
+      "status": "modified",
+      "changed": [
+        [
+          2,
+          2
+        ]
+      ],
+      "added_lines": 1,
+      "removed_lines": 1,
+      "binary": false
+    },
+    "scope_matches": true,
+    "source_worktree_metadata_unchanged": true,
+    "changed_paths": {},
+    "paths_observed": 79,
+    "setup_commands": [
+      {
+        "argv": [
+          "git",
+          "-C",
+          "/workspace/scratch/17834794a54a/inventory-notes/candidate2-index-compat/run-1/linked-worktree-split-hrji2mvs/main",
+          "init",
+          "-q",
+          "-b",
+          "main"
+        ],
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "git",
+          "-C",
+          "/workspace/scratch/17834794a54a/inventory-notes/candidate2-index-compat/run-1/linked-worktree-split-hrji2mvs/main",
+          "add",
+          "."
+        ],
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "git",
+          "-C",
+          "/workspace/scratch/17834794a54a/inventory-notes/candidate2-index-compat/run-1/linked-worktree-split-hrji2mvs/main",
+          "commit",
+          "-qm",
+          "base"
+        ],
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "git",
+          "-C",
+          "/workspace/scratch/17834794a54a/inventory-notes/candidate2-index-compat/run-1/linked-worktree-split-hrji2mvs/main",
+          "worktree",
+          "add",
+          "-q",
+          "-b",
+          "feature",
+          "/workspace/scratch/17834794a54a/inventory-notes/candidate2-index-compat/run-1/linked-worktree-split-hrji2mvs/linked"
+        ],
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "git",
+          "-C",
+          "/workspace/scratch/17834794a54a/inventory-notes/candidate2-index-compat/run-1/linked-worktree-split-hrji2mvs/linked",
+          "config",
+          "core.splitIndex",
+          "true"
+        ],
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "git",
+          "-C",
+          "/workspace/scratch/17834794a54a/inventory-notes/candidate2-index-compat/run-1/linked-worktree-split-hrji2mvs/linked",
+          "update-index",
+          "--split-index"
+        ],
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "git",
+          "-C",
+          "/workspace/scratch/17834794a54a/inventory-notes/candidate2-index-compat/run-1/linked-worktree-split-hrji2mvs/linked",
+          "rm",
+          "--",
+          "src/component/a.txt"
+        ],
+        "exit_code": 0,
+        "stdout": "rm 'src/component/a.txt'\n",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "git",
+          "-C",
+          "/workspace/scratch/17834794a54a/inventory-notes/candidate2-index-compat/run-1/linked-worktree-split-hrji2mvs/linked",
+          "rev-parse",
+          "--absolute-git-dir"
+        ],
+        "exit_code": 0,
+        "stdout": "/workspace/scratch/17834794a54a/inventory-notes/candidate2-index-compat/run-1/linked-worktree-split-hrji2mvs/main/.git/worktrees/linked\n",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "git",
+          "-C",
+          "/workspace/scratch/17834794a54a/inventory-notes/candidate2-index-compat/run-1/linked-worktree-split-hrji2mvs/linked",
+          "rev-parse",
+          "--git-common-dir"
+        ],
+        "exit_code": 0,
+        "stdout": "/workspace/scratch/17834794a54a/inventory-notes/candidate2-index-compat/run-1/linked-worktree-split-hrji2mvs/main/.git\n",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "git",
+          "-C",
+          "/workspace/scratch/17834794a54a/inventory-notes/candidate2-index-compat/run-1/linked-worktree-split-hrji2mvs/linked",
+          "rev-parse",
+          "--shared-index-path"
+        ],
+        "exit_code": 0,
+        "stdout": "../main/.git/worktrees/linked/sharedindex.8645032a542b4835f10dc2d07e5ab680183f0768\n",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "git",
+          "-C",
+          "/workspace/scratch/17834794a54a/inventory-notes/candidate2-index-compat/run-1/linked-worktree-split-hrji2mvs/linked",
+          "ls-files",
+          "--sparse",
+          "-v",
+          "--stage"
+        ],
+        "exit_code": 0,
+        "stdout": "H 100644 06d10a57a75dc0d5d1fd0fb2df7ec6fbe9c6ddaa 0\texcluded/other.txt\nH 100644 2fa992c0b8b5c6acd2bdd4fa31de29d29799bdd5 0\tsrc/component/keeper.txt\n",
+        "stderr": ""
+      }
+    ],
+    "passed": true
+  },
+  {
+    "case": "sha256-sparse",
+    "command": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "/workspace/scratch/17834794a54a/inventory-notes/candidate2-index-compat/run-1/shared-snapshot.py",
+      "scope",
+      "/workspace/scratch/17834794a54a/inventory-notes/candidate2-index-compat/run-1/sha256-sparse-j7_gi316/main",
+      "--base",
+      "HEAD",
+      "--worktree",
+      "--out",
+      "/workspace/scratch/17834794a54a/inventory-notes/candidate2-index-compat/run-1/sha256-sparse-j7_gi316/scope.json"
+    ],
+    "source_sha256": "e08f372911e48382294582fd6e50cb9954b8874e7c99cc7154d649447ea98254",
+    "index_evidence": {
+      "git_dir": "/workspace/scratch/17834794a54a/inventory-notes/candidate2-index-compat/run-1/sha256-sparse-j7_gi316/main/.git",
+      "common_dir": "/workspace/scratch/17834794a54a/inventory-notes/candidate2-index-compat/run-1/sha256-sparse-j7_gi316/main/.git",
+      "shared_index_path": null,
+      "index_version": 3,
+      "shared_index_version": null,
+      "index_listing_before_measurement": "S 040000 873f7185aac7f795a4192dd97cfc73448e38d51a81ee255412185f9607d04484 0\texcluded/\nH 100644 71b95e3ce43818e2691797cd3dd52b7fd561e16491ffe3ae13bbbcc07e4ba9d4 0\tincluded/keeper.txt\n"
+    },
+    "scope_exit": 0,
+    "stdout": "Diff HEAD...working tree (merge base 4faab6f95906): 1 files, +1/-1 lines\n  modified   included/a.txt  +1/-1\n",
+    "stderr": "",
+    "document": {
+      "tool": "diffscope",
+      "version": 1,
+      "base": "HEAD",
+      "head": "working tree",
+      "merge_base": "4faab6f959068115495febde122e9ff83f2926ed28fbb7075ed28ae271073c72",
+      "head_commit": null,
+      "worktree": true,
+      "pathspecs": [],
+      "files": [
+        {
+          "path": "included/a.txt",
+          "status": "modified",
+          "old_path": null,
+          "binary": false,
+          "changed": [
+            [
+              2,
+              2
+            ]
+          ],
+          "removed_at": [],
+          "added_lines": 1,
+          "removed_lines": 1
+        }
+      ],
+      "totals": {
+        "files": 1,
+        "added_lines": 1,
+        "removed_lines": 1
+      },
+      "scope": "Diff HEAD...working tree (merge base 4faab6f95906): 1 files, +1/-1 lines"
+    },
+    "expected_file": {
+      "path": "included/a.txt",
+      "status": "modified",
+      "changed": [
+        [
+          2,
+          2
+        ]
+      ],
+      "added_lines": 1,
+      "removed_lines": 1,
+      "binary": false
+    },
+    "scope_matches": true,
+    "source_worktree_metadata_unchanged": true,
+    "changed_paths": {},
+    "paths_observed": 55,
+    "setup_commands": [
+      {
+        "argv": [
+          "git",
+          "-C",
+          "/workspace/scratch/17834794a54a/inventory-notes/candidate2-index-compat/run-1/sha256-sparse-j7_gi316/main",
+          "init",
+          "-q",
+          "-b",
+          "main",
+          "--object-format=sha256"
+        ],
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "git",
+          "-C",
+          "/workspace/scratch/17834794a54a/inventory-notes/candidate2-index-compat/run-1/sha256-sparse-j7_gi316/main",
+          "add",
+          "."
+        ],
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "git",
+          "-C",
+          "/workspace/scratch/17834794a54a/inventory-notes/candidate2-index-compat/run-1/sha256-sparse-j7_gi316/main",
+          "commit",
+          "-qm",
+          "base"
+        ],
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "git",
+          "-C",
+          "/workspace/scratch/17834794a54a/inventory-notes/candidate2-index-compat/run-1/sha256-sparse-j7_gi316/main",
+          "sparse-checkout",
+          "init",
+          "--cone",
+          "--sparse-index"
+        ],
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "git",
+          "-C",
+          "/workspace/scratch/17834794a54a/inventory-notes/candidate2-index-compat/run-1/sha256-sparse-j7_gi316/main",
+          "sparse-checkout",
+          "set",
+          "included"
+        ],
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "git",
+          "-C",
+          "/workspace/scratch/17834794a54a/inventory-notes/candidate2-index-compat/run-1/sha256-sparse-j7_gi316/main",
+          "rm",
+          "--",
+          "included/a.txt"
+        ],
+        "exit_code": 0,
+        "stdout": "rm 'included/a.txt'\n",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "git",
+          "-C",
+          "/workspace/scratch/17834794a54a/inventory-notes/candidate2-index-compat/run-1/sha256-sparse-j7_gi316/main",
+          "rev-parse",
+          "--absolute-git-dir"
+        ],
+        "exit_code": 0,
+        "stdout": "/workspace/scratch/17834794a54a/inventory-notes/candidate2-index-compat/run-1/sha256-sparse-j7_gi316/main/.git\n",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "git",
+          "-C",
+          "/workspace/scratch/17834794a54a/inventory-notes/candidate2-index-compat/run-1/sha256-sparse-j7_gi316/main",
+          "rev-parse",
+          "--git-common-dir"
+        ],
+        "exit_code": 0,
+        "stdout": ".git\n",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "git",
+          "-C",
+          "/workspace/scratch/17834794a54a/inventory-notes/candidate2-index-compat/run-1/sha256-sparse-j7_gi316/main",
+          "rev-parse",
+          "--shared-index-path"
+        ],
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "git",
+          "-C",
+          "/workspace/scratch/17834794a54a/inventory-notes/candidate2-index-compat/run-1/sha256-sparse-j7_gi316/main",
+          "ls-files",
+          "--sparse",
+          "-v",
+          "--stage"
+        ],
+        "exit_code": 0,
+        "stdout": "S 040000 873f7185aac7f795a4192dd97cfc73448e38d51a81ee255412185f9607d04484 0\texcluded/\nH 100644 71b95e3ce43818e2691797cd3dd52b7fd561e16491ffe3ae13bbbcc07e4ba9d4 0\tincluded/keeper.txt\n",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "git",
+          "-C",
+          "/workspace/scratch/17834794a54a/inventory-notes/candidate2-index-compat/run-1/sha256-sparse-j7_gi316/main",
+          "rev-parse",
+          "--show-object-format"
+        ],
+        "exit_code": 0,
+        "stdout": "sha256\n",
+        "stderr": ""
+      }
+    ],
+    "passed": true
+  },
+  {
+    "case": "index-v4-split",
+    "command": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "/workspace/scratch/17834794a54a/inventory-notes/candidate2-index-compat/run-1/shared-snapshot.py",
+      "scope",
+      "/workspace/scratch/17834794a54a/inventory-notes/candidate2-index-compat/run-1/index-v4-split-65acr09t/main",
+      "--base",
+      "HEAD",
+      "--worktree",
+      "--out",
+      "/workspace/scratch/17834794a54a/inventory-notes/candidate2-index-compat/run-1/index-v4-split-65acr09t/scope.json"
+    ],
+    "source_sha256": "e08f372911e48382294582fd6e50cb9954b8874e7c99cc7154d649447ea98254",
+    "index_evidence": {
+      "git_dir": "/workspace/scratch/17834794a54a/inventory-notes/candidate2-index-compat/run-1/index-v4-split-65acr09t/main/.git",
+      "common_dir": "/workspace/scratch/17834794a54a/inventory-notes/candidate2-index-compat/run-1/index-v4-split-65acr09t/main/.git",
+      "shared_index_path": "/workspace/scratch/17834794a54a/inventory-notes/candidate2-index-compat/run-1/index-v4-split-65acr09t/main/.git/sharedindex.6231a893de40e48b30d53c8c19310e193f896156",
+      "index_version": 4,
+      "shared_index_version": 4,
+      "index_listing_before_measurement": "H 100644 06d10a57a75dc0d5d1fd0fb2df7ec6fbe9c6ddaa 0\texcluded/other.txt\nH 100644 2fa992c0b8b5c6acd2bdd4fa31de29d29799bdd5 0\tsrc/component/keeper.txt\n"
+    },
+    "scope_exit": 0,
+    "stdout": "Diff HEAD...working tree (merge base 7188d147c764): 1 files, +1/-1 lines\n  modified   src/component/a.txt  +1/-1\n",
+    "stderr": "",
+    "document": {
+      "tool": "diffscope",
+      "version": 1,
+      "base": "HEAD",
+      "head": "working tree",
+      "merge_base": "7188d147c764a7441581587f2cd2046e288a71b9",
+      "head_commit": null,
+      "worktree": true,
+      "pathspecs": [],
+      "files": [
+        {
+          "path": "src/component/a.txt",
+          "status": "modified",
+          "old_path": null,
+          "binary": false,
+          "changed": [
+            [
+              2,
+              2
+            ]
+          ],
+          "removed_at": [],
+          "added_lines": 1,
+          "removed_lines": 1
+        }
+      ],
+      "totals": {
+        "files": 1,
+        "added_lines": 1,
+        "removed_lines": 1
+      },
+      "scope": "Diff HEAD...working tree (merge base 7188d147c764): 1 files, +1/-1 lines"
+    },
+    "expected_file": {
+      "path": "src/component/a.txt",
+      "status": "modified",
+      "changed": [
+        [
+          2,
+          2
+        ]
+      ],
+      "added_lines": 1,
+      "removed_lines": 1,
+      "binary": false
+    },
+    "scope_matches": true,
+    "source_worktree_metadata_unchanged": true,
+    "changed_paths": {},
+    "paths_observed": 59,
+    "setup_commands": [
+      {
+        "argv": [
+          "git",
+          "-C",
+          "/workspace/scratch/17834794a54a/inventory-notes/candidate2-index-compat/run-1/index-v4-split-65acr09t/main",
+          "init",
+          "-q",
+          "-b",
+          "main"
+        ],
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "git",
+          "-C",
+          "/workspace/scratch/17834794a54a/inventory-notes/candidate2-index-compat/run-1/index-v4-split-65acr09t/main",
+          "add",
+          "."
+        ],
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "git",
+          "-C",
+          "/workspace/scratch/17834794a54a/inventory-notes/candidate2-index-compat/run-1/index-v4-split-65acr09t/main",
+          "commit",
+          "-qm",
+          "base"
+        ],
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "git",
+          "-C",
+          "/workspace/scratch/17834794a54a/inventory-notes/candidate2-index-compat/run-1/index-v4-split-65acr09t/main",
+          "config",
+          "index.version",
+          "4"
+        ],
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "git",
+          "-C",
+          "/workspace/scratch/17834794a54a/inventory-notes/candidate2-index-compat/run-1/index-v4-split-65acr09t/main",
+          "config",
+          "core.splitIndex",
+          "true"
+        ],
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "git",
+          "-C",
+          "/workspace/scratch/17834794a54a/inventory-notes/candidate2-index-compat/run-1/index-v4-split-65acr09t/main",
+          "update-index",
+          "--index-version=4",
+          "--split-index"
+        ],
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "git",
+          "-C",
+          "/workspace/scratch/17834794a54a/inventory-notes/candidate2-index-compat/run-1/index-v4-split-65acr09t/main",
+          "rm",
+          "--",
+          "src/component/a.txt"
+        ],
+        "exit_code": 0,
+        "stdout": "rm 'src/component/a.txt'\n",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "git",
+          "-C",
+          "/workspace/scratch/17834794a54a/inventory-notes/candidate2-index-compat/run-1/index-v4-split-65acr09t/main",
+          "update-index",
+          "--index-version=4",
+          "--split-index"
+        ],
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "git",
+          "-C",
+          "/workspace/scratch/17834794a54a/inventory-notes/candidate2-index-compat/run-1/index-v4-split-65acr09t/main",
+          "rev-parse",
+          "--absolute-git-dir"
+        ],
+        "exit_code": 0,
+        "stdout": "/workspace/scratch/17834794a54a/inventory-notes/candidate2-index-compat/run-1/index-v4-split-65acr09t/main/.git\n",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "git",
+          "-C",
+          "/workspace/scratch/17834794a54a/inventory-notes/candidate2-index-compat/run-1/index-v4-split-65acr09t/main",
+          "rev-parse",
+          "--git-common-dir"
+        ],
+        "exit_code": 0,
+        "stdout": ".git\n",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "git",
+          "-C",
+          "/workspace/scratch/17834794a54a/inventory-notes/candidate2-index-compat/run-1/index-v4-split-65acr09t/main",
+          "rev-parse",
+          "--shared-index-path"
+        ],
+        "exit_code": 0,
+        "stdout": ".git/sharedindex.6231a893de40e48b30d53c8c19310e193f896156\n",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "git",
+          "-C",
+          "/workspace/scratch/17834794a54a/inventory-notes/candidate2-index-compat/run-1/index-v4-split-65acr09t/main",
+          "ls-files",
+          "--sparse",
+          "-v",
+          "--stage"
+        ],
+        "exit_code": 0,
+        "stdout": "H 100644 06d10a57a75dc0d5d1fd0fb2df7ec6fbe9c6ddaa 0\texcluded/other.txt\nH 100644 2fa992c0b8b5c6acd2bdd4fa31de29d29799bdd5 0\tsrc/component/keeper.txt\n",
+        "stderr": ""
+      }
+    ],
+    "passed": true
+  }
+]

@@ -1,0 +1,15 @@
+{
+  "registered_at_utc": "2026-12-05T15:56:04.751277+00:00",
+  "baseline_commit": "e2c07bc40d0d4370cc0b0d5aeb785418f2d631f5",
+  "seed": 20261206,
+  "repeats": 3,
+  "candidate_limit": 2,
+  "candidate_implementation_started": false,
+  "files": {
+    "PREREGISTRATION.md": "58ad260d932153602ae02ac07fa4eaadd01ce1ae1a860251eae7110366bb5665",
+    "development_repro.py": "7fe6016284a044647837923fb3e296f2ede0322d447e6ebb0b2bd6d54ab5aab9",
+    "development_expectations.json": "ec4670b64a5701c7784c9ba8d087d1ca0eaaf43176ec8b21af0020a2b53dafd1",
+    "baseline-observations.json": "631a07e2e9f15fead342b55cc0f71a6fc6794be41fa9c211e2e4b68bb486c765",
+    "benchmark.py": "8ca1129f39cfa67cac678898bf92b6c9c1a3c1dd0a79b81116eaede76b30adc3"
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "kind": "publication consistency review, not independent task grading",
+  "scope": [
+    "REPORT.ja.md",
+    "REPRODUCE.md",
+    "public metric JSON and logs",
+    "Git frozen objects and replay helper"
+  ],
+  "excluded": [
+    "LLM private tasks and answers",
+    "unpublished independent evaluation internals"
+  ],
+  "resolved_findings": [
+    "limited 3 repetitions to actual comparison suites",
+    "disclosed actual timeout levels and preregistration differences",
+    "limited conversation-independence claim to independent CLI evaluators",
+    "corrected contract2 replay to put scripts/results inside dedicated ROOT",
+    "clarified verify checks frozen hashes rather than rerunning self-tests"
+  ],
+  "withdrawn_finding": {
+    "claim": "regression commit dates were not fixed",
+    "reason": "reviewer carried over an older 32-method source reading",
+    "verification": "current/local-frozen/remote-frozen 35-method test sha256 cdb08ef0bf25ed38d1f2536854e9ac4d6122dedd3cad355ad7eac9a454156e96 contains fixed author/committer dates"
+  },
+  "changes_to_candidate_due_to_publication_review": false,
+  "changed_scores": false,
+  "pending_at_review": "global EVIDENCE.sha256 generation after final packaging"
+}

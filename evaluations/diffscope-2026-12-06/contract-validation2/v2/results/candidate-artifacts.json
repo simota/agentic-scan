@@ -1,0 +1,10 @@
+{
+  "X": {
+    "path": "/workspace/scratch/17834794a54a/contract-validation2/v2/artifacts/X.py",
+    "sha256": "e08f372911e48382294582fd6e50cb9954b8874e7c99cc7154d649447ea98254"
+  },
+  "Y": {
+    "path": "/workspace/scratch/17834794a54a/contract-validation2/v2/artifacts/Y.py",
+    "sha256": "5df1d42edb3234842e955826bcce9e74e3c7963dcb0889f9d30662946f171c3c"
+  }
+}

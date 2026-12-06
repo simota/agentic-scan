@@ -1,0 +1,59 @@
+{
+  "path": "index-probe-v1/raw-results.tar.gz",
+  "file_count": 10,
+  "sha256": "1e9a3eb7fb0c529ae1426f4a13167d80574359f697f4798674d1fbe167923425",
+  "bytes": 34707,
+  "roundtrip_verified": true,
+  "files": [
+    {
+      "path": "conclusions.json",
+      "sha256": "44d1983d6a9d7e5330bf4b18f34b2b665e4d70e6014360a729224b5fde2b1768",
+      "bytes": 12546
+    },
+    {
+      "path": "diff-refresh-controls.json",
+      "sha256": "36c79d2d54915097f3f4b33b8af087cd8038865ef9af5e3f9a05803660e2f9a7",
+      "bytes": 29319
+    },
+    {
+      "path": "execution.log",
+      "sha256": "d63e35f4a824211c49ea78f0a41df3b88f3b430131778c0dc5911a70334680f6",
+      "bytes": 156
+    },
+    {
+      "path": "followup_diff_refresh.py",
+      "sha256": "5ae8a8ea61880fc8b307d518e8f8425022b5a934dd46d68ba5af8f732b040dcc",
+      "bytes": 2508
+    },
+    {
+      "path": "index_probe.py",
+      "sha256": "33baccfc6064b9aaee154410e475a5e4bf50f6c79efa8016d8a7db2d91dc71dc",
+      "bytes": 14359
+    },
+    {
+      "path": "probe-freeze.json",
+      "sha256": "d765d03f9493b422d53f798da769d092ce61b21295bdb655ae5b93125b98f052",
+      "bytes": 446
+    },
+    {
+      "path": "report.json",
+      "sha256": "4861239d53d15946e0062d20b0815e7f89be3a30676ab9261617140ffc08af69",
+      "bytes": 342506
+    },
+    {
+      "path": "result-freeze.json",
+      "sha256": "892101222da7d6c47a4ff620f5bca5567129728c698f084e25b5d911591c3948",
+      "bytes": 20125
+    },
+    {
+      "path": "summary.json",
+      "sha256": "3f9b2c5b606cdaf58b211adf203934bcfd511deb545e93d7fd7345043965bc8e",
+      "bytes": 20067
+    },
+    {
+      "path": "verdict.ja.md",
+      "sha256": "73fe3e41b5a9612e6cb2c6cc1df4c9905b4bbf284172d45f59efc0c19b6aafb8",
+      "bytes": 4063
+    }
+  ]
+}

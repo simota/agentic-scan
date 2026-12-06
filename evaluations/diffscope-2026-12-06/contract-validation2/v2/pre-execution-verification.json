@@ -1,0 +1,42 @@
+{
+  "v1_freeze": {
+    "manifest_sha256": "9653734c07a6d6b1bac081f93db580a80d52cf0b3e7e91529577256669864780",
+    "task_count": 16,
+    "repetitions": 3,
+    "seed": 20261207,
+    "trials_per_candidate": 48,
+    "total_trials": 96,
+    "selftests": 435,
+    "all_selftests_pass": true,
+    "timeout_seconds": 30,
+    "fifo_timeout_seconds": 2
+  },
+  "v2_freeze": {
+    "manifest_sha256": "9e60e33fbf091115ac7fc71386109095cb340de75a72414dc74c82213afaa513",
+    "task_count": 16,
+    "repetitions": 3,
+    "seed": 20261207,
+    "trials_per_candidate": 48,
+    "total_trials": 96,
+    "selftests": 435,
+    "all_selftests_pass": true,
+    "timeout_seconds": 30,
+    "fifo_timeout_seconds": 2
+  },
+  "v1_original_result_hashes_unchanged": true,
+  "candidate_hashes_unchanged": {
+    "X": "e08f372911e48382294582fd6e50cb9954b8874e7c99cc7154d649447ea98254",
+    "Y": "5df1d42edb3234842e955826bcce9e74e3c7963dcb0889f9d30662946f171c3c"
+  },
+  "all_435_selftests_rerun_and_pass": true,
+  "selftest_check_multiset_identical": true,
+  "expected_observations_identical_for_all_tasks": true,
+  "run_order_byte_identical": true,
+  "task_manifest_byte_identical": true,
+  "grading_runner_byte_identical": true,
+  "scope_locate_requirements_and_environment_unchanged": true,
+  "only_scoring_input_change": "C08/C09 argv uses repeated --path flags",
+  "post_disclosure_evaluator_correction": true,
+  "new_unseen_set": false,
+  "scored_v2_candidates_executed_yet": false
+}

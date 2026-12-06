@@ -1,0 +1,18 @@
+$ git -C /workspace/scratch/17834794a54a/implementation-dev/submodule-helper-01/source init -q -b main
+[exit 0]
+$ git -C /workspace/scratch/17834794a54a/implementation-dev/submodule-helper-01/source add -A
+[exit 0]
+$ git -C /workspace/scratch/17834794a54a/implementation-dev/submodule-helper-01/source commit -q -m base
+[exit 0]
+$ git -C /workspace/scratch/17834794a54a/implementation-dev/submodule-helper-01/repo init -q -b main
+[exit 0]
+$ git -C /workspace/scratch/17834794a54a/implementation-dev/submodule-helper-01/repo -c protocol.file.allow=always submodule add -q /workspace/scratch/17834794a54a/implementation-dev/submodule-helper-01/source module
+[exit 0]
+$ git -C /workspace/scratch/17834794a54a/implementation-dev/submodule-helper-01/repo commit -q -m base
+[exit 0]
+$ git -C /workspace/scratch/17834794a54a/implementation-dev/submodule-helper-01/repo/module config filter.fixture.clean '/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 /workspace/scratch/17834794a54a/implementation-dev/submodule-helper-01/helper.py'
+[exit 0]
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 /workspace/scratch/17834794a54a/agentic-scan/shared/diffscope.py scope /workspace/scratch/17834794a54a/implementation-dev/submodule-helper-01/repo --base HEAD --worktree --out /workspace/scratch/17834794a54a/implementation-dev/submodule-helper-01/diff.json
+Diff HEAD...working tree (merge base 31d4e0ba197d): 1 files, +1/-1 lines
+  modified   module  +1/-1
+[exit 0]

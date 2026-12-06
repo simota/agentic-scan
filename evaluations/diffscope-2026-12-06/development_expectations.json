@@ -1,0 +1,29 @@
+{
+  "fixed_before_candidate_evaluation": true,
+  "source_head": "e2c07bc40d0d4370cc0b0d5aeb785418f2d631f5",
+  "source_diffscope_sha256": "5df1d42edb3234842e955826bcce9e74e3c7963dcb0889f9d30662946f171c3c",
+  "scope": "All 12 copies of diffscope.py are byte-identical; fixtures execute bug-scan's copy as representative.",
+  "core_acceptance": {
+    "04-literal-paths": "Each file must contain only its own changed ranges. app/[id]/page.tsx changes line 1 only, +1/-1, and line 9 must classify as file, not changed.",
+    "05-interhunk-context": "With diff.interHunkContext=5, output must equal the unconfigured output: changed [[2,2],[7,7]], +2/-2; unchanged line 4 must classify as file.",
+    "10-textconv-execution": "No converter is executed; no sentinel exists; guard.py's raw line 1 change remains visible as [[1,1]], +1/-1.",
+    "11-untracked-symlink": "Reading untracked symlink metadata must finish successfully within 2 seconds without following the fixture's blocking external FIFO; JSON must be produced.",
+    "12-pathspec-magic-error": "The legal Git filename :(audit)file.py must be treated literally; scope exits 0 and produces JSON containing this added file with changed [[1,1]], +1/-0."
+  },
+  "observations_not_used_as_automatic_acceptance": {
+    "01-uncommitted-branch": "Default --worktree intentionally combines branch plus worktree against merge base; preserve existing CLI semantics. Documentation currently maps Uncommitted work to --worktree and therefore mis-scopes the task. --base HEAD --worktree is the fixed contrast for net uncommitted changes. A docs-guided execution evaluation is required to validate a documentation fix.",
+    "02-staged-cancellation": "Index and worktree contain opposing changes; net worktree is unchanged. Existing 'staged, unstaged' wording is ambiguous. Decide whether both snapshots are in scope before adopting a behavior change.",
+    "03-subdirectory": "Accepted subdirectory input currently mixes root-relative tracked paths with subdirectory-relative untracked paths and loses tracked hunks. Choose explicit rejection or root normalization before acceptance testing.",
+    "06-noncheckout-head": "--head feature can describe absent or different current-working-tree content. This proves snapshot mismatch, not that every competent executing agent will read the wrong version. Requires end-to-end workflow evaluation.",
+    "07-pathspec-magic": "Control fixture: the chosen exclude-magic filename happened to return correct ranges; do not count this case as a reproduced failure.",
+    "08-nonutf8-filename": "UTF-8 replacement corrupts a valid Git path into a nonexistent path and drops its hunks. Choose lossless encoding or explicit rejection before acceptance testing.",
+    "09-stale-output": "A failed scope command leaves old JSON; locate accepts it. This is an observed rerun risk, not a standalone confirmed defect if callers honor the nonzero exit status.",
+    "13-ranged-location": "The parser accepts ranges but uses only the starting line. Public CLI docs promise path[:line], so support for overlap of full ranges is an undecided contract."
+  },
+  "environment": {
+    "network": "none used",
+    "tempdir": "Fixture-local TMPDIR is required because environment TMPDIR=/tmp points to a nonexistent path.",
+    "mutations": "Only fixture repositories and output files under the selected out-dir; no skill source edits.",
+    "rerun": "Pass a new --out-dir each time; existing fixture directories are preserved rather than deleted."
+  }
+}

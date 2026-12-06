@@ -1,0 +1,30 @@
+{
+  "wrapper_sha256": "7535a7a229f68791ce9bd81379bf6250440e2b686fc530b05ab4cfa1c8c14e6a",
+  "returncode": 1,
+  "child_exit_codes": [
+    7,
+    7,
+    7,
+    7,
+    7,
+    7
+  ],
+  "scores": [
+    100,
+    100,
+    100,
+    100,
+    100,
+    100
+  ],
+  "case_counts": [
+    13,
+    13,
+    13,
+    13,
+    13,
+    13
+  ],
+  "stdout": "{\"sequence\": 1, \"condition\": \"B\", \"repeat\": 3, \"exit_code\": 7, \"elapsed_seconds_including_fixtures\": 0.04059741200035205, \"score\": 100, \"core_criteria\": {\"a\": true, \"b\": true, \"c\": true, \"d\": true, \"e\": true}, \"case_count\": 13, \"case_errors\": [], \"command\": [\"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3\", \"/workspace/scratch/17834794a54a/inventory-wrapper-recheck-24qpn_g8/harness/development_repro.py\", \"--script\", \"/workspace/scratch/17834794a54a/inventory-wrapper-recheck-24qpn_g8/comparison/trial-01/scope.py\", \"--out-dir\", \"/workspace/scratch/17834794a54a/inventory-wrapper-recheck-24qpn_g8/comparison/trial-01/observations\", \"--assert-core\"]}\n{\"sequence\": 2, \"condition\": \"A\", \"repeat\": 2, \"exit_code\": 7, \"elapsed_seconds_including_fixtures\": 0.0364585179995629, \"score\": 100, \"core_criteria\": {\"a\": true, \"b\": true, \"c\": true, \"d\": true, \"e\": true}, \"case_count\": 13, \"case_errors\": [], \"command\": [\"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3\", \"/workspace/scratch/17834794a54a/inventory-wrapper-recheck-24qpn_g8/harness/development_repro.py\", \"--script\", \"/workspace/scratch/17834794a54a/inventory-wrapper-recheck-24qpn_g8/comparison/trial-02/scope.py\", \"--out-dir\", \"/workspace/scratch/17834794a54a/inventory-wrapper-recheck-24qpn_g8/comparison/trial-02/observations\", \"--assert-core\"]}\n{\"sequence\": 3, \"condition\": \"B\", \"repeat\": 1, \"exit_code\": 7, \"elapsed_seconds_including_fixtures\": 0.051155870999537, \"score\": 100, \"core_criteria\": {\"a\": true, \"b\": true, \"c\": true, \"d\": true, \"e\": true}, \"case_count\": 13, \"case_errors\": [], \"command\": [\"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3\", \"/workspace/scratch/17834794a54a/inventory-wrapper-recheck-24qpn_g8/harness/development_repro.py\", \"--script\", \"/workspace/scratch/17834794a54a/inventory-wrapper-recheck-24qpn_g8/comparison/trial-03/scope.py\", \"--out-dir\", \"/workspace/scratch/17834794a54a/inventory-wrapper-recheck-24qpn_g8/comparison/trial-03/observations\", \"--assert-core\"]}\n{\"sequence\": 4, \"condition\": \"A\", \"repeat\": 3, \"exit_code\": 7, \"elapsed_seconds_including_fixtures\": 0.048728557000686124, \"score\": 100, \"core_criteria\": {\"a\": true, \"b\": true, \"c\": true, \"d\": true, \"e\": true}, \"case_count\": 13, \"case_errors\": [], \"command\": [\"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3\", \"/workspace/scratch/17834794a54a/inventory-wrapper-recheck-24qpn_g8/harness/development_repro.py\", \"--script\", \"/workspace/scratch/17834794a54a/inventory-wrapper-recheck-24qpn_g8/comparison/trial-04/scope.py\", \"--out-dir\", \"/workspace/scratch/17834794a54a/inventory-wrapper-recheck-24qpn_g8/comparison/trial-04/observations\", \"--assert-core\"]}\n{\"sequence\": 5, \"condition\": \"A\", \"repeat\": 1, \"exit_code\": 7, \"elapsed_seconds_including_fixtures\": 0.08492627400028141, \"score\": 100, \"core_criteria\": {\"a\": true, \"b\": true, \"c\": true, \"d\": true, \"e\": true}, \"case_count\": 13, \"case_errors\": [], \"command\": [\"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3\", \"/workspace/scratch/17834794a54a/inventory-wrapper-recheck-24qpn_g8/harness/development_repro.py\", \"--script\", \"/workspace/scratch/17834794a54a/inventory-wrapper-recheck-24qpn_g8/comparison/trial-05/scope.py\", \"--out-dir\", \"/workspace/scratch/17834794a54a/inventory-wrapper-recheck-24qpn_g8/comparison/trial-05/observations\", \"--assert-core\"]}\n{\"sequence\": 6, \"condition\": \"B\", \"repeat\": 2, \"exit_code\": 7, \"elapsed_seconds_including_fixtures\": 0.04873157900055958, \"score\": 100, \"core_criteria\": {\"a\": true, \"b\": true, \"c\": true, \"d\": true, \"e\": true}, \"case_count\": 13, \"case_errors\": [], \"command\": [\"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3\", \"/workspace/scratch/17834794a54a/inventory-wrapper-recheck-24qpn_g8/harness/development_repro.py\", \"--script\", \"/workspace/scratch/17834794a54a/inventory-wrapper-recheck-24qpn_g8/comparison/trial-06/scope.py\", \"--out-dir\", \"/workspace/scratch/17834794a54a/inventory-wrapper-recheck-24qpn_g8/comparison/trial-06/observations\", \"--assert-core\"]}\n",
+  "stderr": ""
+}

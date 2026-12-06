@@ -1,0 +1,12 @@
+test_branch_diff_is_taken_from_the_merge_base (original_diffscope_tests.DiffScopeTests.test_branch_diff_is_taken_from_the_merge_base) ... ok
+test_default_base_is_main (original_diffscope_tests.DiffScopeTests.test_default_base_is_main) ... ok
+test_empty_diff_says_so (original_diffscope_tests.DiffScopeTests.test_empty_diff_says_so) ... ok
+test_errors_exit_2 (original_diffscope_tests.DiffScopeTests.test_errors_exit_2) ... ok
+test_locate_places_each_location (original_diffscope_tests.DiffScopeTests.test_locate_places_each_location) ... ok
+test_pathspec_limits_the_diff (original_diffscope_tests.DiffScopeTests.test_pathspec_limits_the_diff) ... ok
+test_worktree_includes_unstaged_and_untracked_changes (original_diffscope_tests.DiffScopeTests.test_worktree_includes_unstaged_and_untracked_changes) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 1.192s
+
+OK

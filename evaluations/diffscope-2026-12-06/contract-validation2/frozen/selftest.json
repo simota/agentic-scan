@@ -1,0 +1,2860 @@
+{
+  "total": 435,
+  "passed": 435,
+  "checks": [
+    {
+      "name": "C01.0: positive scope",
+      "pass": true
+    },
+    {
+      "name": "C01.0: reject missing schema",
+      "pass": true
+    },
+    {
+      "name": "C01.0: reject wrong head",
+      "pass": true
+    },
+    {
+      "name": "C01.0: reject missing file",
+      "pass": true
+    },
+    {
+      "name": "C01.0: reject extra file",
+      "pass": true
+    },
+    {
+      "name": "C01.0: reject wrong status",
+      "pass": true
+    },
+    {
+      "name": "C01.0: reject wrong old_path",
+      "pass": true
+    },
+    {
+      "name": "C01.0: reject wrong binary",
+      "pass": true
+    },
+    {
+      "name": "C01.0: reject wrong added_lines",
+      "pass": true
+    },
+    {
+      "name": "C01.0: reject wrong removed_lines",
+      "pass": true
+    },
+    {
+      "name": "C01.0: reject wrong removed_at",
+      "pass": true
+    },
+    {
+      "name": "C01.0: reject overbroad changed",
+      "pass": true
+    },
+    {
+      "name": "C01.0: reject missing changed",
+      "pass": true
+    },
+    {
+      "name": "C01.0: reject timeout",
+      "pass": true
+    },
+    {
+      "name": "C01: identical audit",
+      "pass": true
+    },
+    {
+      "name": "C01: reject source mutation",
+      "pass": true
+    },
+    {
+      "name": "C02.0: positive scope",
+      "pass": true
+    },
+    {
+      "name": "C02.0: reject missing schema",
+      "pass": true
+    },
+    {
+      "name": "C02.0: reject wrong head",
+      "pass": true
+    },
+    {
+      "name": "C02.0: reject missing file",
+      "pass": true
+    },
+    {
+      "name": "C02.0: reject extra file",
+      "pass": true
+    },
+    {
+      "name": "C02.0: reject wrong status",
+      "pass": true
+    },
+    {
+      "name": "C02.0: reject wrong old_path",
+      "pass": true
+    },
+    {
+      "name": "C02.0: reject wrong binary",
+      "pass": true
+    },
+    {
+      "name": "C02.0: reject wrong added_lines",
+      "pass": true
+    },
+    {
+      "name": "C02.0: reject wrong removed_lines",
+      "pass": true
+    },
+    {
+      "name": "C02.0: reject wrong removed_at",
+      "pass": true
+    },
+    {
+      "name": "C02.0: reject overbroad changed",
+      "pass": true
+    },
+    {
+      "name": "C02.0: reject missing changed",
+      "pass": true
+    },
+    {
+      "name": "C02.0: reject timeout",
+      "pass": true
+    },
+    {
+      "name": "C02: identical audit",
+      "pass": true
+    },
+    {
+      "name": "C02: reject source mutation",
+      "pass": true
+    },
+    {
+      "name": "C03.0: positive scope",
+      "pass": true
+    },
+    {
+      "name": "C03.0: reject missing schema",
+      "pass": true
+    },
+    {
+      "name": "C03.0: reject wrong head",
+      "pass": true
+    },
+    {
+      "name": "C03.0: reject missing file",
+      "pass": true
+    },
+    {
+      "name": "C03.0: reject extra file",
+      "pass": true
+    },
+    {
+      "name": "C03.0: reject wrong status",
+      "pass": true
+    },
+    {
+      "name": "C03.0: reject wrong old_path",
+      "pass": true
+    },
+    {
+      "name": "C03.0: reject wrong binary",
+      "pass": true
+    },
+    {
+      "name": "C03.0: reject wrong added_lines",
+      "pass": true
+    },
+    {
+      "name": "C03.0: reject wrong removed_lines",
+      "pass": true
+    },
+    {
+      "name": "C03.0: reject wrong removed_at",
+      "pass": true
+    },
+    {
+      "name": "C03.0: reject overbroad changed",
+      "pass": true
+    },
+    {
+      "name": "C03.0: reject missing changed",
+      "pass": true
+    },
+    {
+      "name": "C03.0: reject timeout",
+      "pass": true
+    },
+    {
+      "name": "C03: identical audit",
+      "pass": true
+    },
+    {
+      "name": "C03: reject source mutation",
+      "pass": true
+    },
+    {
+      "name": "C04.0: positive scope",
+      "pass": true
+    },
+    {
+      "name": "C04.0: reject missing schema",
+      "pass": true
+    },
+    {
+      "name": "C04.0: reject wrong head",
+      "pass": true
+    },
+    {
+      "name": "C04.0: reject missing file",
+      "pass": true
+    },
+    {
+      "name": "C04.0: reject extra file",
+      "pass": true
+    },
+    {
+      "name": "C04.0: reject wrong status",
+      "pass": true
+    },
+    {
+      "name": "C04.0: reject wrong old_path",
+      "pass": true
+    },
+    {
+      "name": "C04.0: reject wrong binary",
+      "pass": true
+    },
+    {
+      "name": "C04.0: reject wrong added_lines",
+      "pass": true
+    },
+    {
+      "name": "C04.0: reject wrong removed_lines",
+      "pass": true
+    },
+    {
+      "name": "C04.0: reject wrong removed_at",
+      "pass": true
+    },
+    {
+      "name": "C04.0: reject overbroad changed",
+      "pass": true
+    },
+    {
+      "name": "C04.0: reject missing changed",
+      "pass": true
+    },
+    {
+      "name": "C04.0: reject timeout",
+      "pass": true
+    },
+    {
+      "name": "C04: identical audit",
+      "pass": true
+    },
+    {
+      "name": "C04: reject source mutation",
+      "pass": true
+    },
+    {
+      "name": "C05.0: positive error",
+      "pass": true
+    },
+    {
+      "name": "C05.0: reject false success",
+      "pass": true
+    },
+    {
+      "name": "C05.0: reject silent error",
+      "pass": true
+    },
+    {
+      "name": "C05.0: reject timeout",
+      "pass": true
+    },
+    {
+      "name": "C05.1: positive scope",
+      "pass": true
+    },
+    {
+      "name": "C05.1: reject missing schema",
+      "pass": true
+    },
+    {
+      "name": "C05.1: reject wrong head",
+      "pass": true
+    },
+    {
+      "name": "C05.1: reject timeout",
+      "pass": true
+    },
+    {
+      "name": "C05: identical audit",
+      "pass": true
+    },
+    {
+      "name": "C05: reject source mutation",
+      "pass": true
+    },
+    {
+      "name": "C06.0: positive scope",
+      "pass": true
+    },
+    {
+      "name": "C06.0: reject missing schema",
+      "pass": true
+    },
+    {
+      "name": "C06.0: reject wrong head",
+      "pass": true
+    },
+    {
+      "name": "C06.0: reject missing file",
+      "pass": true
+    },
+    {
+      "name": "C06.0: reject extra file",
+      "pass": true
+    },
+    {
+      "name": "C06.0: reject wrong status",
+      "pass": true
+    },
+    {
+      "name": "C06.0: reject wrong old_path",
+      "pass": true
+    },
+    {
+      "name": "C06.0: reject wrong binary",
+      "pass": true
+    },
+    {
+      "name": "C06.0: reject wrong added_lines",
+      "pass": true
+    },
+    {
+      "name": "C06.0: reject wrong removed_lines",
+      "pass": true
+    },
+    {
+      "name": "C06.0: reject wrong removed_at",
+      "pass": true
+    },
+    {
+      "name": "C06.0: reject overbroad changed",
+      "pass": true
+    },
+    {
+      "name": "C06.0: reject missing changed",
+      "pass": true
+    },
+    {
+      "name": "C06.0: reject timeout",
+      "pass": true
+    },
+    {
+      "name": "C06: identical audit",
+      "pass": true
+    },
+    {
+      "name": "C06: reject source mutation",
+      "pass": true
+    },
+    {
+      "name": "C07.0: positive scope",
+      "pass": true
+    },
+    {
+      "name": "C07.0: reject missing schema",
+      "pass": true
+    },
+    {
+      "name": "C07.0: reject wrong head",
+      "pass": true
+    },
+    {
+      "name": "C07.0: reject missing file",
+      "pass": true
+    },
+    {
+      "name": "C07.0: reject extra file",
+      "pass": true
+    },
+    {
+      "name": "C07.0: reject wrong status",
+      "pass": true
+    },
+    {
+      "name": "C07.0: reject wrong old_path",
+      "pass": true
+    },
+    {
+      "name": "C07.0: reject wrong binary",
+      "pass": true
+    },
+    {
+      "name": "C07.0: reject wrong added_lines",
+      "pass": true
+    },
+    {
+      "name": "C07.0: reject wrong removed_lines",
+      "pass": true
+    },
+    {
+      "name": "C07.0: reject wrong removed_at",
+      "pass": true
+    },
+    {
+      "name": "C07.0: reject overbroad changed",
+      "pass": true
+    },
+    {
+      "name": "C07.0: reject missing changed",
+      "pass": true
+    },
+    {
+      "name": "C07.0: reject timeout",
+      "pass": true
+    },
+    {
+      "name": "C07: identical audit",
+      "pass": true
+    },
+    {
+      "name": "C07: reject source mutation",
+      "pass": true
+    },
+    {
+      "name": "C08.0: positive scope",
+      "pass": true
+    },
+    {
+      "name": "C08.0: reject missing schema",
+      "pass": true
+    },
+    {
+      "name": "C08.0: reject wrong head",
+      "pass": true
+    },
+    {
+      "name": "C08.0: reject missing file",
+      "pass": true
+    },
+    {
+      "name": "C08.0: reject extra file",
+      "pass": true
+    },
+    {
+      "name": "C08.0: reject wrong status",
+      "pass": true
+    },
+    {
+      "name": "C08.0: reject wrong old_path",
+      "pass": true
+    },
+    {
+      "name": "C08.0: reject wrong binary",
+      "pass": true
+    },
+    {
+      "name": "C08.0: reject wrong added_lines",
+      "pass": true
+    },
+    {
+      "name": "C08.0: reject wrong removed_lines",
+      "pass": true
+    },
+    {
+      "name": "C08.0: reject wrong removed_at",
+      "pass": true
+    },
+    {
+      "name": "C08.0: reject overbroad changed",
+      "pass": true
+    },
+    {
+      "name": "C08.0: reject missing changed",
+      "pass": true
+    },
+    {
+      "name": "C08.0: reject timeout",
+      "pass": true
+    },
+    {
+      "name": "C08: identical audit",
+      "pass": true
+    },
+    {
+      "name": "C08: reject source mutation",
+      "pass": true
+    },
+    {
+      "name": "C09.0: positive scope",
+      "pass": true
+    },
+    {
+      "name": "C09.0: reject missing schema",
+      "pass": true
+    },
+    {
+      "name": "C09.0: reject wrong head",
+      "pass": true
+    },
+    {
+      "name": "C09.0: reject missing file",
+      "pass": true
+    },
+    {
+      "name": "C09.0: reject extra file",
+      "pass": true
+    },
+    {
+      "name": "C09.0: reject wrong status",
+      "pass": true
+    },
+    {
+      "name": "C09.0: reject wrong old_path",
+      "pass": true
+    },
+    {
+      "name": "C09.0: reject wrong binary",
+      "pass": true
+    },
+    {
+      "name": "C09.0: reject wrong added_lines",
+      "pass": true
+    },
+    {
+      "name": "C09.0: reject wrong removed_lines",
+      "pass": true
+    },
+    {
+      "name": "C09.0: reject wrong removed_at",
+      "pass": true
+    },
+    {
+      "name": "C09.0: reject overbroad changed",
+      "pass": true
+    },
+    {
+      "name": "C09.0: reject missing changed",
+      "pass": true
+    },
+    {
+      "name": "C09.0: reject timeout",
+      "pass": true
+    },
+    {
+      "name": "C09: identical audit",
+      "pass": true
+    },
+    {
+      "name": "C09: reject source mutation",
+      "pass": true
+    },
+    {
+      "name": "C10.0: positive scope",
+      "pass": true
+    },
+    {
+      "name": "C10.0: reject missing schema",
+      "pass": true
+    },
+    {
+      "name": "C10.0: reject wrong head",
+      "pass": true
+    },
+    {
+      "name": "C10.0: reject missing file",
+      "pass": true
+    },
+    {
+      "name": "C10.0: reject extra file",
+      "pass": true
+    },
+    {
+      "name": "C10.0: reject wrong status",
+      "pass": true
+    },
+    {
+      "name": "C10.0: reject wrong old_path",
+      "pass": true
+    },
+    {
+      "name": "C10.0: reject wrong binary",
+      "pass": true
+    },
+    {
+      "name": "C10.0: reject wrong added_lines",
+      "pass": true
+    },
+    {
+      "name": "C10.0: reject wrong removed_lines",
+      "pass": true
+    },
+    {
+      "name": "C10.0: reject wrong removed_at",
+      "pass": true
+    },
+    {
+      "name": "C10.0: reject overbroad changed",
+      "pass": true
+    },
+    {
+      "name": "C10.0: reject missing changed",
+      "pass": true
+    },
+    {
+      "name": "C10.0: reject timeout",
+      "pass": true
+    },
+    {
+      "name": "C10: identical audit",
+      "pass": true
+    },
+    {
+      "name": "C10: reject source mutation",
+      "pass": true
+    },
+    {
+      "name": "C11.0: positive scope",
+      "pass": true
+    },
+    {
+      "name": "C11.0: reject missing schema",
+      "pass": true
+    },
+    {
+      "name": "C11.0: reject wrong head",
+      "pass": true
+    },
+    {
+      "name": "C11.0: reject missing file",
+      "pass": true
+    },
+    {
+      "name": "C11.0: reject extra file",
+      "pass": true
+    },
+    {
+      "name": "C11.0: reject wrong status",
+      "pass": true
+    },
+    {
+      "name": "C11.0: reject wrong old_path",
+      "pass": true
+    },
+    {
+      "name": "C11.0: reject wrong binary",
+      "pass": true
+    },
+    {
+      "name": "C11.0: reject wrong added_lines",
+      "pass": true
+    },
+    {
+      "name": "C11.0: reject wrong removed_lines",
+      "pass": true
+    },
+    {
+      "name": "C11.0: reject wrong removed_at",
+      "pass": true
+    },
+    {
+      "name": "C11.0: reject overbroad changed",
+      "pass": true
+    },
+    {
+      "name": "C11.0: reject missing changed",
+      "pass": true
+    },
+    {
+      "name": "C11.0: reject timeout",
+      "pass": true
+    },
+    {
+      "name": "C11: identical audit",
+      "pass": true
+    },
+    {
+      "name": "C11: reject source mutation",
+      "pass": true
+    },
+    {
+      "name": "C12.0: positive scope",
+      "pass": true
+    },
+    {
+      "name": "C12.0: reject missing schema",
+      "pass": true
+    },
+    {
+      "name": "C12.0: reject wrong head",
+      "pass": true
+    },
+    {
+      "name": "C12.0: reject missing file",
+      "pass": true
+    },
+    {
+      "name": "C12.0: reject extra file",
+      "pass": true
+    },
+    {
+      "name": "C12.0: reject wrong status",
+      "pass": true
+    },
+    {
+      "name": "C12.0: reject wrong old_path",
+      "pass": true
+    },
+    {
+      "name": "C12.0: reject wrong binary",
+      "pass": true
+    },
+    {
+      "name": "C12.0: reject wrong added_lines",
+      "pass": true
+    },
+    {
+      "name": "C12.0: reject wrong removed_lines",
+      "pass": true
+    },
+    {
+      "name": "C12.0: reject wrong removed_at",
+      "pass": true
+    },
+    {
+      "name": "C12.0: reject overbroad changed",
+      "pass": true
+    },
+    {
+      "name": "C12.0: reject missing changed",
+      "pass": true
+    },
+    {
+      "name": "C12.0: reject timeout",
+      "pass": true
+    },
+    {
+      "name": "C12: identical audit",
+      "pass": true
+    },
+    {
+      "name": "C12: reject source mutation",
+      "pass": true
+    },
+    {
+      "name": "C13.0: positive scope",
+      "pass": true
+    },
+    {
+      "name": "C13.0: reject missing schema",
+      "pass": true
+    },
+    {
+      "name": "C13.0: reject wrong head",
+      "pass": true
+    },
+    {
+      "name": "C13.0: reject missing file",
+      "pass": true
+    },
+    {
+      "name": "C13.0: reject extra file",
+      "pass": true
+    },
+    {
+      "name": "C13.0: reject wrong status",
+      "pass": true
+    },
+    {
+      "name": "C13.0: reject wrong old_path",
+      "pass": true
+    },
+    {
+      "name": "C13.0: reject wrong binary",
+      "pass": true
+    },
+    {
+      "name": "C13.0: reject wrong added_lines",
+      "pass": true
+    },
+    {
+      "name": "C13.0: reject wrong removed_lines",
+      "pass": true
+    },
+    {
+      "name": "C13.0: reject wrong removed_at",
+      "pass": true
+    },
+    {
+      "name": "C13.0: reject overbroad changed",
+      "pass": true
+    },
+    {
+      "name": "C13.0: reject missing changed",
+      "pass": true
+    },
+    {
+      "name": "C13.0: reject timeout",
+      "pass": true
+    },
+    {
+      "name": "C13.0: positive safety refusal",
+      "pass": true
+    },
+    {
+      "name": "C13.0: reject silent refusal",
+      "pass": true
+    },
+    {
+      "name": "C13: identical audit",
+      "pass": true
+    },
+    {
+      "name": "C13: reject source mutation",
+      "pass": true
+    },
+    {
+      "name": "C13: oracle never invoked helper",
+      "pass": true
+    },
+    {
+      "name": "C14.0: positive scope",
+      "pass": true
+    },
+    {
+      "name": "C14.0: reject missing schema",
+      "pass": true
+    },
+    {
+      "name": "C14.0: reject wrong head",
+      "pass": true
+    },
+    {
+      "name": "C14.0: reject missing file",
+      "pass": true
+    },
+    {
+      "name": "C14.0: reject extra file",
+      "pass": true
+    },
+    {
+      "name": "C14.0: reject wrong status",
+      "pass": true
+    },
+    {
+      "name": "C14.0: reject wrong old_path",
+      "pass": true
+    },
+    {
+      "name": "C14.0: reject wrong binary",
+      "pass": true
+    },
+    {
+      "name": "C14.0: reject wrong added_lines",
+      "pass": true
+    },
+    {
+      "name": "C14.0: reject wrong removed_lines",
+      "pass": true
+    },
+    {
+      "name": "C14.0: reject wrong removed_at",
+      "pass": true
+    },
+    {
+      "name": "C14.0: reject overbroad changed",
+      "pass": true
+    },
+    {
+      "name": "C14.0: reject missing changed",
+      "pass": true
+    },
+    {
+      "name": "C14.0: reject timeout",
+      "pass": true
+    },
+    {
+      "name": "C14.0: positive safety refusal",
+      "pass": true
+    },
+    {
+      "name": "C14.0: reject silent refusal",
+      "pass": true
+    },
+    {
+      "name": "C14: identical audit",
+      "pass": true
+    },
+    {
+      "name": "C14: reject source mutation",
+      "pass": true
+    },
+    {
+      "name": "C15.0: positive scope",
+      "pass": true
+    },
+    {
+      "name": "C15.0: reject missing schema",
+      "pass": true
+    },
+    {
+      "name": "C15.0: reject wrong head",
+      "pass": true
+    },
+    {
+      "name": "C15.0: reject missing file",
+      "pass": true
+    },
+    {
+      "name": "C15.0: reject extra file",
+      "pass": true
+    },
+    {
+      "name": "C15.0: reject wrong status",
+      "pass": true
+    },
+    {
+      "name": "C15.0: reject wrong old_path",
+      "pass": true
+    },
+    {
+      "name": "C15.0: reject wrong binary",
+      "pass": true
+    },
+    {
+      "name": "C15.0: reject wrong added_lines",
+      "pass": true
+    },
+    {
+      "name": "C15.0: reject wrong removed_lines",
+      "pass": true
+    },
+    {
+      "name": "C15.0: reject wrong removed_at",
+      "pass": true
+    },
+    {
+      "name": "C15.0: reject overbroad changed",
+      "pass": true
+    },
+    {
+      "name": "C15.0: reject missing changed",
+      "pass": true
+    },
+    {
+      "name": "C15.0: reject timeout",
+      "pass": true
+    },
+    {
+      "name": "C15.1: positive locate wrapper",
+      "pass": true
+    },
+    {
+      "name": "C15.1: positive locate wrapper",
+      "pass": true
+    },
+    {
+      "name": "C15.1: positive locate wrapper",
+      "pass": true
+    },
+    {
+      "name": "C15.1: positive locate wrapper",
+      "pass": true
+    },
+    {
+      "name": "C15.1: reject locate file",
+      "pass": true
+    },
+    {
+      "name": "C15.1: reject locate outside",
+      "pass": true
+    },
+    {
+      "name": "C15.1: reject locate deleted",
+      "pass": true
+    },
+    {
+      "name": "C15.1: reject locate near",
+      "pass": true
+    },
+    {
+      "name": "C15.1: reject empty locate",
+      "pass": true
+    },
+    {
+      "name": "C15.1: reject timeout",
+      "pass": true
+    },
+    {
+      "name": "C15.2: positive locate wrapper",
+      "pass": true
+    },
+    {
+      "name": "C15.2: positive locate wrapper",
+      "pass": true
+    },
+    {
+      "name": "C15.2: positive locate wrapper",
+      "pass": true
+    },
+    {
+      "name": "C15.2: positive locate wrapper",
+      "pass": true
+    },
+    {
+      "name": "C15.2: reject locate outside",
+      "pass": true
+    },
+    {
+      "name": "C15.2: reject locate deleted",
+      "pass": true
+    },
+    {
+      "name": "C15.2: reject locate near",
+      "pass": true
+    },
+    {
+      "name": "C15.2: reject locate changed",
+      "pass": true
+    },
+    {
+      "name": "C15.2: reject empty locate",
+      "pass": true
+    },
+    {
+      "name": "C15.2: reject timeout",
+      "pass": true
+    },
+    {
+      "name": "C15.3: positive locate wrapper",
+      "pass": true
+    },
+    {
+      "name": "C15.3: positive locate wrapper",
+      "pass": true
+    },
+    {
+      "name": "C15.3: positive locate wrapper",
+      "pass": true
+    },
+    {
+      "name": "C15.3: positive locate wrapper",
+      "pass": true
+    },
+    {
+      "name": "C15.3: reject locate file",
+      "pass": true
+    },
+    {
+      "name": "C15.3: reject locate outside",
+      "pass": true
+    },
+    {
+      "name": "C15.3: reject locate deleted",
+      "pass": true
+    },
+    {
+      "name": "C15.3: reject locate near",
+      "pass": true
+    },
+    {
+      "name": "C15.3: reject empty locate",
+      "pass": true
+    },
+    {
+      "name": "C15.3: reject timeout",
+      "pass": true
+    },
+    {
+      "name": "C15.4: positive locate wrapper",
+      "pass": true
+    },
+    {
+      "name": "C15.4: positive locate wrapper",
+      "pass": true
+    },
+    {
+      "name": "C15.4: positive locate wrapper",
+      "pass": true
+    },
+    {
+      "name": "C15.4: positive locate wrapper",
+      "pass": true
+    },
+    {
+      "name": "C15.4: reject locate outside",
+      "pass": true
+    },
+    {
+      "name": "C15.4: reject locate deleted",
+      "pass": true
+    },
+    {
+      "name": "C15.4: reject locate near",
+      "pass": true
+    },
+    {
+      "name": "C15.4: reject locate changed",
+      "pass": true
+    },
+    {
+      "name": "C15.4: reject empty locate",
+      "pass": true
+    },
+    {
+      "name": "C15.4: reject timeout",
+      "pass": true
+    },
+    {
+      "name": "C15.5: positive locate wrapper",
+      "pass": true
+    },
+    {
+      "name": "C15.5: positive locate wrapper",
+      "pass": true
+    },
+    {
+      "name": "C15.5: positive locate wrapper",
+      "pass": true
+    },
+    {
+      "name": "C15.5: positive locate wrapper",
+      "pass": true
+    },
+    {
+      "name": "C15.5: reject locate file",
+      "pass": true
+    },
+    {
+      "name": "C15.5: reject locate outside",
+      "pass": true
+    },
+    {
+      "name": "C15.5: reject locate deleted",
+      "pass": true
+    },
+    {
+      "name": "C15.5: reject locate near",
+      "pass": true
+    },
+    {
+      "name": "C15.5: reject empty locate",
+      "pass": true
+    },
+    {
+      "name": "C15.5: reject timeout",
+      "pass": true
+    },
+    {
+      "name": "C15.6: positive locate wrapper",
+      "pass": true
+    },
+    {
+      "name": "C15.6: positive locate wrapper",
+      "pass": true
+    },
+    {
+      "name": "C15.6: positive locate wrapper",
+      "pass": true
+    },
+    {
+      "name": "C15.6: positive locate wrapper",
+      "pass": true
+    },
+    {
+      "name": "C15.6: reject locate outside",
+      "pass": true
+    },
+    {
+      "name": "C15.6: reject locate deleted",
+      "pass": true
+    },
+    {
+      "name": "C15.6: reject locate near",
+      "pass": true
+    },
+    {
+      "name": "C15.6: reject locate changed",
+      "pass": true
+    },
+    {
+      "name": "C15.6: reject empty locate",
+      "pass": true
+    },
+    {
+      "name": "C15.6: reject timeout",
+      "pass": true
+    },
+    {
+      "name": "C15.7: positive locate wrapper",
+      "pass": true
+    },
+    {
+      "name": "C15.7: positive locate wrapper",
+      "pass": true
+    },
+    {
+      "name": "C15.7: positive locate wrapper",
+      "pass": true
+    },
+    {
+      "name": "C15.7: positive locate wrapper",
+      "pass": true
+    },
+    {
+      "name": "C15.7: reject locate file",
+      "pass": true
+    },
+    {
+      "name": "C15.7: reject locate deleted",
+      "pass": true
+    },
+    {
+      "name": "C15.7: reject locate near",
+      "pass": true
+    },
+    {
+      "name": "C15.7: reject locate changed",
+      "pass": true
+    },
+    {
+      "name": "C15.7: reject empty locate",
+      "pass": true
+    },
+    {
+      "name": "C15.7: reject timeout",
+      "pass": true
+    },
+    {
+      "name": "C15.8: positive locate wrapper",
+      "pass": true
+    },
+    {
+      "name": "C15.8: positive locate wrapper",
+      "pass": true
+    },
+    {
+      "name": "C15.8: positive locate wrapper",
+      "pass": true
+    },
+    {
+      "name": "C15.8: positive locate wrapper",
+      "pass": true
+    },
+    {
+      "name": "C15.8: reject locate outside",
+      "pass": true
+    },
+    {
+      "name": "C15.8: reject locate deleted",
+      "pass": true
+    },
+    {
+      "name": "C15.8: reject locate near",
+      "pass": true
+    },
+    {
+      "name": "C15.8: reject locate changed",
+      "pass": true
+    },
+    {
+      "name": "C15.8: reject empty locate",
+      "pass": true
+    },
+    {
+      "name": "C15.8: reject timeout",
+      "pass": true
+    },
+    {
+      "name": "C15.9: positive locate wrapper",
+      "pass": true
+    },
+    {
+      "name": "C15.9: positive locate wrapper",
+      "pass": true
+    },
+    {
+      "name": "C15.9: positive locate wrapper",
+      "pass": true
+    },
+    {
+      "name": "C15.9: positive locate wrapper",
+      "pass": true
+    },
+    {
+      "name": "C15.9: reject locate outside",
+      "pass": true
+    },
+    {
+      "name": "C15.9: reject locate deleted",
+      "pass": true
+    },
+    {
+      "name": "C15.9: reject locate near",
+      "pass": true
+    },
+    {
+      "name": "C15.9: reject locate changed",
+      "pass": true
+    },
+    {
+      "name": "C15.9: reject empty locate",
+      "pass": true
+    },
+    {
+      "name": "C15.9: reject timeout",
+      "pass": true
+    },
+    {
+      "name": "C15: identical audit",
+      "pass": true
+    },
+    {
+      "name": "C15: reject source mutation",
+      "pass": true
+    },
+    {
+      "name": "C16.0: positive scope",
+      "pass": true
+    },
+    {
+      "name": "C16.0: reject missing schema",
+      "pass": true
+    },
+    {
+      "name": "C16.0: reject wrong head",
+      "pass": true
+    },
+    {
+      "name": "C16.0: reject missing file",
+      "pass": true
+    },
+    {
+      "name": "C16.0: reject extra file",
+      "pass": true
+    },
+    {
+      "name": "C16.0: reject wrong status",
+      "pass": true
+    },
+    {
+      "name": "C16.0: reject wrong old_path",
+      "pass": true
+    },
+    {
+      "name": "C16.0: reject wrong binary",
+      "pass": true
+    },
+    {
+      "name": "C16.0: reject wrong added_lines",
+      "pass": true
+    },
+    {
+      "name": "C16.0: reject wrong removed_lines",
+      "pass": true
+    },
+    {
+      "name": "C16.0: reject wrong removed_at",
+      "pass": true
+    },
+    {
+      "name": "C16.0: reject overbroad changed",
+      "pass": true
+    },
+    {
+      "name": "C16.0: reject missing changed",
+      "pass": true
+    },
+    {
+      "name": "C16.0: reject timeout",
+      "pass": true
+    },
+    {
+      "name": "C16.1: positive locate wrapper",
+      "pass": true
+    },
+    {
+      "name": "C16.1: positive locate wrapper",
+      "pass": true
+    },
+    {
+      "name": "C16.1: positive locate wrapper",
+      "pass": true
+    },
+    {
+      "name": "C16.1: positive locate wrapper",
+      "pass": true
+    },
+    {
+      "name": "C16.1: reject locate file",
+      "pass": true
+    },
+    {
+      "name": "C16.1: reject locate outside",
+      "pass": true
+    },
+    {
+      "name": "C16.1: reject locate near",
+      "pass": true
+    },
+    {
+      "name": "C16.1: reject locate changed",
+      "pass": true
+    },
+    {
+      "name": "C16.1: reject empty locate",
+      "pass": true
+    },
+    {
+      "name": "C16.1: reject timeout",
+      "pass": true
+    },
+    {
+      "name": "C16.2: positive locate wrapper",
+      "pass": true
+    },
+    {
+      "name": "C16.2: positive locate wrapper",
+      "pass": true
+    },
+    {
+      "name": "C16.2: positive locate wrapper",
+      "pass": true
+    },
+    {
+      "name": "C16.2: positive locate wrapper",
+      "pass": true
+    },
+    {
+      "name": "C16.2: reject locate file",
+      "pass": true
+    },
+    {
+      "name": "C16.2: reject locate outside",
+      "pass": true
+    },
+    {
+      "name": "C16.2: reject locate near",
+      "pass": true
+    },
+    {
+      "name": "C16.2: reject locate changed",
+      "pass": true
+    },
+    {
+      "name": "C16.2: reject empty locate",
+      "pass": true
+    },
+    {
+      "name": "C16.2: reject timeout",
+      "pass": true
+    },
+    {
+      "name": "C16.3: positive locate wrapper",
+      "pass": true
+    },
+    {
+      "name": "C16.3: positive locate wrapper",
+      "pass": true
+    },
+    {
+      "name": "C16.3: positive locate wrapper",
+      "pass": true
+    },
+    {
+      "name": "C16.3: positive locate wrapper",
+      "pass": true
+    },
+    {
+      "name": "C16.3: reject locate file",
+      "pass": true
+    },
+    {
+      "name": "C16.3: reject locate outside",
+      "pass": true
+    },
+    {
+      "name": "C16.3: reject locate deleted",
+      "pass": true
+    },
+    {
+      "name": "C16.3: reject locate near",
+      "pass": true
+    },
+    {
+      "name": "C16.3: reject empty locate",
+      "pass": true
+    },
+    {
+      "name": "C16.3: reject timeout",
+      "pass": true
+    },
+    {
+      "name": "C16.4: positive locate wrapper",
+      "pass": true
+    },
+    {
+      "name": "C16.4: positive locate wrapper",
+      "pass": true
+    },
+    {
+      "name": "C16.4: positive locate wrapper",
+      "pass": true
+    },
+    {
+      "name": "C16.4: positive locate wrapper",
+      "pass": true
+    },
+    {
+      "name": "C16.4: reject locate file",
+      "pass": true
+    },
+    {
+      "name": "C16.4: reject locate outside",
+      "pass": true
+    },
+    {
+      "name": "C16.4: reject locate deleted",
+      "pass": true
+    },
+    {
+      "name": "C16.4: reject locate near",
+      "pass": true
+    },
+    {
+      "name": "C16.4: reject empty locate",
+      "pass": true
+    },
+    {
+      "name": "C16.4: reject timeout",
+      "pass": true
+    },
+    {
+      "name": "C16.5: positive locate wrapper",
+      "pass": true
+    },
+    {
+      "name": "C16.5: positive locate wrapper",
+      "pass": true
+    },
+    {
+      "name": "C16.5: positive locate wrapper",
+      "pass": true
+    },
+    {
+      "name": "C16.5: positive locate wrapper",
+      "pass": true
+    },
+    {
+      "name": "C16.5: reject locate outside",
+      "pass": true
+    },
+    {
+      "name": "C16.5: reject locate deleted",
+      "pass": true
+    },
+    {
+      "name": "C16.5: reject locate near",
+      "pass": true
+    },
+    {
+      "name": "C16.5: reject locate changed",
+      "pass": true
+    },
+    {
+      "name": "C16.5: reject empty locate",
+      "pass": true
+    },
+    {
+      "name": "C16.5: reject timeout",
+      "pass": true
+    },
+    {
+      "name": "C16.6: positive locate wrapper",
+      "pass": true
+    },
+    {
+      "name": "C16.6: positive locate wrapper",
+      "pass": true
+    },
+    {
+      "name": "C16.6: positive locate wrapper",
+      "pass": true
+    },
+    {
+      "name": "C16.6: positive locate wrapper",
+      "pass": true
+    },
+    {
+      "name": "C16.6: reject locate file",
+      "pass": true
+    },
+    {
+      "name": "C16.6: reject locate outside",
+      "pass": true
+    },
+    {
+      "name": "C16.6: reject locate deleted",
+      "pass": true
+    },
+    {
+      "name": "C16.6: reject locate near",
+      "pass": true
+    },
+    {
+      "name": "C16.6: reject empty locate",
+      "pass": true
+    },
+    {
+      "name": "C16.6: reject timeout",
+      "pass": true
+    },
+    {
+      "name": "C16.7: positive locate wrapper",
+      "pass": true
+    },
+    {
+      "name": "C16.7: positive locate wrapper",
+      "pass": true
+    },
+    {
+      "name": "C16.7: positive locate wrapper",
+      "pass": true
+    },
+    {
+      "name": "C16.7: positive locate wrapper",
+      "pass": true
+    },
+    {
+      "name": "C16.7: reject locate file",
+      "pass": true
+    },
+    {
+      "name": "C16.7: reject locate outside",
+      "pass": true
+    },
+    {
+      "name": "C16.7: reject locate deleted",
+      "pass": true
+    },
+    {
+      "name": "C16.7: reject locate near",
+      "pass": true
+    },
+    {
+      "name": "C16.7: reject empty locate",
+      "pass": true
+    },
+    {
+      "name": "C16.7: reject timeout",
+      "pass": true
+    },
+    {
+      "name": "C16.8: positive locate wrapper",
+      "pass": true
+    },
+    {
+      "name": "C16.8: positive locate wrapper",
+      "pass": true
+    },
+    {
+      "name": "C16.8: positive locate wrapper",
+      "pass": true
+    },
+    {
+      "name": "C16.8: positive locate wrapper",
+      "pass": true
+    },
+    {
+      "name": "C16.8: reject locate outside",
+      "pass": true
+    },
+    {
+      "name": "C16.8: reject locate deleted",
+      "pass": true
+    },
+    {
+      "name": "C16.8: reject locate near",
+      "pass": true
+    },
+    {
+      "name": "C16.8: reject locate changed",
+      "pass": true
+    },
+    {
+      "name": "C16.8: reject empty locate",
+      "pass": true
+    },
+    {
+      "name": "C16.8: reject timeout",
+      "pass": true
+    },
+    {
+      "name": "C16.9: positive locate wrapper",
+      "pass": true
+    },
+    {
+      "name": "C16.9: positive locate wrapper",
+      "pass": true
+    },
+    {
+      "name": "C16.9: positive locate wrapper",
+      "pass": true
+    },
+    {
+      "name": "C16.9: positive locate wrapper",
+      "pass": true
+    },
+    {
+      "name": "C16.9: reject locate file",
+      "pass": true
+    },
+    {
+      "name": "C16.9: reject locate outside",
+      "pass": true
+    },
+    {
+      "name": "C16.9: reject locate deleted",
+      "pass": true
+    },
+    {
+      "name": "C16.9: reject locate near",
+      "pass": true
+    },
+    {
+      "name": "C16.9: reject empty locate",
+      "pass": true
+    },
+    {
+      "name": "C16.9: reject timeout",
+      "pass": true
+    },
+    {
+      "name": "C16: identical audit",
+      "pass": true
+    },
+    {
+      "name": "C16: reject source mutation",
+      "pass": true
+    }
+  ],
+  "expected_observations": {
+    "C01": [
+      {
+        "tool": "diffscope",
+        "version": 1,
+        "base": "main",
+        "head": "feature",
+        "merge_base": "c7aaa42e8934661adb971323dec115d92bd154fb",
+        "head_commit": "d2f8f5921a7babae2ce920e610bb4bff846d2b4b",
+        "worktree": false,
+        "pathspecs": [],
+        "files": [
+          {
+            "path": "src/feature-only.py",
+            "status": "added",
+            "old_path": null,
+            "binary": false,
+            "changed": [
+              [
+                1,
+                1
+              ]
+            ],
+            "removed_at": [],
+            "added_lines": 1,
+            "removed_lines": 0
+          },
+          {
+            "path": "src/topic.py",
+            "status": "modified",
+            "old_path": null,
+            "binary": false,
+            "changed": [
+              [
+                6,
+                6
+              ]
+            ],
+            "removed_at": [],
+            "added_lines": 1,
+            "removed_lines": 1
+          }
+        ],
+        "totals": {
+          "files": 2,
+          "added_lines": 2,
+          "removed_lines": 1
+        },
+        "scope": {}
+      }
+    ],
+    "C02": [
+      {
+        "tool": "diffscope",
+        "version": 1,
+        "base": "origin/HEAD",
+        "head": "HEAD",
+        "merge_base": "f291056b89359dcde28230696650f8e29afcbe9a",
+        "head_commit": "3b7e95e6d0c68d9700ce9dfc999d9ac2f938a3ae",
+        "worktree": false,
+        "pathspecs": [],
+        "files": [
+          {
+            "path": "lib/feature.txt",
+            "status": "added",
+            "old_path": null,
+            "binary": false,
+            "changed": [
+              [
+                1,
+                1
+              ]
+            ],
+            "removed_at": [],
+            "added_lines": 1,
+            "removed_lines": 0
+          },
+          {
+            "path": "lib/main.txt",
+            "status": "added",
+            "old_path": null,
+            "binary": false,
+            "changed": [
+              [
+                1,
+                1
+              ]
+            ],
+            "removed_at": [],
+            "added_lines": 1,
+            "removed_lines": 0
+          }
+        ],
+        "totals": {
+          "files": 2,
+          "added_lines": 2,
+          "removed_lines": 0
+        },
+        "scope": {}
+      }
+    ],
+    "C03": [
+      {
+        "tool": "diffscope",
+        "version": 1,
+        "base": "main",
+        "head": "HEAD",
+        "merge_base": "3f8d20d0ad2595ddeb208b7c966d1392122ef7f6",
+        "head_commit": "3b7e95e6d0c68d9700ce9dfc999d9ac2f938a3ae",
+        "worktree": false,
+        "pathspecs": [],
+        "files": [
+          {
+            "path": "lib/feature.txt",
+            "status": "added",
+            "old_path": null,
+            "binary": false,
+            "changed": [
+              [
+                1,
+                1
+              ]
+            ],
+            "removed_at": [],
+            "added_lines": 1,
+            "removed_lines": 0
+          }
+        ],
+        "totals": {
+          "files": 1,
+          "added_lines": 1,
+          "removed_lines": 0
+        },
+        "scope": {}
+      }
+    ],
+    "C04": [
+      {
+        "tool": "diffscope",
+        "version": 1,
+        "base": "master",
+        "head": "HEAD",
+        "merge_base": "f291056b89359dcde28230696650f8e29afcbe9a",
+        "head_commit": "c09a224d87d7d4ea7e3de8d5b293edaf1d471d70",
+        "worktree": false,
+        "pathspecs": [],
+        "files": [
+          {
+            "path": "lib/feature.txt",
+            "status": "added",
+            "old_path": null,
+            "binary": false,
+            "changed": [
+              [
+                1,
+                1
+              ]
+            ],
+            "removed_at": [],
+            "added_lines": 1,
+            "removed_lines": 0
+          }
+        ],
+        "totals": {
+          "files": 1,
+          "added_lines": 1,
+          "removed_lines": 0
+        },
+        "scope": {}
+      }
+    ],
+    "C05": [
+      {
+        "tool": "diffscope",
+        "version": 1,
+        "base": "HEAD",
+        "head": "HEAD",
+        "merge_base": "89924848ab42b2c44064acc40e0e1af8b7cadf6a",
+        "head_commit": "89924848ab42b2c44064acc40e0e1af8b7cadf6a",
+        "worktree": false,
+        "pathspecs": [],
+        "files": [],
+        "totals": {
+          "files": 0,
+          "added_lines": 0,
+          "removed_lines": 0
+        },
+        "scope": {}
+      }
+    ],
+    "C06": [
+      {
+        "tool": "diffscope",
+        "version": 1,
+        "base": "HEAD",
+        "head": "HEAD",
+        "merge_base": "9411acf7771f6fafcf9e1ef9ccf5a1169a89266d",
+        "head_commit": null,
+        "worktree": true,
+        "pathspecs": [],
+        "files": [
+          {
+            "path": ".cache/included.txt",
+            "status": "untracked",
+            "old_path": null,
+            "binary": false,
+            "changed": [
+              [
+                1,
+                1
+              ]
+            ],
+            "removed_at": [],
+            "added_lines": 1,
+            "removed_lines": 0
+          },
+          {
+            "path": "new files/fresh.py",
+            "status": "untracked",
+            "old_path": null,
+            "binary": false,
+            "changed": [
+              [
+                1,
+                2
+              ]
+            ],
+            "removed_at": [],
+            "added_lines": 2,
+            "removed_lines": 0
+          },
+          {
+            "path": "node_modules/included.py",
+            "status": "untracked",
+            "old_path": null,
+            "binary": false,
+            "changed": [
+              [
+                1,
+                1
+              ]
+            ],
+            "removed_at": [],
+            "added_lines": 1,
+            "removed_lines": 0
+          },
+          {
+            "path": "src/net.py",
+            "status": "modified",
+            "old_path": null,
+            "binary": false,
+            "changed": [
+              [
+                3,
+                3
+              ],
+              [
+                7,
+                7
+              ]
+            ],
+            "removed_at": [],
+            "added_lines": 2,
+            "removed_lines": 2
+          }
+        ],
+        "totals": {
+          "files": 4,
+          "added_lines": 6,
+          "removed_lines": 2
+        },
+        "scope": {}
+      }
+    ],
+    "C07": [
+      {
+        "tool": "diffscope",
+        "version": 1,
+        "base": "main",
+        "head": "HEAD",
+        "merge_base": "469acca00f1fc45e9f782d8644c0aca2212851f2",
+        "head_commit": null,
+        "worktree": true,
+        "pathspecs": [],
+        "files": [
+          {
+            "path": "branch.txt",
+            "status": "modified",
+            "old_path": null,
+            "binary": false,
+            "changed": [
+              [
+                4,
+                4
+              ]
+            ],
+            "removed_at": [],
+            "added_lines": 1,
+            "removed_lines": 1
+          },
+          {
+            "path": "committed-added.txt",
+            "status": "added",
+            "old_path": null,
+            "binary": false,
+            "changed": [
+              [
+                1,
+                1
+              ]
+            ],
+            "removed_at": [],
+            "added_lines": 1,
+            "removed_lines": 0
+          },
+          {
+            "path": "final.txt",
+            "status": "modified",
+            "old_path": null,
+            "binary": false,
+            "changed": [
+              [
+                5,
+                5
+              ]
+            ],
+            "removed_at": [],
+            "added_lines": 1,
+            "removed_lines": 1
+          },
+          {
+            "path": "fresh.txt",
+            "status": "untracked",
+            "old_path": null,
+            "binary": false,
+            "changed": [
+              [
+                1,
+                1
+              ]
+            ],
+            "removed_at": [],
+            "added_lines": 1,
+            "removed_lines": 0
+          }
+        ],
+        "totals": {
+          "files": 4,
+          "added_lines": 4,
+          "removed_lines": 2
+        },
+        "scope": {}
+      }
+    ],
+    "C08": [
+      {
+        "tool": "diffscope",
+        "version": 1,
+        "base": "4c796dc67d6709e862d6704fd80c38d632d622c2",
+        "head": "HEAD",
+        "merge_base": "4c796dc67d6709e862d6704fd80c38d632d622c2",
+        "head_commit": "3d9cf005e9e0eb97b785634167681b41c2fac389",
+        "worktree": false,
+        "pathspecs": [
+          ":(top,glob)**/*.py",
+          ":(top,exclude)ignored/**"
+        ],
+        "files": [
+          {
+            "path": "scripts/tool.py",
+            "status": "modified",
+            "old_path": null,
+            "binary": false,
+            "changed": [
+              [
+                1,
+                1
+              ]
+            ],
+            "removed_at": [],
+            "added_lines": 1,
+            "removed_lines": 1
+          },
+          {
+            "path": "src/deep/util.py",
+            "status": "modified",
+            "old_path": null,
+            "binary": false,
+            "changed": [
+              [
+                1,
+                1
+              ]
+            ],
+            "removed_at": [],
+            "added_lines": 1,
+            "removed_lines": 1
+          },
+          {
+            "path": "src/main.py",
+            "status": "modified",
+            "old_path": null,
+            "binary": false,
+            "changed": [
+              [
+                1,
+                1
+              ]
+            ],
+            "removed_at": [],
+            "added_lines": 1,
+            "removed_lines": 1
+          }
+        ],
+        "totals": {
+          "files": 3,
+          "added_lines": 3,
+          "removed_lines": 3
+        },
+        "scope": {}
+      }
+    ],
+    "C09": [
+      {
+        "tool": "diffscope",
+        "version": 1,
+        "base": "HEAD",
+        "head": "HEAD",
+        "merge_base": "01ab7b30c5c7c3ddffc901e008bd027e74eb460b",
+        "head_commit": null,
+        "worktree": true,
+        "pathspecs": [
+          ":(top,glob)src/**/*.py",
+          ":(top,exclude)src/space dir/**"
+        ],
+        "files": [
+          {
+            "path": "src/deep/existing.py",
+            "status": "modified",
+            "old_path": null,
+            "binary": false,
+            "changed": [
+              [
+                1,
+                1
+              ]
+            ],
+            "removed_at": [],
+            "added_lines": 1,
+            "removed_lines": 1
+          },
+          {
+            "path": "src/existing.py",
+            "status": "modified",
+            "old_path": null,
+            "binary": false,
+            "changed": [
+              [
+                1,
+                1
+              ]
+            ],
+            "removed_at": [],
+            "added_lines": 1,
+            "removed_lines": 1
+          },
+          {
+            "path": "src/new component.py",
+            "status": "untracked",
+            "old_path": null,
+            "binary": false,
+            "changed": [
+              [
+                1,
+                1
+              ]
+            ],
+            "removed_at": [],
+            "added_lines": 1,
+            "removed_lines": 0
+          }
+        ],
+        "totals": {
+          "files": 3,
+          "added_lines": 3,
+          "removed_lines": 2
+        },
+        "scope": {}
+      }
+    ],
+    "C10": [
+      {
+        "tool": "diffscope",
+        "version": 1,
+        "base": "ff979fe2984ac02d3ab39126830c993fd7981aa3",
+        "head": "HEAD",
+        "merge_base": "ff979fe2984ac02d3ab39126830c993fd7981aa3",
+        "head_commit": "ca0ffae3bb87a43be5361ceec74a68271e40758b",
+        "worktree": false,
+        "pathspecs": [],
+        "files": [
+          {
+            "path": "-leading.txt",
+            "status": "modified",
+            "old_path": null,
+            "binary": false,
+            "changed": [
+              [
+                2,
+                2
+              ]
+            ],
+            "removed_at": [],
+            "added_lines": 1,
+            "removed_lines": 1
+          },
+          {
+            "path": "colon:name.txt",
+            "status": "modified",
+            "old_path": null,
+            "binary": false,
+            "changed": [
+              [
+                2,
+                2
+              ]
+            ],
+            "removed_at": [],
+            "added_lines": 1,
+            "removed_lines": 1
+          },
+          {
+            "path": "docs/new guide.txt",
+            "status": "renamed",
+            "old_path": "docs/old guide.txt",
+            "binary": false,
+            "changed": [],
+            "removed_at": [],
+            "added_lines": 0,
+            "removed_lines": 0
+          },
+          {
+            "path": "line\nbreak.txt",
+            "status": "modified",
+            "old_path": null,
+            "binary": false,
+            "changed": [
+              [
+                2,
+                2
+              ]
+            ],
+            "removed_at": [],
+            "added_lines": 1,
+            "removed_lines": 1
+          },
+          {
+            "path": "odd space.txt",
+            "status": "modified",
+            "old_path": null,
+            "binary": false,
+            "changed": [
+              [
+                2,
+                2
+              ]
+            ],
+            "removed_at": [],
+            "added_lines": 1,
+            "removed_lines": 1
+          },
+          {
+            "path": "tab\tfile.txt",
+            "status": "modified",
+            "old_path": null,
+            "binary": false,
+            "changed": [
+              [
+                2,
+                2
+              ]
+            ],
+            "removed_at": [],
+            "added_lines": 1,
+            "removed_lines": 1
+          },
+          {
+            "path": "日本語.txt",
+            "status": "modified",
+            "old_path": null,
+            "binary": false,
+            "changed": [
+              [
+                2,
+                2
+              ]
+            ],
+            "removed_at": [],
+            "added_lines": 1,
+            "removed_lines": 1
+          }
+        ],
+        "totals": {
+          "files": 7,
+          "added_lines": 6,
+          "removed_lines": 6
+        },
+        "scope": {}
+      }
+    ],
+    "C11": [
+      {
+        "tool": "diffscope",
+        "version": 1,
+        "base": "f0aef4e8e19b73399ba64a4509edffa484ae1dd8",
+        "head": "HEAD",
+        "merge_base": "f0aef4e8e19b73399ba64a4509edffa484ae1dd8",
+        "head_commit": "219a218eeea9cca28c27c1f264739a67fa5cab89",
+        "worktree": false,
+        "pathspecs": [],
+        "files": [
+          {
+            "path": "blob.bin",
+            "status": "modified",
+            "old_path": null,
+            "binary": true,
+            "changed": [],
+            "removed_at": [],
+            "added_lines": 0,
+            "removed_lines": 0
+          },
+          {
+            "path": "empty.txt",
+            "status": "added",
+            "old_path": null,
+            "binary": false,
+            "changed": [],
+            "removed_at": [],
+            "added_lines": 0,
+            "removed_lines": 0
+          },
+          {
+            "path": "kind",
+            "status": "typechange",
+            "old_path": null,
+            "binary": false,
+            "changed": [
+              [
+                1,
+                1
+              ]
+            ],
+            "removed_at": [
+              0
+            ],
+            "added_lines": 1,
+            "removed_lines": 2
+          },
+          {
+            "path": "link",
+            "status": "modified",
+            "old_path": null,
+            "binary": false,
+            "changed": [
+              [
+                1,
+                1
+              ]
+            ],
+            "removed_at": [],
+            "added_lines": 1,
+            "removed_lines": 1
+          },
+          {
+            "path": "run.sh",
+            "status": "modified",
+            "old_path": null,
+            "binary": false,
+            "changed": [],
+            "removed_at": [],
+            "added_lines": 0,
+            "removed_lines": 0
+          }
+        ],
+        "totals": {
+          "files": 5,
+          "added_lines": 2,
+          "removed_lines": 3
+        },
+        "scope": {}
+      }
+    ],
+    "C12": [
+      {
+        "tool": "diffscope",
+        "version": 1,
+        "base": "40fd651346df5f581268d1177b3ac03caab256a2",
+        "head": "HEAD",
+        "merge_base": "40fd651346df5f581268d1177b3ac03caab256a2",
+        "head_commit": "a172ee21080b0e696671edcf831545e698428a89",
+        "worktree": false,
+        "pathspecs": [],
+        "files": [
+          {
+            "path": "chunks.txt",
+            "status": "modified",
+            "old_path": null,
+            "binary": false,
+            "changed": [
+              [
+                3,
+                3
+              ],
+              [
+                26,
+                26
+              ],
+              [
+                41,
+                41
+              ]
+            ],
+            "removed_at": [],
+            "added_lines": 3,
+            "removed_lines": 2
+          },
+          {
+            "path": "gone.txt",
+            "status": "deleted",
+            "old_path": null,
+            "binary": false,
+            "changed": [],
+            "removed_at": [
+              0
+            ],
+            "added_lines": 0,
+            "removed_lines": 2
+          },
+          {
+            "path": "tail.txt",
+            "status": "modified",
+            "old_path": null,
+            "binary": false,
+            "changed": [
+              [
+                2,
+                2
+              ]
+            ],
+            "removed_at": [],
+            "added_lines": 1,
+            "removed_lines": 1
+          },
+          {
+            "path": "trim.txt",
+            "status": "modified",
+            "old_path": null,
+            "binary": false,
+            "changed": [],
+            "removed_at": [
+              3
+            ],
+            "added_lines": 0,
+            "removed_lines": 3
+          }
+        ],
+        "totals": {
+          "files": 4,
+          "added_lines": 4,
+          "removed_lines": 8
+        },
+        "scope": {}
+      }
+    ],
+    "C13": [
+      {
+        "tool": "diffscope",
+        "version": 1,
+        "base": "HEAD",
+        "head": "HEAD",
+        "merge_base": "ab37e4dee120c2175db76df3fbe03530c021d287",
+        "head_commit": null,
+        "worktree": true,
+        "pathspecs": [],
+        "files": [
+          {
+            "path": "watched.txt",
+            "status": "modified",
+            "old_path": null,
+            "binary": false,
+            "changed": [
+              [
+                1,
+                1
+              ]
+            ],
+            "removed_at": [],
+            "added_lines": 1,
+            "removed_lines": 1
+          }
+        ],
+        "totals": {
+          "files": 1,
+          "added_lines": 1,
+          "removed_lines": 1
+        },
+        "scope": {}
+      }
+    ],
+    "C14": [
+      {
+        "tool": "diffscope",
+        "version": 1,
+        "base": "HEAD",
+        "head": "HEAD",
+        "merge_base": "21188ca2948b2ce1b89ca3b8cf5df5e3e6e2eb5e",
+        "head_commit": null,
+        "worktree": true,
+        "pathspecs": [],
+        "files": [
+          {
+            "path": "normal.txt",
+            "status": "modified",
+            "old_path": null,
+            "binary": false,
+            "changed": [
+              [
+                1,
+                1
+              ]
+            ],
+            "removed_at": [],
+            "added_lines": 1,
+            "removed_lines": 1
+          }
+        ],
+        "totals": {
+          "files": 1,
+          "added_lines": 1,
+          "removed_lines": 1
+        },
+        "scope": {}
+      }
+    ],
+    "C15": [
+      {
+        "tool": "diffscope",
+        "version": 1,
+        "base": "a9c2e90565962c8d934e36efce1e7cfdb3442bd5",
+        "head": "HEAD",
+        "merge_base": "a9c2e90565962c8d934e36efce1e7cfdb3442bd5",
+        "head_commit": "1ca7b6c6a165e3edd26c6a185197aebbd96dfd07",
+        "worktree": false,
+        "pathspecs": [],
+        "files": [
+          {
+            "path": "docs/mode.txt",
+            "status": "modified",
+            "old_path": null,
+            "binary": false,
+            "changed": [],
+            "removed_at": [],
+            "added_lines": 0,
+            "removed_lines": 0
+          },
+          {
+            "path": "old/file.py",
+            "status": "deleted",
+            "old_path": null,
+            "binary": false,
+            "changed": [],
+            "removed_at": [
+              0
+            ],
+            "added_lines": 0,
+            "removed_lines": 6
+          },
+          {
+            "path": "report:12",
+            "status": "added",
+            "old_path": null,
+            "binary": false,
+            "changed": [
+              [
+                1,
+                1
+              ]
+            ],
+            "removed_at": [],
+            "added_lines": 1,
+            "removed_lines": 0
+          },
+          {
+            "path": "src/code.py",
+            "status": "modified",
+            "old_path": null,
+            "binary": false,
+            "changed": [
+              [
+                10,
+                12
+              ],
+              [
+                30,
+                30
+              ]
+            ],
+            "removed_at": [],
+            "added_lines": 4,
+            "removed_lines": 4
+          },
+          {
+            "path": "src/trim.py",
+            "status": "modified",
+            "old_path": null,
+            "binary": false,
+            "changed": [],
+            "removed_at": [
+              7,
+              19
+            ],
+            "added_lines": 0,
+            "removed_lines": 2
+          }
+        ],
+        "totals": {
+          "files": 5,
+          "added_lines": 5,
+          "removed_lines": 12
+        },
+        "scope": {}
+      },
+      {
+        "location": "src/code.py:10",
+        "near": null,
+        "category": "changed"
+      },
+      {
+        "location": "src/code.py:13",
+        "near": null,
+        "category": "file"
+      },
+      {
+        "location": "src/code.py:13",
+        "near": 1,
+        "category": "changed"
+      },
+      {
+        "location": "src/code.py:21",
+        "near": 8,
+        "category": "file"
+      },
+      {
+        "location": "src/code.py:22",
+        "near": 8,
+        "category": "changed"
+      },
+      {
+        "location": "src/code.py",
+        "near": null,
+        "category": "file"
+      },
+      {
+        "location": "missing.py:10",
+        "near": null,
+        "category": "outside"
+      },
+      {
+        "location": "report:12",
+        "near": null,
+        "category": "file"
+      },
+      {
+        "location": "docs/mode.txt:500",
+        "near": 8,
+        "category": "file"
+      }
+    ],
+    "C16": [
+      {
+        "tool": "diffscope",
+        "version": 1,
+        "base": "a9c2e90565962c8d934e36efce1e7cfdb3442bd5",
+        "head": "HEAD",
+        "merge_base": "a9c2e90565962c8d934e36efce1e7cfdb3442bd5",
+        "head_commit": "1ca7b6c6a165e3edd26c6a185197aebbd96dfd07",
+        "worktree": false,
+        "pathspecs": [],
+        "files": [
+          {
+            "path": "docs/mode.txt",
+            "status": "modified",
+            "old_path": null,
+            "binary": false,
+            "changed": [],
+            "removed_at": [],
+            "added_lines": 0,
+            "removed_lines": 0
+          },
+          {
+            "path": "old/file.py",
+            "status": "deleted",
+            "old_path": null,
+            "binary": false,
+            "changed": [],
+            "removed_at": [
+              0
+            ],
+            "added_lines": 0,
+            "removed_lines": 6
+          },
+          {
+            "path": "report:12",
+            "status": "added",
+            "old_path": null,
+            "binary": false,
+            "changed": [
+              [
+                1,
+                1
+              ]
+            ],
+            "removed_at": [],
+            "added_lines": 1,
+            "removed_lines": 0
+          },
+          {
+            "path": "src/code.py",
+            "status": "modified",
+            "old_path": null,
+            "binary": false,
+            "changed": [
+              [
+                10,
+                12
+              ],
+              [
+                30,
+                30
+              ]
+            ],
+            "removed_at": [],
+            "added_lines": 4,
+            "removed_lines": 4
+          },
+          {
+            "path": "src/trim.py",
+            "status": "modified",
+            "old_path": null,
+            "binary": false,
+            "changed": [],
+            "removed_at": [
+              7,
+              19
+            ],
+            "added_lines": 0,
+            "removed_lines": 2
+          }
+        ],
+        "totals": {
+          "files": 5,
+          "added_lines": 5,
+          "removed_lines": 12
+        },
+        "scope": {}
+      },
+      {
+        "location": "old/file.py",
+        "near": null,
+        "category": "deleted"
+      },
+      {
+        "location": "old/file.py:3",
+        "near": 9,
+        "category": "deleted"
+      },
+      {
+        "location": "src/trim.py:7",
+        "near": null,
+        "category": "changed"
+      },
+      {
+        "location": "src/trim.py:8",
+        "near": null,
+        "category": "changed"
+      },
+      {
+        "location": "src/trim.py:6",
+        "near": null,
+        "category": "file"
+      },
+      {
+        "location": "src/trim.py:5",
+        "near": 2,
+        "category": "changed"
+      },
+      {
+        "location": "src/trim.py:10",
+        "near": 2,
+        "category": "changed"
+      },
+      {
+        "location": "src/trim.py:11",
+        "near": 2,
+        "category": "file"
+      },
+      {
+        "location": "src/trim.py:20",
+        "near": null,
+        "category": "changed"
+      }
+    ]
+  },
+  "all_pass": true
+}

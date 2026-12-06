@@ -1,0 +1,74 @@
+[
+  {
+    "skill": "architecture-scan",
+    "exit_code": 2,
+    "elapsed_seconds": 43.147,
+    "log": "architecture-scan.log"
+  },
+  {
+    "skill": "bug-scan",
+    "exit_code": 0,
+    "elapsed_seconds": 6.874,
+    "log": "bug-scan.log"
+  },
+  {
+    "skill": "data-integrity-scan",
+    "exit_code": 0,
+    "elapsed_seconds": 10.902,
+    "log": "data-integrity-scan.log"
+  },
+  {
+    "skill": "infra-security-scan",
+    "exit_code": 0,
+    "elapsed_seconds": 18.576,
+    "log": "infra-security-scan.log"
+  },
+  {
+    "skill": "logic-scan",
+    "exit_code": 0,
+    "elapsed_seconds": 11.834,
+    "log": "logic-scan.log"
+  },
+  {
+    "skill": "performance-scan",
+    "exit_code": 0,
+    "elapsed_seconds": 23.232,
+    "log": "performance-scan.log"
+  },
+  {
+    "skill": "privacy-scan",
+    "exit_code": 2,
+    "elapsed_seconds": 19.598,
+    "log": "privacy-scan.log"
+  },
+  {
+    "skill": "prompt-scan",
+    "exit_code": 0,
+    "elapsed_seconds": 6.816,
+    "log": "prompt-scan.log"
+  },
+  {
+    "skill": "prune-scan",
+    "exit_code": 0,
+    "elapsed_seconds": 59.525,
+    "log": "prune-scan.log"
+  },
+  {
+    "skill": "security-scan",
+    "exit_code": 0,
+    "elapsed_seconds": 107.593,
+    "log": "security-scan.log"
+  },
+  {
+    "skill": "test-gap-scan",
+    "exit_code": 0,
+    "elapsed_seconds": 11.328,
+    "log": "test-gap-scan.log"
+  },
+  {
+    "skill": "ux-scan",
+    "exit_code": 0,
+    "elapsed_seconds": 63.532,
+    "log": "ux-scan.log"
+  }
+]

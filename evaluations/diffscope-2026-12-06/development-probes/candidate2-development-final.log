@@ -1,0 +1,13 @@
+{
+  "script": "/workspace/scratch/17834794a54a/agentic-scan/shared/diffscope.py",
+  "core_criteria": {
+    "literal_path_ranges": true,
+    "hunk_context_independence": true,
+    "no_textconv_execution_or_transformation": true,
+    "symlink_must_not_block": true,
+    "literal_magic_filename_supported": true
+  },
+  "all_executed_core_criteria_passed": true,
+  "case_count": 13,
+  "case_errors": {}
+}

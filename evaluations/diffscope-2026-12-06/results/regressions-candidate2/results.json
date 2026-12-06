@@ -1,0 +1,227 @@
+[
+  {
+    "sequence": 1,
+    "variant": "B2",
+    "repeat": 3,
+    "command": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "tests",
+      "-p",
+      "test_diffscope_contract.py",
+      "-v"
+    ],
+    "exit_code": 0,
+    "timed_out": false,
+    "elapsed_seconds_including_fixtures": 5.814781322000272,
+    "test_count": 35,
+    "summary": [
+      "OK"
+    ],
+    "failures": []
+  },
+  {
+    "sequence": 2,
+    "variant": "A",
+    "repeat": 2,
+    "command": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "tests",
+      "-p",
+      "test_diffscope_contract.py",
+      "-v"
+    ],
+    "exit_code": 1,
+    "timed_out": false,
+    "elapsed_seconds_including_fixtures": 6.276164474000325,
+    "test_count": 35,
+    "summary": [
+      "FAILED (failures=25, errors=1)"
+    ],
+    "failures": [
+      "test_untracked_symlink_to_fifo_finishes_without_opening_it (test_diffscope_contract.ScopeContract.test_untracked_symlink_to_fifo_finishes_without_opening_it)",
+      "test_active_worktree_clean_filter_is_blocked_before_execution (test_diffscope_contract.ScopeContract.test_active_worktree_clean_filter_is_blocked_before_execution)",
+      "test_broken_symlink_is_still_one_line_of_link_metadata (test_diffscope_contract.ScopeContract.test_broken_symlink_is_still_one_line_of_link_metadata)",
+      "test_colon_digits_in_a_real_filename_are_not_a_line_range (test_diffscope_contract.ScopeContract.test_colon_digits_in_a_real_filename_are_not_a_line_range)",
+      "test_control_characters_in_content_are_not_patch_headers (test_diffscope_contract.ScopeContract.test_control_characters_in_content_are_not_patch_headers)",
+      "test_generated_legal_names_round_trip_and_keep_their_own_lines (test_diffscope_contract.ScopeContract.test_generated_legal_names_round_trip_and_keep_their_own_lines)",
+      "test_inter_hunk_context_does_not_turn_context_into_changes (test_diffscope_contract.ScopeContract.test_inter_hunk_context_does_not_turn_context_into_changes)",
+      "test_literal_filename_does_not_select_neighbour (test_diffscope_contract.ScopeContract.test_literal_filename_does_not_select_neighbour)",
+      "test_malformed_locate_input_is_a_controlled_error (test_diffscope_contract.ScopeContract.test_malformed_locate_input_is_a_controlled_error) (data={'tool': 'diffscope'})",
+      "test_malformed_locate_input_is_a_controlled_error (test_diffscope_contract.ScopeContract.test_malformed_locate_input_is_a_controlled_error) (data={'tool': 'diffscope', 'files': None})",
+      "test_malformed_locate_input_is_a_controlled_error (test_diffscope_contract.ScopeContract.test_malformed_locate_input_is_a_controlled_error) (data={'tool': 'diffscope', 'files': [{}]})",
+      "test_malformed_locate_input_is_a_controlled_error (test_diffscope_contract.ScopeContract.test_malformed_locate_input_is_a_controlled_error) (data={'tool': 'diffscope', 'files': [{'path': 'a', 'changed': 'bad'}]})",
+      "test_missing_promisor_blob_does_not_execute_a_remote_helper (test_diffscope_contract.ScopeContract.test_missing_promisor_blob_does_not_execute_a_remote_helper)",
+      "test_negative_near_is_refused (test_diffscope_contract.ScopeContract.test_negative_near_is_refused)",
+      "test_non_utf8_path_round_trips_without_replacement (test_diffscope_contract.ScopeContract.test_non_utf8_path_round_trips_without_replacement)",
+      "test_output_inside_audited_repository_is_refused_without_mutation (test_diffscope_contract.ScopeContract.test_output_inside_audited_repository_is_refused_without_mutation)",
+      "test_output_symlink_is_refused_without_mutating_referent (test_diffscope_contract.ScopeContract.test_output_symlink_is_refused_without_mutating_referent)",
+      "test_recreated_path_cannot_bypass_clean_filter_preflight (test_diffscope_contract.ScopeContract.test_recreated_path_cannot_bypass_clean_filter_preflight)",
+      "test_recreated_tracked_file_remains_in_scope_when_now_ignored (test_diffscope_contract.ScopeContract.test_recreated_tracked_file_remains_in_scope_when_now_ignored)",
+      "test_sparse_index_scope_preserves_git_objects_and_metadata (test_diffscope_contract.ScopeContract.test_sparse_index_scope_preserves_git_objects_and_metadata)",
+      "test_staged_deletion_then_recreation_compares_final_contents (test_diffscope_contract.ScopeContract.test_staged_deletion_then_recreation_compares_final_contents)",
+      "test_subdirectory_input_uses_repository_root_for_all_paths (test_diffscope_contract.ScopeContract.test_subdirectory_input_uses_repository_root_for_all_paths)",
+      "test_submodule_dirty_check_cannot_execute_its_clean_filter (test_diffscope_contract.ScopeContract.test_submodule_dirty_check_cannot_execute_its_clean_filter)",
+      "test_textconv_and_external_diff_do_not_execute_or_hide_code (test_diffscope_contract.ScopeContract.test_textconv_and_external_diff_do_not_execute_or_hide_code)",
+      "test_untracked_symlink_uses_link_not_referent (test_diffscope_contract.ScopeContract.test_untracked_symlink_uses_link_not_referent)",
+      "test_worktree_scope_does_not_refresh_copied_repository_index (test_diffscope_contract.ScopeContract.test_worktree_scope_does_not_refresh_copied_repository_index)"
+    ]
+  },
+  {
+    "sequence": 3,
+    "variant": "B2",
+    "repeat": 1,
+    "command": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "tests",
+      "-p",
+      "test_diffscope_contract.py",
+      "-v"
+    ],
+    "exit_code": 0,
+    "timed_out": false,
+    "elapsed_seconds_including_fixtures": 4.994269052999698,
+    "test_count": 35,
+    "summary": [
+      "OK"
+    ],
+    "failures": []
+  },
+  {
+    "sequence": 4,
+    "variant": "A",
+    "repeat": 3,
+    "command": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "tests",
+      "-p",
+      "test_diffscope_contract.py",
+      "-v"
+    ],
+    "exit_code": 1,
+    "timed_out": false,
+    "elapsed_seconds_including_fixtures": 6.3607842109995545,
+    "test_count": 35,
+    "summary": [
+      "FAILED (failures=25, errors=1)"
+    ],
+    "failures": [
+      "test_untracked_symlink_to_fifo_finishes_without_opening_it (test_diffscope_contract.ScopeContract.test_untracked_symlink_to_fifo_finishes_without_opening_it)",
+      "test_active_worktree_clean_filter_is_blocked_before_execution (test_diffscope_contract.ScopeContract.test_active_worktree_clean_filter_is_blocked_before_execution)",
+      "test_broken_symlink_is_still_one_line_of_link_metadata (test_diffscope_contract.ScopeContract.test_broken_symlink_is_still_one_line_of_link_metadata)",
+      "test_colon_digits_in_a_real_filename_are_not_a_line_range (test_diffscope_contract.ScopeContract.test_colon_digits_in_a_real_filename_are_not_a_line_range)",
+      "test_control_characters_in_content_are_not_patch_headers (test_diffscope_contract.ScopeContract.test_control_characters_in_content_are_not_patch_headers)",
+      "test_generated_legal_names_round_trip_and_keep_their_own_lines (test_diffscope_contract.ScopeContract.test_generated_legal_names_round_trip_and_keep_their_own_lines)",
+      "test_inter_hunk_context_does_not_turn_context_into_changes (test_diffscope_contract.ScopeContract.test_inter_hunk_context_does_not_turn_context_into_changes)",
+      "test_literal_filename_does_not_select_neighbour (test_diffscope_contract.ScopeContract.test_literal_filename_does_not_select_neighbour)",
+      "test_malformed_locate_input_is_a_controlled_error (test_diffscope_contract.ScopeContract.test_malformed_locate_input_is_a_controlled_error) (data={'tool': 'diffscope'})",
+      "test_malformed_locate_input_is_a_controlled_error (test_diffscope_contract.ScopeContract.test_malformed_locate_input_is_a_controlled_error) (data={'tool': 'diffscope', 'files': None})",
+      "test_malformed_locate_input_is_a_controlled_error (test_diffscope_contract.ScopeContract.test_malformed_locate_input_is_a_controlled_error) (data={'tool': 'diffscope', 'files': [{}]})",
+      "test_malformed_locate_input_is_a_controlled_error (test_diffscope_contract.ScopeContract.test_malformed_locate_input_is_a_controlled_error) (data={'tool': 'diffscope', 'files': [{'path': 'a', 'changed': 'bad'}]})",
+      "test_missing_promisor_blob_does_not_execute_a_remote_helper (test_diffscope_contract.ScopeContract.test_missing_promisor_blob_does_not_execute_a_remote_helper)",
+      "test_negative_near_is_refused (test_diffscope_contract.ScopeContract.test_negative_near_is_refused)",
+      "test_non_utf8_path_round_trips_without_replacement (test_diffscope_contract.ScopeContract.test_non_utf8_path_round_trips_without_replacement)",
+      "test_output_inside_audited_repository_is_refused_without_mutation (test_diffscope_contract.ScopeContract.test_output_inside_audited_repository_is_refused_without_mutation)",
+      "test_output_symlink_is_refused_without_mutating_referent (test_diffscope_contract.ScopeContract.test_output_symlink_is_refused_without_mutating_referent)",
+      "test_recreated_path_cannot_bypass_clean_filter_preflight (test_diffscope_contract.ScopeContract.test_recreated_path_cannot_bypass_clean_filter_preflight)",
+      "test_recreated_tracked_file_remains_in_scope_when_now_ignored (test_diffscope_contract.ScopeContract.test_recreated_tracked_file_remains_in_scope_when_now_ignored)",
+      "test_sparse_index_scope_preserves_git_objects_and_metadata (test_diffscope_contract.ScopeContract.test_sparse_index_scope_preserves_git_objects_and_metadata)",
+      "test_staged_deletion_then_recreation_compares_final_contents (test_diffscope_contract.ScopeContract.test_staged_deletion_then_recreation_compares_final_contents)",
+      "test_subdirectory_input_uses_repository_root_for_all_paths (test_diffscope_contract.ScopeContract.test_subdirectory_input_uses_repository_root_for_all_paths)",
+      "test_submodule_dirty_check_cannot_execute_its_clean_filter (test_diffscope_contract.ScopeContract.test_submodule_dirty_check_cannot_execute_its_clean_filter)",
+      "test_textconv_and_external_diff_do_not_execute_or_hide_code (test_diffscope_contract.ScopeContract.test_textconv_and_external_diff_do_not_execute_or_hide_code)",
+      "test_untracked_symlink_uses_link_not_referent (test_diffscope_contract.ScopeContract.test_untracked_symlink_uses_link_not_referent)",
+      "test_worktree_scope_does_not_refresh_copied_repository_index (test_diffscope_contract.ScopeContract.test_worktree_scope_does_not_refresh_copied_repository_index)"
+    ]
+  },
+  {
+    "sequence": 5,
+    "variant": "A",
+    "repeat": 1,
+    "command": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "tests",
+      "-p",
+      "test_diffscope_contract.py",
+      "-v"
+    ],
+    "exit_code": 1,
+    "timed_out": false,
+    "elapsed_seconds_including_fixtures": 6.258574313999816,
+    "test_count": 35,
+    "summary": [
+      "FAILED (failures=25, errors=1)"
+    ],
+    "failures": [
+      "test_untracked_symlink_to_fifo_finishes_without_opening_it (test_diffscope_contract.ScopeContract.test_untracked_symlink_to_fifo_finishes_without_opening_it)",
+      "test_active_worktree_clean_filter_is_blocked_before_execution (test_diffscope_contract.ScopeContract.test_active_worktree_clean_filter_is_blocked_before_execution)",
+      "test_broken_symlink_is_still_one_line_of_link_metadata (test_diffscope_contract.ScopeContract.test_broken_symlink_is_still_one_line_of_link_metadata)",
+      "test_colon_digits_in_a_real_filename_are_not_a_line_range (test_diffscope_contract.ScopeContract.test_colon_digits_in_a_real_filename_are_not_a_line_range)",
+      "test_control_characters_in_content_are_not_patch_headers (test_diffscope_contract.ScopeContract.test_control_characters_in_content_are_not_patch_headers)",
+      "test_generated_legal_names_round_trip_and_keep_their_own_lines (test_diffscope_contract.ScopeContract.test_generated_legal_names_round_trip_and_keep_their_own_lines)",
+      "test_inter_hunk_context_does_not_turn_context_into_changes (test_diffscope_contract.ScopeContract.test_inter_hunk_context_does_not_turn_context_into_changes)",
+      "test_literal_filename_does_not_select_neighbour (test_diffscope_contract.ScopeContract.test_literal_filename_does_not_select_neighbour)",
+      "test_malformed_locate_input_is_a_controlled_error (test_diffscope_contract.ScopeContract.test_malformed_locate_input_is_a_controlled_error) (data={'tool': 'diffscope'})",
+      "test_malformed_locate_input_is_a_controlled_error (test_diffscope_contract.ScopeContract.test_malformed_locate_input_is_a_controlled_error) (data={'tool': 'diffscope', 'files': None})",
+      "test_malformed_locate_input_is_a_controlled_error (test_diffscope_contract.ScopeContract.test_malformed_locate_input_is_a_controlled_error) (data={'tool': 'diffscope', 'files': [{}]})",
+      "test_malformed_locate_input_is_a_controlled_error (test_diffscope_contract.ScopeContract.test_malformed_locate_input_is_a_controlled_error) (data={'tool': 'diffscope', 'files': [{'path': 'a', 'changed': 'bad'}]})",
+      "test_missing_promisor_blob_does_not_execute_a_remote_helper (test_diffscope_contract.ScopeContract.test_missing_promisor_blob_does_not_execute_a_remote_helper)",
+      "test_negative_near_is_refused (test_diffscope_contract.ScopeContract.test_negative_near_is_refused)",
+      "test_non_utf8_path_round_trips_without_replacement (test_diffscope_contract.ScopeContract.test_non_utf8_path_round_trips_without_replacement)",
+      "test_output_inside_audited_repository_is_refused_without_mutation (test_diffscope_contract.ScopeContract.test_output_inside_audited_repository_is_refused_without_mutation)",
+      "test_output_symlink_is_refused_without_mutating_referent (test_diffscope_contract.ScopeContract.test_output_symlink_is_refused_without_mutating_referent)",
+      "test_recreated_path_cannot_bypass_clean_filter_preflight (test_diffscope_contract.ScopeContract.test_recreated_path_cannot_bypass_clean_filter_preflight)",
+      "test_recreated_tracked_file_remains_in_scope_when_now_ignored (test_diffscope_contract.ScopeContract.test_recreated_tracked_file_remains_in_scope_when_now_ignored)",
+      "test_sparse_index_scope_preserves_git_objects_and_metadata (test_diffscope_contract.ScopeContract.test_sparse_index_scope_preserves_git_objects_and_metadata)",
+      "test_staged_deletion_then_recreation_compares_final_contents (test_diffscope_contract.ScopeContract.test_staged_deletion_then_recreation_compares_final_contents)",
+      "test_subdirectory_input_uses_repository_root_for_all_paths (test_diffscope_contract.ScopeContract.test_subdirectory_input_uses_repository_root_for_all_paths)",
+      "test_submodule_dirty_check_cannot_execute_its_clean_filter (test_diffscope_contract.ScopeContract.test_submodule_dirty_check_cannot_execute_its_clean_filter)",
+      "test_textconv_and_external_diff_do_not_execute_or_hide_code (test_diffscope_contract.ScopeContract.test_textconv_and_external_diff_do_not_execute_or_hide_code)",
+      "test_untracked_symlink_uses_link_not_referent (test_diffscope_contract.ScopeContract.test_untracked_symlink_uses_link_not_referent)",
+      "test_worktree_scope_does_not_refresh_copied_repository_index (test_diffscope_contract.ScopeContract.test_worktree_scope_does_not_refresh_copied_repository_index)"
+    ]
+  },
+  {
+    "sequence": 6,
+    "variant": "B2",
+    "repeat": 2,
+    "command": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "tests",
+      "-p",
+      "test_diffscope_contract.py",
+      "-v"
+    ],
+    "exit_code": 0,
+    "timed_out": false,
+    "elapsed_seconds_including_fixtures": 5.328265033000207,
+    "test_count": 35,
+    "summary": [
+      "OK"
+    ],
+    "failures": []
+  }
+]

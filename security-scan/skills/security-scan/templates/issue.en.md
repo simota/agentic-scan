@@ -5,7 +5,7 @@ Copy each {{field}} from the field of the same name in findings.json. Delete opt
 Before filing:
 - Do not put an unfixed (status: Open) High or Medium in a public issue on a public repository.
   Use a private tracker or a GitHub Security Advisory (private vulnerability reporting)
-- No working attack payloads. Give the request as method, path and parameter names with
+- No working trigger inputs. Give the request as method, path and parameter names with
   placeholders (<other tenant's id>)
 - No secret values. Give the location and kind only
 - Source excerpts carry the repository's confidentiality. Leave them out when the issue is

@@ -1,10 +1,10 @@
-# Attack paths — from an entry actor to a crown jewel
+# Exposure paths — from an entry actor to a critical asset
 
 **Read when:** CHECKLIST, to write the hypotheses; REVIEW, to trace them edge by
 edge; REPORT, to fill `attack_paths` in `findings.json`.
 
 A misconfiguration matters by where it leads. This file is how the skill judges
-that: for each crown jewel, each entry actor, the chain of edges between them.
+that: for each critical asset, each entry actor, the chain of edges between them.
 
 **Contents:** [Entry actors](#1-entry-actors), [edge kinds](#2-edge-kinds),
 [AWS authorization](#aws-authorization-checks), [procedure](#3-procedure),
@@ -77,7 +77,7 @@ or `checked_ok`. A relevant guardrail outside the inputs remains `UNKNOWN`.
 
 ## 3. Procedure
 
-1. Write each hypothesis as `AP-nn: <actor> → … → <crown jewel>` in the
+1. Write each hypothesis as `AP-nn: <actor> → … → <critical asset>` in the
    checklist, with the first edge you would test
 2. In REVIEW, trace each edge in order. Stop at the first edge that is
    **blocked** (cite the control; the path is `blocked`) or **UNKNOWN** (name
@@ -87,15 +87,15 @@ or `checked_ok`. A relevant guardrail outside the inputs remains `UNKNOWN`.
    edges are independently wrong, each is a finding naming the same `AP-*`
 4. Try variants: the same actor via a sibling resource (another environment,
    another listener, another role created by the same module), and another
-   actor to the same jewel
+   actor to the same critical asset
 5. Paths that end `blocked` go into `checked_ok` with the control that blocked
    them — they are the report's negative evidence
 
 ## 4. Grading from the path
 
-- Severity comes from the actor at the start and the jewel at the end
+- Severity comes from the actor at the start and the critical asset at the end
   (`SKILL.md` severity table), not from the rule an edge breaks
-- Each edge the attacker does not control alone (a compromised workload, a
+- Each edge the acting party does not control alone (a compromised workload, a
   specific repository, an enabling setting not visible in the inputs) lowers
   one level; a blocking guardrail that was not read is not such an edge
 - Confidence: `Confirmed` when every edge is read in the inputs;

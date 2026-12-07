@@ -9,7 +9,7 @@ Before sending:
 - Unverified / Likely / Unlikely findings are not stated as established
 -->
 
-**Subject:** [Infrastructure assessment] {{meta.project}} — High {{n_high}} / open attack paths {{n_open_paths}} ({{meta.date}})
+**Subject:** [Infrastructure assessment] {{meta.project}} — High {{n_high}} / open exposure paths {{n_open_paths}} ({{meta.date}})
 
 ## 1. Summary
 
@@ -38,7 +38,7 @@ Excluded (FalsePositive / NotApplicable): {{n_excluded}}. Covered by a review fi
 
 This was a static review of configuration. No cloud API was called and no deployed resource was contacted.
 
-## 3. Open attack paths
+## 3. Open exposure paths
 
 <!-- attack_paths with status: open only. Entry → target, and the findings that open it. -->
 - **{{attack_paths[].id}}:** {{attack_paths[].entry}} → {{attack_paths[].target}} ({{attack_paths[].findings}})

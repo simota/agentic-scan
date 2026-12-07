@@ -11,7 +11,7 @@ fragments, `remove` and `renumber` for review IDs) and `scripts/iac_scan.py
 keeps the triage of unchanged `I-*`, rewrites `I-*` IDs in `F-*` evidence and
 every prose line (its own carry-over notes in `limitations` excepted), and
 when a cited baseline finding is gone marks the `F-*` `Unverified`, sets its
-attack paths to `unknown` with a `note`, and adds a line to `limitations`.
+exposure paths to `unknown` with a `note`, and adds a line to `limitations`.
 
 - A fragment updates a known record (and `meta`) key by key; a key set to `null` is removed
   (e.g. `"condition": null` after a finding becomes `Confirmed`)
@@ -21,12 +21,12 @@ attack paths to `unknown` with a `note`, and adds a line to `limitations`.
   removes them (except the rescan note `remove` takes with its record): merge a
   line once it is final
 - `findings.py remove <out>/findings.json F-007 AP-03` deletes review findings or
-  attack paths, the ID lists that point at them and the `limitations` line a
+  exposure paths, the ID lists that point at them and the `limitations` line a
   rescan wrote about them (`F-007: Baseline references removed by rescan: …`),
   and rewords another record's rescan note that names one ("a removed finding");
   it refuses while other prose still names one of them
 - `findings.py renumber <out>/findings.json` gives `F-*` the IDs `F-001…` in
-  severity order, then location, rewriting attack-path links and F-IDs in text;
+  severity order, then location, rewriting exposure-path links and F-IDs in text;
   run it once every review finding is merged
 - A fragment may set an `I-*` finding's `validation`, `confidence`, `condition`
   (required with `Environment-dependent`) and `severity`, nothing else
@@ -77,7 +77,7 @@ digits.
 | `providers` | no | Subset of `aws`, `gcp`, `azure`, `kubernetes` |
 | `inputs` | no | List of inputs read: `{"kind": "iac|plan|snapshot|manifest", "path": "...", "note": "..."}` |
 | `commit` | set by `iac_scan.py` | Git commit of the assessed repository, or `""` outside git |
-| `axis` | for `contract_check.py` | `confirmed` when the requester confirmed the crown jewels severity is judged against, `assumed` when nobody answered; while it is `assumed`, every non-excluded High finding (F-* or I-*) is named in `decisions`. Optional while fragments merge; any other value is refused |
+| `axis` | for `contract_check.py` | `confirmed` when the requester confirmed the critical assets severity is judged against, `assumed` when nobody answered; while it is `assumed`, every non-excluded High finding (F-* or I-*) is named in `decisions`. Optional while fragments merge; any other value is refused |
 
 `iac_scan.py --into` writes only `meta.commit`; the first fragment carries the
 rest. A minimal first fragment:
@@ -125,8 +125,8 @@ digits; the sequence continues through `AP-100` and beyond.
 | Field | Required | Content |
 |---|---|---|
 | `id` | yes | `AP-01`… |
-| `entry` | yes | The entry actor (`reference/attack-paths.md` §1), one line |
-| `target` | yes | The crown jewel, with its resource address, one line |
+| `entry` | yes | The entry actor (`reference/exposure-paths.md` §1), one line |
+| `target` | yes | The critical asset, with its resource address, one line |
 | `status` | yes | `open`, `blocked`, `unknown` |
 | `edges` | yes | Non-empty list of edges, each with `path:line`, or marked `UNKNOWN` with what would decide it (then the status is not `open`) |
 | `findings` | no | `F-*` / `I-*` IDs on this path |
@@ -145,7 +145,7 @@ digits; the sequence continues through `AP-100` and beyond.
 | `resources` | yes | Resource addresses (`module.web.aws_security_group.app`) |
 | `location` | yes | `path:line` or `path:line-line` in the assessed repository; lines start at 1 and a range does not run backwards |
 | `actor` | F-* | The entry actor and the preconditions it needs |
-| `path` | F-* | Numbered edges of the attack path, `\n`-separated |
+| `path` | F-* | Numbered edges of the exposure path, `\n`-separated |
 | `contrast` | F-* | A sibling resource configured soundly, with `path:line`, or `none` and why |
 | `impact` | F-* | Expected vs actual, and the bounded impact |
 | `fix` | F-* | One line: the boundary restored and where it goes |
@@ -194,7 +194,7 @@ tokens) in every string it saves, including metadata, reference titles and
 URLs, resource addresses and nested fields. This also checks retained content
 from an existing record; credential refusals do not echo a matching value.
 
-Finding text describes the weakness, never an attack. Literal exploit strings
-and instance-metadata addresses remain prohibited in finding prose, attack-path
+Finding text describes the weakness, never a misuse procedure. Literal trigger strings
+and instance-metadata addresses remain prohibited in finding prose, exposure-path
 descriptions, perspective notes and the string lists. Ordinary reference URLs
-and input paths are preserved rather than interpreted as attack prose.
+and input paths are preserved rather than interpreted as misuse prose.

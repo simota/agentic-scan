@@ -43,7 +43,7 @@ record verifies it (`reference/fix-verification.md`).
 `triage` at all (`scripts/findings.py`). `owner` and `ticket` carry over to
 the next decision unless replaced (an empty value clears them); the replaced
 decision moves to `history`. `ticket` is an http(s) link without credentials
-or token parameters. Text with a literal attack string or a secret-looking
+or token parameters. Text with a literal trigger string or a secret-looking
 value is refused, as for every other report field.
 
 ## Commands

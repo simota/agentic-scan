@@ -10,7 +10,7 @@ From this skill's directory, writing into the run's output directory `<out>`:
 
 ```
 python3 scripts/deps_scan.py <repo> --out <out>/deps.json            # static only, no network
-python3 scripts/deps_scan.py <repo> --audit --out <out>/deps.json --into <out>/findings.json  # + vulnerability databases
+python3 scripts/deps_scan.py <repo> --audit --out <out>/deps.json --into <out>/findings.json  # + advisory databases
 ```
 
 `--into` needs the `findings.json` created by the first `findings.py merge`
@@ -39,20 +39,20 @@ Compose files:
 | Literal tokens in `.npmrc`, `.yarnrc.yml`, `.pypirc` | Publishing credentials in the repository |
 | Lockfile entries without integrity hashes, Composer `minimum-stability` below stable, pip `--find-links` (also in `pip.conf`, whose option names pip reads with `_` or `-` in any case) | Downloads are not checked against a recorded hash, or unstable or unindexed packages are accepted |
 | NuGet configs with several package sources and no `packageSourceMapping` | Any source can serve any package name |
-| Package or submodule sources over `http://`/`git://` (Gradle: inside `repositories` blocks and `apply from:`), TLS checks off (`strict-ssl=false`, `--trusted-host`, `allowInsecureProtocol`, Pipfile `verify_ssl = false`, Composer `disable-tls`/`secure-http: false`); Pipfile and Poetry sources are read from their `url =` lines | A network attacker can substitute code that runs in builds |
+| Package or submodule sources over `http://`/`git://` (Gradle: inside `repositories` blocks and `apply from:`), TLS checks off (`strict-ssl=false`, `--trusted-host`, `allowInsecureProtocol`, Pipfile `verify_ssl = false`, Composer `disable-tls`/`secure-http: false`); Pipfile and Poetry sources are read from their `url =` lines | Anyone on the network path can substitute code that runs in builds |
 | Install-time scripts, `allow-plugins: true` | Dependency code runs on every install, including CI |
 | Actions not pinned to a commit SHA, or with no version at all | A moved or hijacked tag runs with the pipeline's secrets |
 | `pull_request_target`, `workflow_run`, event text inside `run:` or `github-script` (also through an `env:` value read as `${{ env.X }}`, or a local action/reusable workflow input a caller fills with event text; `boolean`/`number` inputs are coerced and skipped, as is a whole expression that is one `contains`/`startsWith`/`endsWith` call) | Outsider-controlled input reaches a privileged pipeline |
 | A privileged workflow (`pull_request_target`, `workflow_run`, `issue_comment`, or a local workflow/action it calls) checking out the PR head (with `actions/checkout` whose `ref`/`repository` names the head anywhere in its value, in block, quoted, flow or block-scalar form; `gh pr checkout`, `gh repo clone`, or `git checkout`/`switch`/`reset`/`pull`/`merge`/`rebase`/`worktree`/`clone` of the head, `FETCH_HEAD` or a fetched ref in the same `run:` step, double-quoted escapes decoded; a `git fetch` alone is data), including through `env:` maps (quoted keys and `{ A: x }` flow maps too), `$GITHUB_ENV`/`$GITHUB_OUTPUT` writes, shell variables of the same `run:` (`SHA=…`, `export REF=…`; `\` continuations joined), bracket reads (`github['head_ref']`) and a privileged local caller's `with:` value read as `inputs.X` in the callee's `ref`, `run:` or `env:`; a bare PR number (`github.event.number`, `issue.number`, directly or via env) counts only inside a `pull/<n>` ref or a `/pr/<n>` branch of a glob refspec fetch, so `checkout -b backport-<n>` is not flagged; a ref taken from another step or job output, matrix value, unresolved env variable or caller input is listed in `not_run` for manual review. Also downloading the triggering run's artifacts (`run-id:`, `gh run download`, github-script `downloadArtifact`) or running on a self-hosted runner (inline, block list or `labels:`); Confirmed when a later step builds or runs the checkout | The "pwn request": fork code runs with secrets and a write token |
 | `permissions: write-all`, `secrets: inherit` in the same job as another repository's reusable workflow | One compromised step or repository gets every scope or secret |
 | Unpinned base images (including `ARG` defaults), Compose images (also in `x-*` extension fields) and workflow `container:`/`services:`/`docker://` images, Docker container actions (`runs.image: docker://`), `ADD <url>` without `--checksum`, `curl … \| sh` in builds (also `sudo bash`, `/bin/sh` and `\` continuations) | The build executes whatever is served that day |
-| Known vulnerabilities (`--audit`) | Advisories matched against the exact locked versions |
-| Malicious packages (`--audit` with osv-scanner) | OSV includes OpenSSF malicious-package reports (`MAL-` IDs), reported as High |
+| Known security advisories (`--audit`) | Advisories matched against the exact locked versions |
+| Compromised packages (`--audit` with osv-scanner) | OSV includes OpenSSF compromised-package reports (`MAL-` IDs), reported as High |
 | Abandoned packages (Composer) | No fixes will come |
 
 `--audit` runs these tools:
 
-- `osv-scanner`, preferred (every ecosystem, malicious-package data), given
+- `osv-scanner`, preferred (every ecosystem, compromised-package data), given
   each lockfile with `-L` rather than a directory
 - `composer audit` always, on `composer.lock` (only for abandoned packages when
   OSV covered the lock)
@@ -121,6 +121,6 @@ Audit constraints:
 - State application (`F-*`) and dependency (`D-*`) counts separately in the
   chat summary, so scanner volume does not hide the code findings; the
   dashboard and assessment already split the two parts by ID prefix
-- A vulnerable package that is a dev-only dependency is still reported; say it
+- A package with a known advisory that is a dev-only dependency is still reported; say it
   is dev-only in `impact` and lower severity only with a reason
 - Record in `perspectives`: lockfiles audited, tools run, tools not run

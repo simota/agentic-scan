@@ -1,11 +1,11 @@
 # Perspectives — reviewing the estate from more than one angle
 
 **Read when:** CHECKLIST, to choose which perspectives apply; REVIEW, after the
-attack-path trace (`reference/attack-paths.md`), as the coverage sweep; REPORT,
+exposure-path trace (`reference/exposure-paths.md`), as the coverage sweep; REPORT,
 to fill `perspectives` in `findings.json`. Provider specifics are in
 `reference/aws.md`, `reference/gcp.md` and `reference/kubernetes.md`.
 
-Attack paths find what reaches the crown jewels. The perspectives make sure
+Exposure paths find what reaches the critical assets. The perspectives make sure
 nothing outside those paths is skipped. Record every perspective in the report,
 including the ones that found nothing and the ones not run.
 
@@ -19,8 +19,8 @@ including the ones that found nothing and the ones not run.
 | Kubernetes | Are cluster API, RBAC, pod security and network policy holding the same boundaries as the cloud layer? |
 | Serverless and API edge | Does every function URL, API gateway route and managed endpoint require the authentication it should? |
 | Secrets and keys | Are credentials kept out of code, state, variables and environment, and are keys rotated and scoped? |
-| Logging and detection | Would the attack paths found here be recorded and noticed? |
-| Resilience and recovery | Can data be recovered after deletion, encryption by an attacker or a bad apply? |
+| Logging and detection | Would the exposure paths found here be recorded and noticed? |
+| Resilience and recovery | Can data be recovered after deletion, unauthorized encryption or a bad apply? |
 | Governance and guardrails | Do organization-level controls (SCP, org policy, perimeters) block what account-level config allows? |
 | Pipeline and state | Can the IaC state, the modules or the pipeline that applies them be read or altered by someone who should not? |
 | Coverage and drift | What exists or is decided outside the inputs, and how much of the estate did the inputs actually describe? |
@@ -31,7 +31,7 @@ Rules:
 - A perspective that could not be checked from the inputs is `Not checked`
   with what input would be needed (a plan JSON, an org policy export…)
 - Every finding names the perspective that surfaced it in `category`
-- A hunt step covered by an attack path cites it (`AP-…`) in the `note`
+- A hunt step covered by an exposure path cites it (`AP-…`) in the `note`
 - The `note` lists the step IDs applied and each one left out with its reason
   (e.g. `NE1–NE4 via AP-01; NE5 N/A: single VPC, no peering`)
 - A step is sound only when the enforcing setting is cited at `path:line`. A
@@ -91,7 +91,7 @@ provider references.
 |---|---|---|---|---|
 | CW1 | Instance metadata: IMDSv1 allowed, hop limit, GKE metadata concealment / Workload Identity | `metadata_options`, `workload_metadata_config` | IMDSv2 required; GKE uses Workload Identity — because an SSRF on the workload otherwise yields its credentials | CWE-918 |
 | CW2 | Secrets in user data, startup scripts, task definitions, function environment | `user_data`, `metadata_startup_script`, `environment` blocks | Values are references to a secret store — because these fields are readable by anyone with describe permission | CWE-312 |
-| CW3 | Privileged identity on internet-facing compute | Roles attached to public instances, functions, tasks | Internet-facing workloads hold only what they need — because the workload is the first thing attacked | CWE-250 |
+| CW3 | Privileged identity on internet-facing compute | Roles attached to public instances, functions, tasks | Internet-facing workloads hold only what they need — because the workload is the most exposed component | CWE-250 |
 | CW4 | Images and patching: public or unpinned images, OS login, serial port | AMI filters, `image` tags, `enable-oslogin`, `serial-port-enable` | Images are pinned to an owned source; serial port off — because an unpinned image can change under you | CWE-494 |
 
 ### Kubernetes (K8)
@@ -126,7 +126,7 @@ provider references.
 
 | Step | Hunt | Where | Sound when — because | Catalog |
 |---|---|---|---|---|
-| LD1 | Control-plane audit logs: CloudTrail (multi-region, org trail, log validation), GCP Admin Activity and Data Access logs | `aws_cloudtrail`, `google_project_iam_audit_config`, org sinks | Every account/project logs, to a store the workload accounts cannot delete — because attackers delete what they can | CWE-778 |
+| LD1 | Control-plane audit logs: CloudTrail (multi-region, org trail, log validation), GCP Admin Activity and Data Access logs | `aws_cloudtrail`, `google_project_iam_audit_config`, org sinks | Every account/project logs, to a store the workload accounts cannot delete — because a compromised identity can delete whatever it is allowed to | CWE-778 |
 | LD2 | Network and data-access logs: VPC flow logs, S3 access logs, load balancer logs, Cloud SQL logs | Flow log resources, `logging` blocks | Enabled where a High-class path exists — because without them the incident cannot be scoped | CWE-778 |
 | LD3 | Threat detection: GuardDuty, Security Hub, Security Command Center, Config rules | Detector resources, org-level enablement | Enabled org-wide, findings routed to someone — because detection off means a breach is found by a customer | CWE-778 |
 | LD4 | Log retention and integrity | Retention days, bucket lock / object lock, sink destinations | Retention meets the requester's policy; logs immutable — because short retention ends the investigation early | CWE-779 |
@@ -136,7 +136,7 @@ provider references.
 | Step | Hunt | Where | Sound when — because | Catalog |
 |---|---|---|---|---|
 | RR1 | Backups: enabled, retention, cross-account or locked copies (the baseline flags only backups switched off literally, `AWS-RDS-003` / `GCP-SQL-002`; an omitted Cloud SQL `backup_configuration` also leaves them off and is this step's to find) | `backup_retention_period`, AWS Backup plans, Cloud SQL backups, vault lock | Backups exist in a place the production identity cannot delete — because ransomware deletes backups first | CWE-693 |
-| RR2 | Deletion protection on crown-jewel stores | `deletion_protection`, `prevent_destroy`, `force_destroy` | On for crown jewels — because one bad apply or one stolen credential deletes the data | CWE-693 |
+| RR2 | Deletion protection on critical stores | `deletion_protection`, `prevent_destroy`, `force_destroy` | On for critical assets — because one bad apply or one stolen credential deletes the data | CWE-693 |
 | RR3 | Versioning and object lock on buckets holding critical data or state | `versioning`, `object_lock_configuration`, GCS retention policy | On for state and critical data — because overwrite equals deletion without them | CWE-693 |
 
 ### Governance and guardrails (GV)
@@ -145,7 +145,7 @@ provider references.
 |---|---|---|---|---|
 | GV1 | Organization policies: SCPs, GCP org policy constraints, Azure Policy | `aws_organizations_policy`, `google_org_policy_policy` | Guardrails deny the High-class paths found (public buckets, SA key creation, regions, leaving the org) — because account-level config drifts | CWE-693 |
 | GV2 | Account and project structure: prod separated, management account unused for workloads | Organization resources, account factory, folder structure | Workloads never run in the management account — because SCPs do not apply there | CWE-653 |
-| GV3 | Perimeters: VPC Service Controls, resource control policies | `google_access_context_manager_*`, RCPs | Perimeters cover the crown-jewel services, with dry-run results reviewed — because they block exfiltration with valid credentials | CWE-284 |
+| GV3 | Perimeters: VPC Service Controls, resource control policies | `google_access_context_manager_*`, RCPs | Perimeters cover the critical services, with dry-run results reviewed — because they block exfiltration with valid credentials | CWE-284 |
 
 ### Pipeline and state (PS)
 

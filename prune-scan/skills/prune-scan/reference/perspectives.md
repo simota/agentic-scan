@@ -97,7 +97,7 @@ moving a rule into structure is a design change, not a subtraction.
 - DP3 Packages the platform or standard library now covers
   [`platform_replaceable`]
 - DP4 A heavy dependency used for one trivial function; an unused dependency
-  with install scripts or known vulnerabilities (High)
+  with install scripts or known security advisories (High)
 
 ## Configuration and environment (`CF`)
 

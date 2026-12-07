@@ -102,7 +102,7 @@ be supplied in fragments; use `verification_workflow.py` for journal changes.
 Ordinary profile, evidence, run or finding edits leave the journal untouched,
 so relevant input changes become stale instead of silently resealing old work.
 
-The merge is refused (exit 1) when report prose holds a literal attack string:
+The merge is refused (exit 1) when report prose holds a literal trigger string:
 a finding's `title`, `actor`, `request`, `impact`, `fix`, `validation.evidence`,
 any `verification` `reason` or falsification `check`, or reference `title`; a
 `perspectives` `name`, `result` or `note`; a `checked_ok`, `decisions`,
@@ -166,7 +166,7 @@ verified merely because it contains an evidence string.
 `meta.project`, `meta.date` and every finding's `id`, `title`, `severity`,
 `confidence` and `location` are required (`contract_check.py` also requires
 `meta.assessor`: host and model, `SKILL.md` *Run contract*), and `id` must be unique.
-`meta.axis` records whether the requester confirmed the crown jewels severity
+`meta.axis` records whether the requester confirmed the critical assets severity
 is judged against (`confirmed`) or nobody answered and they were assumed
 (`assumed`); any other value is refused. It is optional while merging and
 required by `contract_check.py`, which, while it is `assumed`, also requires
@@ -428,7 +428,7 @@ falsification checks and the existing nonblank `validation.evidence` summary.
 `pass` requires exit code `0` and failure kind `none`; `fail` requires a nonzero
 exit code and a failure kind. Passed and failed runs require evidence. Other
 outcomes remain incomplete, never pass. Record the secure expectation: a
-legitimate vulnerable-case reproduction is a `security` run whose secure
+legitimate insecure-case reproduction is a `security` run whose secure
 assertion fails (`failure_kind: assertion`, positive exit code) through a `real`
 boundary. Infrastructure failures, mocked/unknown boundaries, and an ordinary
 successful process do not establish reproduction.

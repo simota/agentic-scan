@@ -204,9 +204,9 @@ unless actual sources are checked; do not retroactively certify historical work.
 ## Safety boundaries
 
 Keep observations sanitized before storing them. Never include secret values,
-real credentials, unnecessary personal data or working exploit payloads in
+real credentials, unnecessary personal data or working trigger inputs in
 handoffs, submissions or history. `submit` refuses a submission whose text holds
-a literal attack string, and `init`/`invalidate`/`resume` refuse an actor or
+a literal trigger string, and `init`/`invalidate`/`resume` refuse an actor or
 reason that holds one, with the same patterns as a `findings.py merge`. Reports
 redact recognized patterns as a best-effort safeguard; review them before
 sharing.

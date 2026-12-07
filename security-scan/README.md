@@ -18,7 +18,7 @@ RECON ─► CHECKLIST ─► REVIEW ─► VERIFY ─► REPORT
  tenancy                          findings   └─ chat summary
 ```
 
-- **Recon** builds the attack-surface map: stack and versions, every entry point
+- **Recon** builds the entry-point map: stack and versions, every entry point
   with its auth and role guard, how tenant isolation is enforced and what escapes
   it, data sinks, config, dependencies
 - **Perspectives** — fifteen review angles (actor and tenant, role and
@@ -33,7 +33,7 @@ RECON ─► CHECKLIST ─► REVIEW ─► VERIFY ─► REPORT
   It also flags plaintext package sources and disabled TLS checks, literal
   registry credentials, the "pwn request" (a privileged workflow running PR
   code), `permissions: write-all`, `secrets: inherit` and Compose images.
-  With `--audit` it runs osv-scanner (including malicious-package reports),
+  With `--audit` it runs osv-scanner (including compromised-package reports),
   plus `composer audit`, and `npm audit`/`pip-audit` as fallbacks for locks
   OSV did not cover, and lists every audit it could not run
 - **Validation** — every finding gets a verdict (`Valid`, `Likely`,
@@ -54,7 +54,7 @@ RECON ─► CHECKLIST ─► REVIEW ─► VERIFY ─► REPORT
   failing a secure assertion for the right reason before the fix, passing after,
   and passing positive-control and regression cases. Recorded `Fixed` remains
   separate from evidenced retest completion. Owned local or throwaway code only;
-  synthetic fixtures and inert inputs, never a working exploit
+  synthetic fixtures and inert inputs, never working misuse code
   (`reference/fix-verification.md`)
 - **Reproducibility bundles** *(on explicit request)* — generate deterministic
   synthetic seed data, reproduction and cleanup scripts, a hash-bound manifest,
@@ -200,14 +200,14 @@ python3 skills/security-scan/scripts/expert_audit.py out \
   --evidence-root out --evidence-repository /path/to/repo
 ```
 
-The records prove the process was recorded, not that every vulnerability was
+The records prove the process was recorded, not that every security weakness was
 found; the report never states a detection rate.
 
 ### Detection benchmark evidence
 
 Maintainers can validate already-recorded, independently adjudicated static
 source-review runs with `make detection-benchmark`. The offline fixture models
-both vulnerable and reviewed benign source locations and emits sealed JSON plus
+both insecure and reviewed secure source locations and emits sealed JSON plus
 a human TP/FP/FN/TN summary with precision, recall, F1, false-positive rate,
 spread across three runs, input/model/condition identity, and recorded cost.
 Unsettled findings stay non-scoring candidates. This is mechanism evidence for
@@ -391,13 +391,13 @@ counts and remaining gaps. Aggregate completion covers every planned scope cell
 and every current candidate workflow; missing workflows and changed inputs block
 readiness. Zero candidates stays held. Distinct actor names are declarations,
 not authenticated identities, and three passes imply no accuracy percentage,
-security guarantee or complete vulnerability detection. The CLI accepts review
+security guarantee or complete security-weakness detection. The CLI accepts review
 records and does not call AI providers or execute target tests.
 
 See [the profile and handoff guide](skills/security-scan/reference/three-pass-check.md)
 for the schema, scope-challenge aggregation, safe local workflow and limitations.
 `make benchmark` checks deterministic synthetic acceptance/hold cases; its results
-measure these record-handling rules, not vulnerability detection accuracy.
+measure these record-handling rules, not security-weakness detection accuracy.
 
 ### Ordered verification handoffs
 
@@ -492,7 +492,7 @@ Source can be verified only against a clean commit; dirty source pins are not
 supported. Nothing is fetched over the network, and no Git hooks, target
 application or recorded commands are run. Matching runtime or environment hashes
 do not prove that logged events, the executed code or the environment conditions
-are true, and a source match does not prove that a vulnerability exists. See
+are true, and a source match does not prove that a security weakness exists. See
 [the safety limits and an example that uses only a new synthetic Git repository](skills/security-scan/reference/evidence-integrity.md).
 The synthetic hashes in the bundled samples cannot verify real files.
 
@@ -556,7 +556,7 @@ make deps TARGET=/path/to/repo AUDIT=1
 
 `--audit` sends the package list to public advisory databases. Install
 [osv-scanner](https://github.com/google/osv-scanner) for every-ecosystem
-coverage and malicious-package detection. Without it, installed Composer, npm
+coverage and compromised-package detection. Without it, installed Composer, npm
 and pip-audit tools provide limited fallbacks. Automatic `cargo audit` execution
 is disabled: Cargo lockfiles require OSV coverage, otherwise the audit is
 recorded in `not_run` rather than running Cargo against the target checkout.
@@ -587,7 +587,7 @@ Python lockfiles (`uv.lock`, `poetry.lock`, `Pipfile.lock`, `pdm.lock`) require
 OSV coverage; the scanner never substitutes its own Python environment. Errors
 and malformed results from fallback tools are recorded in `not_run`. Use
 `--audit --strict` to exit `3` when any audit is incomplete (JSON output is still
-written); `--strict` is a completeness check, not a vulnerability severity gate.
+written); `--strict` is a completeness check, not a severity gate.
 The default remains exit `0` after a completed scan invocation.
 
 Shared lockfiles are associated with explicitly declared Cargo and npm/Yarn
@@ -613,9 +613,9 @@ scan because source and configuration may have changed.
 ```
 skills/security-scan/
   SKILL.md                     phases, decisions, rules, outputs
-  reference/recon.md           building the attack-surface map
+  reference/recon.md           building the entry-point map
   reference/perspectives.md    the review perspectives
-  reference/dependencies.md    dependency, vulnerability and supply-chain review
+  reference/dependencies.md    dependency, advisory and supply-chain review
   reference/validation.md      verdicts and how each finding is validated
   reference/verification-workflow.md conditions, falsification and decision handoffs
   reference/three-pass-check.md optional discovery/conditions/challenge coverage profile
@@ -631,7 +631,7 @@ skills/security-scan/
   reference/coverage-trace.md  ASVS / API Top 10 / CWE Top 25 mapped to perspectives and hunt steps
   scripts/deps_scan.py         dependency inventory, supply-chain checks, audits (stdlib only)
   scripts/scan_run.py          private checkpoints, command deadlines and staged publication (POSIX)
-  scripts/findings.py          merges JSON fragments into findings.json; refuses literal attack strings;
+  scripts/findings.py          merges JSON fragments into findings.json; refuses literal trigger strings;
                                renumber restores the F-* severity order
   scripts/evidence_capture.py  assessed-revision source -> evidence/ and schema-2 records
   scripts/contract_check.py    run-contract gate shared by every host
@@ -653,7 +653,7 @@ skills/security-scan/
   scripts/three_pass.py        three-pass coverage profile checks
   scripts/invariant_ledger.py  opt-in invariant ledger and static-reproduction checks
   scripts/url_redaction.py     URL credential, query and fragment redaction for reports
-  scripts/payloads.py          literal attack strings refused by merges and workflow submissions
+  scripts/payloads.py          literal trigger strings refused by merges and workflow submissions
   scripts/report_style.py      stylesheets in report_assets/ as inline CSS
   scripts/report_pdf.py        PDF engine (headless Chrome, else WeasyPrint)
   scripts/report_output.py     safe writes into a report directory

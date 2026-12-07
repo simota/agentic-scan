@@ -11,7 +11,7 @@ dashboard and a report. None of them edits the code under review.
 | [`architecture-scan`](architecture-scan/) | Modules, dependencies and data ownership; layering, coupling, failure handling, operability |
 | [`bug-scan`](bug-scan/) | How bugs entered, from git history; the same entry points still present in code; a defect register |
 | [`data-integrity-scan`](data-integrity-scan/) | Write paths, schema and migrations; missing constraints, transaction gaps, lost updates |
-| [`infra-security-scan`](infra-security-scan/) | Terraform/OpenTofu, CloudFormation and Kubernetes config; exposure, identity, attack paths |
+| [`infra-security-scan`](infra-security-scan/) | Terraform/OpenTofu, CloudFormation and Kubernetes config; exposure, identity, exposure paths |
 | [`logic-scan`](logic-scan/) | Business rules; wrong results on realistic input, each with a counterexample |
 | [`performance-scan`](performance-scan/) | Hot paths; N+1 and unbounded queries, indexes, blocking I/O, caching, bundles |
 | [`privacy-scan`](privacy-scan/) | Personal data and where it flows; minimisation, consent, retention, third-party sharing |

@@ -155,7 +155,7 @@ out" is not evidence.
 |---|---|---|
 | EV1 | No eval, golden set or snapshot test covers this prompt | One exists (cite it) |
 | EV2 | Tests mock the model and so cannot catch prompt regressions | At least one check exercises the real prompt text (snapshot) or the real model (eval) |
-| EV3 | The eval covers only happy-path inputs | It includes the hard and adversarial cases the prompt mentions |
+| EV3 | The eval covers only happy-path inputs | It includes the hard and hostile-input cases the prompt mentions |
 | EV4 | No record of which prompt version produced which results | Prompts are versioned and results reference the version |
 
 ### Maintainability (MT)

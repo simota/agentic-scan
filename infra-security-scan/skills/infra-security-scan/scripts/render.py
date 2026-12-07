@@ -669,7 +669,7 @@ LABELS = {
 
 # The "How to read the levels" section of both pages: one line per severity
 # (condensed from the severity table in SKILL.md, which it must follow) and per
-# confidence (reference/attack-paths.md §4), then the closing lines.
+# confidence (reference/exposure-paths.md §4), then the closing lines.
 LEGEND = {
     "en": {
         "High": "An entry actor that needs nothing beyond what the internet, any cloud account or any organization "

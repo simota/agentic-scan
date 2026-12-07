@@ -32,9 +32,9 @@ how sure the finding is — or, when only a plan is asked for, a checklist
 tailored to this app.
 
 It never deletes anything. Removal is a separate, later request. Speed, structure
-and coupling, and vulnerabilities are out of scope here: they belong to a
+and coupling, and security weaknesses are out of scope here: they belong to a
 performance review, an architecture review and a security review (a liability
-found here is reported for its cost of keeping, not audited as a vulnerability).
+found here is reported for its cost of keeping, not audited as a security weakness).
 
 Phases: `RECON → UNITS → CHECKLIST → REVIEW → VERIFY → REPORT`.
 
@@ -80,7 +80,7 @@ Phases: `RECON → UNITS → CHECKLIST → REVIEW → VERIFY → REPORT`.
 
 | Severity | When (the cost of keeping the element) |
 |---|---|
-| High | An unneeded element that is an active liability: a reachable unused endpoint, debug route or admin feature with privileges or data access; an unused dependency with install scripts or a known vulnerability; a flag or finished experiment whose dead code still executes in production; secret-bearing configuration for a removed service; an unused OAuth scope, webhook or integration that still grants access or accepts writes |
+| High | An unneeded element that is an active liability: a reachable unused endpoint, debug route or admin feature with privileges or data access; an unused dependency with install scripts or a known security advisory; a flag or finished experiment whose dead code still executes in production; secret-bearing configuration for a removed service; an unused OAuth scope, webhook or integration that still grants access or accepts writes |
 | Medium | A significant ongoing cost: a whole unused feature, module or screen; a duplicated implementation that diverges (a copied workaround included); a permanently-on or -off flag with both branches maintained; an unused heavy dependency; data kept with no reader; a used feature that serves a documented non-goal; a mechanism built far beyond the core jobs' scale that people must keep working |
 | Low | Local cleanup: a dead function, an unused CSS class, asset or locale key, commented-out code, a workaround or caveat comment, a stale script or target, a skipped test, an unread setting, an abstraction with one implementation; or a Medium-class cost confined to one small component |
 | Info | No ongoing cost today: an orphan note, a naming leftover, a candidate kept on purpose and recorded for the next review |

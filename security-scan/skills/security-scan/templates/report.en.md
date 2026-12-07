@@ -1,11 +1,11 @@
 <!--
-Reports detected vulnerabilities to the owner, a security contact or a manager (email, private ticket,
+Reports detected security weaknesses to the owner, a security contact or a manager (email, private ticket,
 Security Advisory). One report can carry several findings. Copy the counts and each finding from
 findings.json (or the dashboard's copy button) so the report never disagrees with the dashboard.
 
 Before sending:
 - Every recipient can already read the repository; otherwise remove source excerpts
-- No working attack payloads and no secret values
+- No working trigger inputs and no secret values
 - Unverified, Likely and Unlikely findings are not written as established facts
 -->
 
@@ -44,10 +44,10 @@ No requests were sent to any deployed environment.
 
 | Severity | When |
 |---|---|
-| High | An anonymous or ordinary signed-in actor, with nothing beyond what any account has, can read or alter another actor's crown-jewel data, take over an account, bypass authentication or payment, or reach code, SQL or command execution; also an internet-facing end-of-life runtime or framework, or a malicious package. |
-| Medium | A High-class impact that needs one condition the attacker does not control (victim interaction or knowledge, an unconfirmed setting, a non-admin privileged role), or direct impact on lower-value data or business rules. |
+| High | An anonymous or ordinary signed-in actor, with nothing beyond what any account has, can read or alter another actor's critical data, take over an account, bypass authentication or payment, or reach code, SQL or command execution; also an internet-facing end-of-life runtime or framework, or a compromised package. |
+| Medium | A High-class impact that needs one condition the acting party does not control (victim interaction or knowledge, an unconfirmed setting, a non-admin privileged role), or direct impact on lower-value data or business rules. |
 | Low | A defense-in-depth gap, low-value disclosure, or a path that needs an admin, an insider or an unlikely chain. |
-| Info | A hardening note with no attacker path. |
+| Info | A hardening note with no exposure path. |
 
 | Confidence | Meaning |
 |---|---|
@@ -55,7 +55,7 @@ No requests were sent to any deployed environment.
 | Environment-dependent | The condition depends on a deployment setting (proxy, trusted header, debug flag, storage ACL); the finding names the setting to check. |
 | Suspected | Signals point to the issue but it is not confirmed; the finding says what would confirm it. |
 
-Severity and confidence are graded separately: confidence never raises or lowers severity. Each further condition the attacker does not control lowers severity one level.
+Severity and confidence are graded separately: confidence never raises or lowers severity. Each further condition the acting party does not control lowers severity one level.
 
 <!-- Keep the next line only when the severity axis is assumed. -->
 Severity rests on an assumed list; see decisions.

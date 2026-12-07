@@ -2,7 +2,7 @@
 
 **Read when:** after a finding is supported (`reference/validation.md`) and the
 requester explicitly wants to confirm a fix. The deliverable is a local
-regression test plus evidence of what ran, not an attack tool.
+regression test plus evidence of what ran, not a tool aimed at other systems.
 
 ## Preconditions (all required)
 
@@ -21,7 +21,7 @@ regression test plus evidence of what ran, not an attack tool.
 
 ## What a good verification test is
 
-Encode the *secure expectation* as an assertion so the vulnerable behavior is
+Encode the *secure expectation* as an assertion so the insecure behavior is
 what makes it fail:
 
 | Finding class | The test asserts (the secure outcome) |
@@ -46,7 +46,7 @@ actor can still perform the intended action on its own resource.
    authorization, authentication and tenancy layers being assessed. Do not mock
    the very control the test is intended to check. Stub only unrelated external
    services, and record which layers were exercised and which were stubbed
-3. **Observe the original failure.** On the pinned vulnerable revision, the
+3. **Observe the original failure.** On the pinned unfixed revision, the
    secure assertion must fail because the recorded prohibited behavior occurred.
    Save expected and observed results and the failure kind. Missing dependencies,
    syntax errors, timeouts, setup errors and undiscovered tests are not valid red

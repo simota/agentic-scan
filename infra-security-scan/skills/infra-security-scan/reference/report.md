@@ -5,9 +5,9 @@ Write in the requester's language.
 
 ## Checklist deliverable
 
-- First line: how many crown jewels, entry actors and attack-path hypotheses,
+- First line: how many critical assets, entry actors and exposure-path hypotheses,
   how many perspectives apply, and that suspicions are unverified
-- **Attack-path hypotheses first**: `AP-nn: actor → … → jewel`, with the first
+- **Exposure-path hypotheses first**: `AP-nn: actor → … → asset`, with the first
   edge to check and the files to read
 - Then one section per applicable perspective, most important first, listing
   only the hunt steps no hypothesis covers; perspectives judged N/A with a reason
@@ -17,22 +17,22 @@ Write in the requester's language.
 
 ## Findings report (chat summary)
 
-1. **First line** — severity counts, open attack paths, scope (accounts /
+1. **First line** — severity counts, open exposure paths, scope (accounts /
    projects / environments), and that the review was static from configuration
 2. **Evidence line** — inputs read (IaC at commit, plan JSON, snapshots with
    capture time), what was re-read, what stays unknown, the scratch directory
    used, and any step the host refused (with what was done instead)
-3. **Open attack paths** — `AP-nn` entry → jewel, with the findings that open it
+3. **Open exposure paths** — `AP-nn` entry → asset, with the findings that open it
 4. **Findings, by severity**:
 
    ```
    [High|Medium|Low|Info][Confirmed|Environment-dependent|Suspected] title
      resource: address(es)            location: path:line
-     attack paths: AP-nn, or "none"   perspective: category
+     exposure paths: AP-nn, or "none"   perspective: category
      actor: entry actor and preconditions
      path: numbered edges, each with path:line
      contrast: a sibling configured soundly (path:line) or "none"
-     impact: expected vs actual; what the actor can do to which jewel
+     impact: expected vs actual; what the actor can do to which critical asset
      verdict: Valid / Likely / … with the evidence summary
      fix: one line — the boundary restored and where
      regression: the policy-as-code assertion
@@ -54,14 +54,14 @@ When the run compares with an earlier assessment (`SKILL.md` *Decide first*),
 the findings report opens with the comparison, from
 `scripts/compare.py <previous-out> <out>` (`--format markdown` pastes as is):
 
-1. **First line** — severity counts and open attack paths, previous → current,
+1. **First line** — severity counts and open exposure paths, previous → current,
    and the dates and commits compared
 2. **Resolved** — each with its earlier ID and location, stated as "no longer in
    the configuration", not "fixed in production", unless a plan or snapshot of
    the deployed state was read
 3. **New, reopened and regraded** — current IDs, worst first; a reopened finding
    says why the earlier exclusion no longer holds
-4. **Attack paths** — paths now `blocked` and the edge that closed them; paths
+4. **Exposure paths** — paths now `blocked` and the edge that closed them; paths
    newly `open`
 5. **No longer in the inputs** — findings whose file this run did not read: out
    of scope or removed, not resolved; say which
@@ -98,7 +98,7 @@ Always, when true:
 - Zero findings is not an all-clear
 
 Never print secret values; location and kind only. Describe permission chains
-and fix directions, not exploitation steps.
+and fix directions, not step-by-step misuse instructions.
 
 Source excerpts omit JSON/YAML documents with CloudFormation `NoEcho` metadata
 unless its value is explicitly false (boolean or string). Unresolved values,

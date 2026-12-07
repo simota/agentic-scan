@@ -100,7 +100,7 @@ edition the requester uses.
 ## Logging and detection
 
 - `google_project_iam_audit_config` / `google_organization_iam_audit_config`:
-  Data Access logs (`DATA_READ`, `DATA_WRITE`) for crown-jewel services;
+  Data Access logs (`DATA_READ`, `DATA_WRITE`) for critical services;
   exempted members
 - `google_logging_organization_sink` / `_project_sink` to a locked bucket
   (`google_logging_project_bucket_config` `locked`, `retention_days`)

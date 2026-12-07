@@ -1,4 +1,4 @@
-# Recon: the attack-surface map
+# Recon: the entry-point map
 
 **Read when:** RECON, before any finding is written. A handler cannot be
 judged without knowing who can reach it, so nothing in later phases is
@@ -141,7 +141,7 @@ advisory audit is `deps_scan.py --audit` at the end of REVIEW
 (`reference/dependencies.md`). Do not run ecosystem audit tools such as
 `cargo audit`, `bundle audit` or `npm audit` against the checkout yourself:
 `deps_scan.py` runs only the ones it can isolate and records the rest in
-`not_run`. The audit needs network access to vulnerability databases; if that
+`not_run`. The audit needs network access to advisory databases; if that
 is unavailable, record the versions and say the audit was not run.
 
 ## 10. Rules the app enforces

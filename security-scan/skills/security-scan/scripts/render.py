@@ -125,22 +125,22 @@ LABELS["en"].update({
     "legend_severity": "Severity",
     "legend_confidence": "Confidence",
     "legend_sev_High": "An anonymous or ordinary signed-in actor, with nothing beyond what any account has, "
-                       "can read or alter another actor's crown-jewel data, take over an account, bypass "
+                       "can read or alter another actor's critical data, take over an account, bypass "
                        "authentication or payment, or reach code, SQL or command execution; also an "
-                       "internet-facing end-of-life runtime or framework, or a malicious package.",
-    "legend_sev_Medium": "A High-class impact that needs one condition the attacker does not control (victim "
+                       "internet-facing end-of-life runtime or framework, or a compromised package.",
+    "legend_sev_Medium": "A High-class impact that needs one condition the acting party does not control (victim "
                          "interaction or knowledge, an unconfirmed setting, a non-admin privileged role), or "
                          "direct impact on lower-value data or business rules.",
     "legend_sev_Low": "A defense-in-depth gap, low-value disclosure, or a path that needs an admin, an insider "
                       "or an unlikely chain.",
-    "legend_sev_Info": "A hardening note with no attacker path.",
+    "legend_sev_Info": "A hardening note with no exposure path.",
     "legend_conf_Confirmed": "The code as read shows the condition; it does not depend on a deployment setting.",
     "legend_conf_Environment-dependent": "The condition depends on a deployment setting (proxy, trusted header, "
                                          "debug flag, storage ACL); the finding names the setting to check.",
     "legend_conf_Suspected": "Signals point to the issue but it is not confirmed; the finding says what would "
                              "confirm it.",
     "legend_separate": "Severity and confidence are graded separately: confidence never raises or lowers severity. "
-                       "Each further condition the attacker does not control lowers severity one level.",
+                       "Each further condition the acting party does not control lowers severity one level.",
     "legend_assumed": "Severity rests on an assumed list; see decisions.",
 })
 LABELS["ja"].update({
@@ -148,19 +148,19 @@ LABELS["ja"].update({
     "legend_severity": "重大度",
     "legend_confidence": "確度",
     "legend_sev_High": "匿名または通常のログイン利用者が、どのアカウントにもある権限だけで、他者の重要データ"
-                       "（クラウンジュエル）の閲覧・改ざん、アカウント乗っ取り、認証や決済の回避、コード・SQL・"
+                       "の閲覧・改ざん、アカウント乗っ取り、認証や決済の回避、コード・SQL・"
                        "コマンドの実行に到達できる。インターネットに公開されたサポート終了のランタイム・"
-                       "フレームワーク、悪意あるパッケージも含む。",
-    "legend_sev_Medium": "High と同等の影響だが攻撃者が制御できない条件が1つ必要（被害者の操作や被害者固有の情報、"
+                       "フレームワーク、侵害されたパッケージも含む。",
+    "legend_sev_Medium": "High と同等の影響だが操作主体が制御できない条件が1つ必要（被害者の操作や被害者固有の情報、"
                          "未確認の設定、管理者以外の特権ロール）、または価値の低いデータや業務ルールへの直接の影響。",
     "legend_sev_Low": "多層防御の不備、価値の低い情報の露出、または管理者・内部者・起こりにくい連鎖を要する経路。",
-    "legend_sev_Info": "攻撃経路のない堅牢化の提案。",
+    "legend_sev_Info": "到達経路のない堅牢化の提案。",
     "legend_conf_Confirmed": "読んだコードで条件が示され、デプロイ時の設定に依存しない。",
     "legend_conf_Environment-dependent": "デプロイ時の設定（プロキシ、信頼するヘッダー、デバッグフラグ、"
                                          "ストレージの ACL）次第で成立する。確認すべき設定を指摘に明記する。",
     "legend_conf_Suspected": "兆候はあるが未確認。何を確かめれば確定するかを指摘に明記する。",
     "legend_separate": "重大度と確度は別々に判定します。確度によって重大度は上下しません。"
-                       "攻撃者が制御できない条件が1つ増えるごとに重大度は1段階下がります。",
+                       "操作主体が制御できない条件が1つ増えるごとに重大度は1段階下がります。",
     "legend_assumed": "重大度は依頼者が確認していない一覧（仮定）に基づきます。「判断が必要な事項」を参照してください。",
 })
 

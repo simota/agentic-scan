@@ -20,7 +20,7 @@ uses, never from memory.
 | `aws_db_instance`, `aws_rds_cluster_instance`, `aws_redshift_cluster`, `aws_elasticsearch_domain` / `aws_opensearch_domain` | `publicly_accessible`, `vpc_options` absent | Public data store |
 | `aws_lb_listener` | `protocol`, `ssl_policy`, default action | HTTP without redirect; TLS policy older than TLS 1.2 |
 | `aws_eks_cluster` | `vpc_config.endpoint_public_access`, `public_access_cidrs` | Public endpoint open to `0.0.0.0/0` |
-| `aws_vpc_endpoint` | `policy` | `*` principal and action where the endpoint is the private path to a crown jewel |
+| `aws_vpc_endpoint` | `policy` | `*` principal and action where the endpoint is the private path to a critical asset |
 | `aws_default_security_group` | ingress / egress | Default SG with rules (it is attached by default) |
 
 ## Identity and privilege
@@ -98,7 +98,7 @@ uses, never from memory.
 
 - `aws_cloudtrail`: `is_multi_region_trail`, `is_organization_trail`,
   `enable_log_file_validation`, `kms_key_id`, `include_global_service_events`,
-  data events for crown-jewel buckets
+  data events for critical buckets
 - `aws_flow_log` per VPC; S3 `aws_s3_bucket_logging`; ALB `access_logs`
 - `aws_guardduty_detector` (+ organization admin), `aws_securityhub_account`,
   `aws_config_configuration_recorder`, `aws_accessanalyzer_analyzer`

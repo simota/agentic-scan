@@ -4,7 +4,7 @@ An agent skill for a **static, read-only security review of cloud
 infrastructure from its configuration** — Terraform / OpenTofu (`.tf`, `.tofu`), plan JSON,
 CloudFormation, Kubernetes manifests, and read-only config exports — for AWS,
 GCP and Kubernetes (Azure by checklist only). It maps exposure, identity and trust,
-traces attack paths from entry actors to crown-jewel data, and delivers a chat
+traces exposure paths from entry actors to critical data, and delivers a chat
 summary, an interactive dashboard and an assessment PDF.
 
 > Use it only on infrastructure you own or are authorized to assess. The skill
@@ -18,7 +18,7 @@ out of scope. It works in phases, records first and renders a fixed report shape
 
 ```
 RECON ─► CHECKLIST ─► REVIEW ─► VERIFY ─► REPORT
-estate    attack-path   trace     4 claims   findings.json
+estate    exposure-path   trace     4 claims   findings.json
 map,      hypotheses,   edges,    + falsify  ├─ dashboard.html
 iac_scan  perspectives  sweep                ├─ assessment.pdf
 baseline                perspectives         └─ chat summary
@@ -28,8 +28,8 @@ baseline                perspectives         └─ chat summary
   resource with `path:line`, the state backend and the apply pipeline, and
   builds three maps: exposure (what the internet reaches), identity (who can
   become what) and trust (who outside can come in)
-- **Attack paths** (`reference/attack-paths.md`) — the core difference from a
-  rule scanner. For each crown jewel and each entry actor (internet, any cloud
+- **Exposure paths** (`reference/exposure-paths.md`) — the core difference from a
+  rule scanner. For each critical asset and each entry actor (internet, any cloud
   principal, organization member, CI identity, third party, compromised
   workload, cluster tenant) the path is traced edge by edge — network, assume/impersonate,
   permission, resource policy, credential, escalation — and recorded as open,
@@ -72,7 +72,7 @@ baseline                perspectives         └─ chat summary
 - **Re-assessment** — after a remediation round, `scripts/compare.py` matches
   the new record against the earlier one by content (IDs are renumbered each
   run) and lists what was resolved, what is new, reopened or regraded, and
-  which attack paths opened or closed; `render.py --previous` opens both
+  which exposure paths opened or closed; `render.py --previous` opens both
   reports with that comparison and adds a change filter to the register, and
   `--fail-on <severity>` gates a retest on regressions
 - **Issue drafts** — `scripts/issues.py` fills `templates/issue.<lang>.md` once
@@ -82,7 +82,7 @@ baseline                perspectives         └─ chat summary
 - **SARIF export** — `scripts/sarif.py` writes the record as one SARIF 2.1.0
   log for GitHub code scanning, GitLab, Azure DevOps or an editor's SARIF
   viewer: each finding on its `path:line` with severity, fix and evidence,
-  attack paths as code flows, and a fingerprint built from the root cause (not
+  exposure paths as code flows, and a fingerprint built from the root cause (not
   the renumbered ID) so an alert keeps its identity across re-assessments.
   Excluded and covered findings are written as suppressed, closing alerts an
   earlier upload raised. Written to scratch for the requester to upload
@@ -143,7 +143,7 @@ The dashboard and the assessment use the shared report format of
 the journal-style assessment (numbered sections, captioned booktabs tables, one mincho face for
 both scripts) and the dashboard in the same system. The stylesheets, PDF
 engine and safe writes live in (`report_style.py`, `report_pdf.py`, `report_output.py`) next to `skills/infra-security-scan/scripts/render.py`;
-`render.py` adds only the rules for infra-security-scan's own records (attack paths,
+`render.py` adds only the rules for infra-security-scan's own records (exposure paths,
 perspective status, covered and excluded rows). The dashboard opts into the
 stylesheet's application shell: a sticky app bar, a contents sidebar with per-severity
 counts that filter the register, pinned register filters and column heads, and
@@ -155,7 +155,7 @@ hide details). These modules are maintained in this repository; edit them in pla
 ```
 skills/infra-security-scan/
   SKILL.md                 run contract, phases, severity, decisions
-  reference/               recon, attack paths, perspectives, AWS, GCP,
+  reference/               recon, exposure paths, perspectives, AWS, GCP,
                            Kubernetes/Azure, snapshots, validation, schema, report
   scripts/iac_scan.py      inventory + baseline rules (I-*)
   scripts/findings.py      merge finding fragments into findings.json

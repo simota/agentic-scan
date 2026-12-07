@@ -30,7 +30,7 @@ The decision stage is not a fourth required identity. Labels and journal hashes
 are declarations and consistency checks, not authentication of people, agents,
 independence or events. No numerical accuracy or detection-rate claim follows
 from three passes. Completion describes only the supplied records and declared
-scope, not complete security coverage or proof that no vulnerability was missed.
+scope, not complete security coverage or proof that no security weakness was missed.
 
 ## Opt in and record discovery
 
@@ -177,7 +177,7 @@ identity are true.
 In the security-scan source repository, `make benchmark` runs deterministic
 fixture-based checks of profile gates.
 The fixture outcomes test the implementation's acceptance and hold rules; they
-are not a measured vulnerability detection rate and are not real assessment
+are not a measured security-weakness detection rate and are not real assessment
 results. No target application, provider API or external scanner is executed.
 `make check` runs the broader offline suite; required Chromium/PDF checks are
 separately enforced by the CI report runner.

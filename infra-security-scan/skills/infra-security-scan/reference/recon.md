@@ -53,8 +53,8 @@ of the final configuration.
 ## 3. Resource inventory
 
 One row per resource: address, type, environment, `path:line`, and three
-columns filled in later — *Exposure* (§4), *Identity* (§5), *Holds* (crown
-jewel or not). Group rows into review units: environment × provider, plus the
+columns filled in later — *Exposure* (§4), *Identity* (§5), *Holds* (critical
+asset or not). Group rows into review units: environment × provider, plus the
 cross-cutting unit.
 
 ## 4. Exposure map — what the internet reaches
@@ -94,7 +94,7 @@ is `UNKNOWN`.
 - Resource policies naming other accounts or organization-wide principals
 - Third-party integrations (monitoring vendors, CI SaaS, backup vendors)
 
-## 7. Crown jewels
+## 7. Critical assets
 
 For each, name the resource address and where it lives:
 
@@ -102,7 +102,7 @@ For each, name the resource address and where it lives:
 - Secrets managers, KMS keys, parameter stores
 - Organization / account / project admin capability, cluster admin
 - The IaC state and the apply pipeline (admin of everything they manage)
-- Backups and logs (deleting them completes an attack)
+- Backups and logs (deleting them erases the record of an incident)
 
 ## 8. Guardrails
 

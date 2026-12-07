@@ -24,7 +24,7 @@ correspondence with a local commit, but do not execute that revision.
 
 Only explicitly requested owned-local or throwaway work is in scope. A static
 review or report-rendering request does not authorize execution. Never use real
-customer records, secrets, working exploit inputs, shared/staging/production
+customer records, secrets, working trigger inputs, shared/staging/production
 databases or third-party targets. The synthetic bundle uses only its own known
 scratch files. Project-specific tests need the separate authorization and
 boundary requirements in `reference/fix-verification.md`.
@@ -221,7 +221,7 @@ already identical owned fixture and cleaning an absent fixture are idempotent;
 changed database bytes or unexpected scratch data are refused. An exclusive
 fixture lock prevents cooperating commands from overlapping; a lock left after
 a killed process needs manual inspection before removal. These are accidental-
-misuse guards, not protection against a malicious same-user process racing the
+misuse guards, not protection against a hostile same-user process racing the
 filesystem.
 
 Fixture paths used by the scripts are relative to their bundle, not the
@@ -348,7 +348,7 @@ or running it:
    blocked, unsupported and contrary observations.
 5. Restrict seeding and cleanup to explicitly owned disposable fixtures. Do not
    implement a generic URL/host runner, arbitrary shell command, destructive
-   database reset or exploit-payload generator.
+   database reset or trigger-input generator.
 6. Export sanitized evidence for independent review, preserving the exercised
    boundary and limitations. Do not auto-promote the finding or remediation.
 

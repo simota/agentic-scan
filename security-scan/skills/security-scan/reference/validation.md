@@ -96,13 +96,13 @@ on its own.
 - A retest's after-fix, positive-control and regression runs must be recorded
   no earlier than the before-fix failure they retest (`retest_order_invalid`)
 - Store only sanitized observations. Never store secrets, real credentials,
-  unnecessary personal data or working exploit payloads in evidence or logs
+  unnecessary personal data or working trigger inputs in evidence or logs
 
 ## Static support, isolated reproduction and unknown environments
 
 Static support can establish a finding without a runtime test when every
 necessary claim is supported. Label that basis explicitly. It does not mean
-that an exploit was run or that the deployed configuration was observed.
+that a reproduction was run against a live system or that the deployed configuration was observed.
 
 Runtime evidence can establish an **isolated local reproduction** only when its
 recorded case, target revision, environment, expected/observed result and
@@ -146,7 +146,7 @@ Post-fix runs are linked separately by remediation.
 | `referenced` yes / no / unknown | first-party source searched for the package's namespaces or import paths |
 
 It suggests `Likely` (runtime and used), `Unlikely` (dev-only and not imported)
-or `Unverified`. Malicious-package reports are always `Likely`. For each package
+or `Unverified`. Compromised-package reports are always `Likely`. For each package
 (not just each advisory), the agent or person then:
 
 1. Reads the advisory's affected function, option or input

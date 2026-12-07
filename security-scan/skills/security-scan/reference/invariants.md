@@ -264,13 +264,13 @@ the schema does not change:
 |---|---|
 | `actor` | Who, with which role and tenant |
 | `request` | `Preconditions:` numbered steps that create the state that must exist first (a record owned by another tenant, a plan, a status). `Steps:` numbered; each is method + path + parameter names, with placeholders for values (`<other tenant's invoice id>`, `<any positive integer>`); for non-HTTP paths, the job, command or message type and its fields. `Contrast:` the sibling path that enforces the invariant, with `path:line` (from §3a), or `none — uniformly absent` |
-| `impact` | **Expected** first, then **actual**, using those words (`期待` … `実際` in Japanese): expected is what the invariant requires (ideally what the contrast path does: 403/404, rejection, unchanged state); actual is what the code at `location` does instead, citing the chain handler → service → query `path:line`; then the bounded impact against the crown jewels. Name the violated ledger entry, e.g. `violates INV-01` |
+| `impact` | **Expected** first, then **actual**, using those words (`期待` … `実際` in Japanese): expected is what the invariant requires (ideally what the contrast path does: 403/404, rejection, unchanged state); actual is what the code at `location` does instead, citing the chain handler → service → query `path:line`; then the bounded impact against the critical assets. Name the violated ledger entry, e.g. `violates INV-01` |
 | `fix` | First line: the remediation as the invariant restored, in one sentence, with where the check belongs ("apply the check used at `<contrast path:line>`"). Then `Test:` at least one regression-test assertion stated as the secure outcome (`<actor> requesting <placeholder> receives not-found and no data`), red on the current code and green after the fix |
 | `cwe` | The closest CWE (`CWE-<n>`), from the step's *Catalog* in `reference/perspectives.md` or `reference/coverage-trace.md` |
 
 A Japanese report may write the markers as `前提条件：`, `手順：`, `対比：` and
-`テスト：` (ASCII `:` also accepted). Never put working exploit strings, real
-credentials or real customer data in steps; `scripts/findings.py merge` refuses literal attack strings.
+`テスト：` (ASCII `:` also accepted). Never put working trigger strings, real
+credentials or real customer data in steps; `scripts/findings.py merge` refuses literal trigger strings.
 
 Example shape (placeholders, not a payload):
 

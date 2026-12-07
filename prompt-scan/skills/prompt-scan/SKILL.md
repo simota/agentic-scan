@@ -38,7 +38,7 @@ Phases: `RECON → CHECKLIST → REVIEW → VERIFY → REPORT`.
 Neighbours, and where their questions go instead. The line with
 a security review: whether a prompt keeps untrusted text from overriding its
 instructions (delimiters, roles, the order of instructions and data) is a
-finding here; what an attacker reaches once it does — the tools, data and
+finding here; what an untrusted party reaches once it does — the tools, data and
 actions the model is allowed, and whether the code authorizes them — belongs
 to a security review of the application's source (IG5):
 

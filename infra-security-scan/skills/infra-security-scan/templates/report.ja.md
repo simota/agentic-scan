@@ -5,11 +5,11 @@ NotApplicable と、F-* に統合された I-* を除く（ダッシュボード
 
 送る前に確認すること:
 - 宛先が対象アカウント / プロジェクトの情報を見てよい人に限られている
-- シークレットの値、侵入手順を含めていない
+- シークレットの値、不正アクセスの手順を含めていない
 - 未検証（Unverified / Likely / Unlikely）の finding を確定事項として書いていない
 -->
 
-**件名:** [インフラ診断報告] {{meta.project}} — High {{n_high}} 件 / 未遮断の攻撃経路 {{n_open_paths}} 本（{{meta.date}}）
+**件名:** [インフラ診断報告] {{meta.project}} — High {{n_high}} 件 / 未遮断の到達経路 {{n_open_paths}} 本（{{meta.date}}）
 
 ## 1. 要約
 
@@ -38,7 +38,7 @@ NotApplicable と、F-* に統合された I-* を除く（ダッシュボード
 
 構成ファイルの静的レビューであり、クラウド API の呼び出しや稼働中リソースへの通信は行っていません。
 
-## 3. 未遮断の攻撃経路
+## 3. 未遮断の到達経路
 
 <!-- attack_paths のうち status: open のもの。起点 → 到達先、関係する finding。 -->
 - **{{attack_paths[].id}}:** {{attack_paths[].entry}} → {{attack_paths[].target}}（{{attack_paths[].findings}}）

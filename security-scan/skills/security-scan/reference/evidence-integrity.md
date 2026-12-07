@@ -171,7 +171,7 @@ artifacts prevent sufficient structured verification and verified retest.
 Existing claim, pin, independent-review, environment, real-boundary and
 before/after/control requirements still apply. A successful byte check cannot
 satisfy those requirements by itself. A failure does not rewrite the recorded
-verdict or manufacture a contrary vulnerability claim; report the missing or
+verdict or manufacture a contrary security-weakness claim; report the missing or
 failed integrity check alongside the existing findings.
 
 Without this opt-in, existing structured-record behavior remains compatible,
@@ -183,7 +183,7 @@ verified evidence automatically.
 
 ## What a matching hash does not prove
 
-- That a source condition is reachable, exploitable or even a vulnerability.
+- That a source condition is reachable, impactful or even a security weakness.
 - That a log describes an event that happened, that the named command ran, or
   that a runtime observation came from the named commit.
 - That the original environment, fixture, credentials, deployed configuration

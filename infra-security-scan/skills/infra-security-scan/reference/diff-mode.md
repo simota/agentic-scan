@@ -64,7 +64,7 @@ suggest a full run for it.
 
 ## 4. What the diff reaches in this skill
 
-- Resources and modules the diff adds or changes, and the attack paths that pass through them.
+- Resources and modules the diff adds or changes, and the exposure paths that pass through them.
 - Unchanged resources on such a path are read as context, not graded for their own sake.
 - Identity and trust the diff widens: policies, roles, bindings, trust relationships, network rules.
 - A plan JSON of the change, when supplied, outranks reading the IaC diff alone.

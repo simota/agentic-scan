@@ -22,7 +22,7 @@ Before filing:
 | Provider | {{provider}} |
 | Resources | `{{resources}}` |
 | Location | `{{location}}` |
-| Attack paths | {{attack_paths}} |
+| Exposure paths | {{attack_paths}} |
 | Benchmark / CWE | {{controls}} / {{cwe}} |
 | Revision | {{meta.commit}} |
 | Date / assessor | {{meta.date}} / {{meta.assessor}} |
@@ -31,7 +31,7 @@ Before filing:
 
 {{impact}}
 
-## Attack path (static)
+## Exposure path (static)
 
 **Entry actor:** {{actor}}
 

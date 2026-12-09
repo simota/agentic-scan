@@ -1,4 +1,5 @@
 """Black-box regressions for review scope, independent of the parser design."""
+import errno
 import json
 import hashlib
 import os
@@ -199,7 +200,12 @@ class ScopeContract(unittest.TestCase):
         self.commit()
         self.branch()
         name = os.fsdecode(b"bad-\xff.py")
-        self.write(name, "one\ntwo\n")
+        try:
+            self.write(name, "one\ntwo\n")
+        except OSError as error:
+            if error.errno != errno.EILSEQ:
+                raise
+            self.skipTest("this filesystem refuses non-UTF-8 file names (APFS)")
         self.commit("path")
         entry, = self.scope()["files"]
         self.assertEqual(os.fsencode(entry["path"]), b"bad-\xff.py")

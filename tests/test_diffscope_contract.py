@@ -1,4 +1,5 @@
 """Black-box regressions for review scope, independent of the parser design."""
+import errno
 import json
 import hashlib
 import os
@@ -199,7 +200,12 @@ class ScopeContract(unittest.TestCase):
         self.commit()
         self.branch()
         name = os.fsdecode(b"bad-\xff.py")
-        self.write(name, "one\ntwo\n")
+        try:
+            self.write(name, "one\ntwo\n")
+        except OSError as error:
+            if error.errno != errno.EILSEQ:
+                raise
+            self.skipTest("this filesystem refuses non-UTF-8 file names (APFS)")
         self.commit("path")
         entry, = self.scope()["files"]
         self.assertEqual(os.fsencode(entry["path"]), b"bad-\xff.py")
@@ -496,6 +502,28 @@ class ScopeContract(unittest.TestCase):
         self.assertEqual(result.returncode, 2, result.stderr)
         self.assertTrue(self.out.is_symlink())
         self.assertEqual(target.read_text(), "preserve")
+
+    def test_output_under_symlinked_directory_outside_repository_is_written(self):
+        self.write("source.py", "keep\n")
+        self.commit()
+        real = self.directory / "real-scratch"
+        real.mkdir()
+        (self.directory / "scratch").symlink_to(real)
+        result = self.invoke("scope", self.repo, "--base", "HEAD", "--out", self.directory / "scratch" / "diff.json")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(json.loads((real / "diff.json").read_bytes())["tool"], "diffscope")
+
+    def test_output_through_symlinked_directory_into_repository_is_refused(self):
+        self.write("sub/source.py", "keep\n")
+        self.commit()
+        (self.directory / "into-repo").symlink_to(self.repo / "sub")
+        for out in [self.directory / "into-repo" / "diff.json",
+                    self.directory / "into-repo" / ".." / "diff.json"]:
+            with self.subTest(out=out):
+                result = self.invoke("scope", self.repo, "--base", "HEAD", "--out", out)
+                self.assertEqual(result.returncode, 2, result.stderr)
+                self.assertIn(b"outside the reviewed repository", result.stderr)
+        self.assertEqual(self.git("status", "--porcelain", "--untracked-files=all"), b"")
 
     def test_failed_rerun_preserves_previous_output_and_returns_error(self):
         self.write("source.py", "keep\n")

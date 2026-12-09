@@ -828,22 +828,25 @@ def _protected_roots(repo, bare):
 
 def _output_path(out, roots):
     original = Path(out).absolute()
-    # Inspect the original components before normalizing '..': a symlink must
-    # not disappear from the safety check through lexical normalization.
-    for path in [original, *original.parents]:
-        try:
-            info = path.lstat()
-        except FileNotFoundError:
-            continue
-        if stat.S_ISLNK(info.st_mode):
-            raise DiffError(f"output path must not contain symlinks: {os.fspath(path)!r}")
-        if path == original and not stat.S_ISREG(info.st_mode):
-            raise DiffError("output must be a regular file")
-    out = Path(os.path.abspath(original))
-    if any(out == repo or repo in out.parents for repo in roots):
-        raise DiffError("output must be outside the reviewed repository")
-    if not out.parent.is_dir():
+    if original.name in ("", ".", ".."):
+        raise DiffError("output must name a file")
+    try:
+        info = original.lstat()
+    except FileNotFoundError:
+        info = None
+    if info is not None and stat.S_ISLNK(info.st_mode):
+        raise DiffError(f"output must not be a symlink: {os.fspath(original)!r}")
+    if info is not None and not stat.S_ISREG(info.st_mode):
+        raise DiffError("output must be a regular file")
+    try:
+        parent = original.parent.resolve(strict=True)
+    except (FileNotFoundError, NotADirectoryError):
+        raise DiffError("output directory does not exist") from None
+    if not parent.is_dir():
         raise DiffError("output directory does not exist")
+    out = parent / original.name
+    if any(out == root or root in out.parents for root in (Path(r).resolve() for r in roots)):
+        raise DiffError("output must be outside the reviewed repository")
     return out
 
 

@@ -17,26 +17,12 @@ python3 scripts/render.py <out>/findings.json --out <out>
 python3 scripts/findings.py check <out> --repo <checkout> [--allow NAME]
 ```
 
-`render.py` writes `<out>/dashboard.html` (self-contained, offline, styled by
-`scripts/report_assets/dashboard.css`: counts, a priority queue, the plan as
-ordered batches, a findings register filterable by severity, change, effort,
-confidence, perspective, status, verdict and text, the logic rule ledger,
-perspective coverage, a copy-for-LLM button per finding) and `<out>/report.md`.
-It refuses an `<out>` or an output file that is a symlink: a write follows the
-link, so a planted one would land outside the run.
-Recorded text is shown as written: locations and commands stay literal, and
-prose keeps only `*emphasis*` and code spans, never Markdown blocks, links or
-`_` emphasis (`__init__` stays `__init__`); bidirectional controls are shown
-visibly. The record must be a regular file (render reads it twice, once
-under the lock). Both files are staged, then each replaces its old one
-atomically. `render.py` exits `0` when written, `1` when an output or its
-closing line on stdout could not be written and `2` when the record does not
-read or match the schema, or the command line is wrong.
+`render.py` writes `<out>/dashboard.html` and `<out>/report.md`. Prose is
+shown as written, keeping only `*emphasis*` and code spans.
 
 ## Writing the file
 
-Build `findings.json` from fragments, never from a heredoc or a generated
-script:
+Build `findings.json` from fragments:
 
 ```
 # file-write tool: <scratch>/frag-001.json = {"meta": {...}, "conventions": [...], "findings": [...]}
@@ -209,26 +195,6 @@ renumber, use only the new IDs it printed.
 | `perspectives[]` | `name`, `status` (`applied`, `N/A`, `not checked`), `note` |
 | `checked_ok`, `limitations` | Required nonempty; `decisions`, `next_steps` optional |
 
-## What `check` enforces
-
-Exactly the three output files; the schema above; gapless `F-NNN` IDs in
-`renumber`'s order; every perspective recorded; every non-excluded finding under an
-`applied` perspective; and, for non-excluded findings only: High and Medium
-findings with a verdict other than `Unverified`, evidence, `exposure`,
-`counterexample`, `enforcement`, `invariants` and `steps`; every High `Confirmed`; `meta.window` and
-`meta.commit` once a finding is `Confirmed`; every `Accepted` finding named in
-`decisions`; `verify:` in every step of a non-excluded finding; `Valid`,
-`FalsePositive` and `NotApplicable` evidence citing `path:line` (a duplicate
-may instead name the kept finding it repeats); `enforcement.sites` listed exactly
-when `enforcement.net` is not `none`; `change_reason` on every `Shared` and
-`Correction` finding; cited conventions that exist (a `Valid` finding cites
-only `drifted` ones, a `Likely` one only `drifted` or `partly read` ones),
-every `drifted` convention cited by a `Valid` or `Likely` finding and every
-`inferred` one named in `decisions`; `depends_on` acyclic and resolvable, and
-absent on excluded findings; every open, non-excluded Medium-or-higher finding
-in exactly one plan batch, each open dependency of a planned finding in an
-earlier batch or listed before it in its own, a `Correction` finding alone in
-its batch, and no excluded finding in a batch; and `dashboard.html` and
-`report.md` byte-identical to a fresh render in `meta.lang`. With `--repo`,
-every `location` and `enforcement.sites` entry exists in the checkout. It checks
-shape and consistency, not whether a finding is true.
+`check` enforces these rules and the run contract, and names each violation
+with the field to correct. It checks shape and consistency, not whether a
+finding is true.

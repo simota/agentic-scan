@@ -92,10 +92,6 @@ Neighbours, and where their questions go instead (all out of scope here):
 | Low | The defect is real but on a flow that is neither core nor shown to have gone wrong; or, on any flow, the wrong result is display-only and leaves the person able to act correctly (a label rounded across a threshold, a countdown text that disagrees with its accessible text) |
 | Info | A note: a defect whose wrong result nobody relies on (a debug view, a value no reader uses), or a rule worth centralising when the area is next changed. A defect whose input the entry point refuses has no counterexample: it is `FalsePositive`, not Info. A ledger rule broken where the result is still right is not a finding: it stays `holds`, with the variant in `checked_ok` (`reference/conventions.md` §2) |
 
-Both outputs print a legend, "How to read the levels", that condenses this
-table and the confidence table below (`scripts/render.py`, the `legend_*`
-labels); change it with them.
-
 Severity is exposure only. How far the fix reaches is `change`; how sure the
 finding is, is `confidence`:
 
@@ -242,23 +238,8 @@ requires it.
   `decisions`
 - Never: delete a finding judged false — mark it `FalsePositive` or
   `NotApplicable` with evidence
-
-## Verify with
-
-- Every High and Medium finding's counterexample is traced by the agent
-  writing the report: the input enters at a named entry point and every step
-  to the wrong result is read, including the callers found by the
-  rule-backward pass
-- Every oracle names where the expected result is stated; one that rests only
-  on the reviewer's reading makes the finding `Suspected`
-- Every fix-commit claim cites the commit by hash and shows which rule it
-  patched
-- Every `invariants` entry is an assertion a unit or property test could make
-- Every `Shared` and `Correction` finding names in `change_reason` the callers
-  whose results move or the results already produced wrong (`check` enforces
-  it)
-- `Unverified`, `Likely` and `Unlikely` remain verification-incomplete;
-  recorded verdicts are not upgraded automatically
+- Never: upgrade a recorded `Unverified`, `Likely` or `Unlikely` verdict
+  without new evidence
 
 ## Done when
 

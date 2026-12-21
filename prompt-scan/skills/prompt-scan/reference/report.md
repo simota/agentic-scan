@@ -1,7 +1,7 @@
 # Report — output formats
 
 **Read when:** CHECKLIST, to deliver a checklist; REPORT, to deliver findings.
-Write in the requester's language.
+Write in the language that `SKILL.md` (*Report language*) selects.
 
 ```
 python3 scripts/render.py <out>/findings.json --out <out> --lang <ja|en> --repo <repo>   # --lang defaults to meta.lang

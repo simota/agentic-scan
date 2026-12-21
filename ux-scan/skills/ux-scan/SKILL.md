@@ -148,8 +148,7 @@ other language render `en` and write the chat summary in the user's language.
   `NotApplicable`)
 - The inventory matches the current flows, all complete HTML pages come from
   the same render of the current findings and flows, and the PDF (when produced) matches
-  the fingerprint in those pages. After upgrading from an older script version,
-  regenerate the inventory and render the reports to add these fingerprints
+  the fingerprint in those pages
 - every flow in `flows.json` was reviewed, or is named in `limitations`
 - every included finding cites its evidence, and `evidence/` holds exactly the cited files
 - every visible `Valid` or `Likely` High or Medium finding has a `mockup`, or

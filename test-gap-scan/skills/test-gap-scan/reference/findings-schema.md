@@ -205,7 +205,8 @@ renumber, use only the new IDs it printed.
 
 ## What `check` enforces
 
-Exactly the three output files; the schema above; gapless `F-NNN` IDs in
+Only the four output files, of which `assessment.html` alone may be absent; the
+schema above; gapless `F-NNN` IDs in
 `renumber`'s order; every perspective recorded; every non-excluded finding under an
 `applied` perspective; and, for non-excluded findings only: High and Medium
 findings with a verdict other than `Unverified`, evidence, `exposure`,

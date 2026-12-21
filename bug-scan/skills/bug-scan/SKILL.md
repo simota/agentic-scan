@@ -12,8 +12,8 @@ The output is a defect register plus figures drawn from one record. Each open de
 `path:line`, a reproduction, a risk and hazard judgement, and the screens, APIs and tables it reaches.
 
 It reads the source and the git history. It does not fix code, run the application, or read live
-data. One live bug's root cause belongs to `coding-debug`; domain audits belong to the other
-`*-scan` skills; the order of refactoring belongs to `refactor-scan`.
+data. One live bug's root cause belongs to a debugging request; domain audits belong to the other
+`*-scan` skills; the order of refactoring belongs to a refactoring request.
 
 Phases: `RECON → CATALOG → HISTORY → TRIAGE → REVIEW → VERIFY → RECONCILE → REPORT`.
 
@@ -52,7 +52,7 @@ headline numbers.
 | Severity | The table below, decided before confidence |
 | Unknowns | A required field that cannot be determined holds `UNKNOWN` and the reason, never a blank |
 | People | No author names, committers or personal e-mail anywhere. `owner` is a team or role a person enters |
-| Reproduction | Steps are derived from code and marked `static`. Inputs are synthetic. Nothing is run; a result from `verify-scan` or the requester is cited by reference |
+| Reproduction | Steps are derived from code and marked `static`. Inputs are synthetic. Nothing is run; a result from a separate verification run or the requester is cited by reference |
 | Data | Schema and code only, never a database. SQL in `data_remediation.locate` is a proposal that is not executed; `count` stays `UNKNOWN` unless the requester supplies data |
 | Outputs | Exactly `findings.json`, `surfaces.json`, `history.json`, `dashboard.html`, `report.html`, `report.pdf`, in the report language (*Report language* below). The ledger lives outside the repository, at a path the requester names. Exports (`export.py`) go to a separate directory the requester names; they are derived and never edited |
 | `meta.assessor` | Host and model, e.g. `Claude Code (<model>)` |
@@ -105,7 +105,7 @@ the limitation `report.pdf not produced: <reason>`, render with `--no-pdf`, and 
 | Another scan's results are named | `scripts/import_findings.py <other>/findings.json --scan <name> --out <scratch>/import.json`, then merge. Nothing is regraded |
 | Asked what changed since an earlier run | Run independently into a new directory, then `scripts/compare.py <earlier> <later>`. "Not found again" is not a fix |
 | A defect stops being found | `NotSeen` in the ledger, never `Fixed`. `Fixed` needs a fix commit or a confirmed result |
-| Asked to fix, run, or reproduce | Out of scope here. Report the record and name `coding-debug` or `verify-scan` |
+| Asked to fix, run, or reproduce | Out of scope here. Report the record and say that fixing, debugging and verification are separate requests |
 | The requester supplies logs, analytics or incident data | Cite it in `risk.basis`, `data_remediation.count` or `detection.basis` with source and window |
 | Asked to file issues | `scripts/export.py issues <out>/findings.json --out <dir>` drafts one per unresolved record. Filing is the requester's step; then `scripts/ledger.py set <ledger> <key> --ref <url>` links it |
 | Asked for code scanning, editor annotations or a spreadsheet | `scripts/export.py sarif` or `csv`, written outside `<out>`. The SARIF fingerprint is the tracking key |

@@ -210,7 +210,7 @@ record with a nonempty `data_map` adds a *Personal data map* section after the
 ledger in both reports (one row per element, sensitive ones marked, with the
 reported findings whose `elements` cite it) and a *Who receives personal data*
 table (each recipient, matched ignoring case and spacing, with the elements it
-receives); a record without one renders as before. The
+receives); a record without one renders neither. The
 dashboard's search box narrows the severity filter to findings containing the
 typed text (a field name, path, ID or ledger ID). Dashboard cells wrap
 long paths and keep line breaks.

@@ -137,7 +137,8 @@ secret handling, deployment artifacts.
 ## 9. Dependencies
 
 Run `scripts/deps_scan.py <repo> --out <out>/deps.json` for the inventory; the
-advisory audit is `deps_scan.py --audit` at the end of REVIEW
+advisory audit is `deps_scan.py --audit` at the end of REVIEW, only when the
+requester explicitly asked for it and authorized sending the package list
 (`reference/dependencies.md`). Do not run ecosystem audit tools such as
 `cargo audit`, `bundle audit` or `npm audit` against the checkout yourself:
 `deps_scan.py` runs only the ones it can isolate and records the rest in

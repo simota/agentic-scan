@@ -20,7 +20,7 @@ To keep earlier triage decisions on a rescan, run
 
 ```
 python3 scripts/compare.py <baseline-out>/findings.json <current-out>/findings.json \
-  --markdown <scratch>/delta.md --json <scratch>/delta.json [--lang ja] [--fail-on High]
+  --markdown <scratch>/delta.md --json <scratch>/delta.json [--lang ja|en] [--fail-on High]
 ```
 
 Either argument may be the output directory itself. IDs are numbered per run,
@@ -66,7 +66,7 @@ or non-regular file).
 ```
 python3 scripts/export.py sarif  <out>/findings.json --out <scratch>/results.sarif
 python3 scripts/export.py csv    <out>/findings.json --out <scratch>/findings.csv [--bom]
-python3 scripts/export.py issues <out>/findings.json --out <scratch>/issues --lang ja [--all]
+python3 scripts/export.py issues <out>/findings.json --out <scratch>/issues --lang <ja|en> [--all]
 ```
 
 `--id F-001` (repeatable) limits any export to the named findings.

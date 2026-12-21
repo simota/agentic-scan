@@ -94,8 +94,10 @@ Group the workload inventory by domain, plus one cross-cutting unit (DB and
 HTTP client setup, middleware, caching layer, runtime and build config). A
 ledger entry belongs to every unit that has a path paying it: each unit writes
 rows only for its own paths, and the coordinator sets the entry's status from
-all units' rows. With subagents, one reviewer per unit; without, the same units
-sequentially. Reviewer notes stay in scratch.
+all units' rows. Review the units sequentially yourself by
+default. Where the host has subagents, hand a unit to its own reviewer only when
+it is independent of the others and large enough to repay the reading a subagent
+starts with, and start those reviewers together. Reviewer notes stay in scratch.
 
 A unit closes when, for every owned entry, rows = the sum over its paths of
 max(1, drivers that path iterates); every

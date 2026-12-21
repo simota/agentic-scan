@@ -10,7 +10,7 @@ From this skill's directory, writing into the run's output directory `<out>`:
 
 ```
 python3 scripts/deps_scan.py <repo> --out <out>/deps.json            # static only, no network
-python3 scripts/deps_scan.py <repo> --audit --out <out>/deps.json --into <out>/findings.json  # + advisory databases
+python3 scripts/deps_scan.py <repo> --audit --out <out>/deps.json --into <out>/findings.json  # + advisory databases; only when requested and authorized
 ```
 
 `--into` needs the `findings.json` created by the first `findings.py merge`
@@ -76,10 +76,10 @@ Audit constraints:
 
 - Missing tools are listed under `not_run`; say so in the report rather than
   implying the audit was complete
-- Audits query public advisory databases with the package list, so they need
-  network access; announce this before the query and reuse any approval
-  already given for that disclosure. Ask before running them if the dependency
-  list itself is confidential and disclosure has not been authorized
+- `--audit` sends the package list to public advisory databases and needs network
+  access. Run it only when the requester explicitly asked for the advisory query
+  and authorized that disclosure; an authorization already given stays valid.
+  Otherwise run `--into` without `--audit`, which records the audit as not run
 - Do not disable TLS verification. A sandboxed shell whose proxy re-signs TLS
   makes osv-scanner fail certificate checks, which appears in `not_run`; use
   the host's approval mechanism for a necessary, authorized retry, and if it is

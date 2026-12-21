@@ -66,7 +66,7 @@ figure and is never recorded as a relation, because it does not imply cause.
 |---|---|
 | `static` | Derived from code, not run |
 | `test` | Confirmed by an existing test; `last_run` cites it |
-| `verified` | Run; `last_run` cites the result from `verify-scan` or the requester |
+| `verified` | Run; `last_run` cites the result from a separate verification run or the requester |
 | `not-reproduced` | Run, and it did not happen |
 | `unknown` | Steps cannot be settled; say what is missing |
 

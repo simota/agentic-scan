@@ -183,7 +183,7 @@ cut) — when it is not empty, say so in `limitations` or search for the rest.
 
 Locale key locations use a per-file index of decoded JSON keys. Escaped key
 names retain their source lines; repeated leaf names use their first matching
-key, as before. File-name tokens, CSS selectors and comments, and SQL table
+key. File-name tokens, CSS selectors and comments, and SQL table
 blocks are scanned without repeatedly searching the same unfinished suffix.
 
 ## Limits

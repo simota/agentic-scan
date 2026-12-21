@@ -609,7 +609,7 @@ unverified declarations, not guaranteed security or measured accuracy.
 
 Only `schema_version: 2` with top-level `invariant_ledger` opts in
 (`scripts/invariant_ledger.py`, checked by `render.py` and `findings.py merge`).
-Without it, findings are validated as before. Shape:
+Without it, no ledger check runs on the findings. Shape:
 
 - `version`: integer `1`
 - `entries`: nonempty list of `{id, family, invariant, source, status,

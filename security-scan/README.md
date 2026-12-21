@@ -162,7 +162,7 @@ evidence from `evidence_capture.py`, one severity table, and a fixed output set.
 ```sh
 python3 skills/security-scan/scripts/findings.py merge out/findings.json frag-001.json   # fragments, never heredocs
 python3 skills/security-scan/scripts/evidence_capture.py /path/to/repo --findings out/findings.json src/a.py src/b.py
-python3 skills/security-scan/scripts/deps_scan.py /path/to/repo --audit --out out/deps.json --into out/findings.json
+python3 skills/security-scan/scripts/deps_scan.py /path/to/repo --out out/deps.json --into out/findings.json
 python3 skills/security-scan/scripts/render.py out/findings.json --out out --repo /path/to/repo
 python3 skills/security-scan/scripts/contract_check.py out      # 0 ok, 1 lists each violation, 2 unreadable input
 ```

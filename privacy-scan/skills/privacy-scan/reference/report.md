@@ -1,7 +1,7 @@
 # Report — output formats
 
 **Read when:** CHECKLIST, to deliver a checklist; REPORT, to deliver findings.
-Write in the requester's language. Never include personal data values in any
+Write in the language that `SKILL.md` (*Report language*) selects. Never include personal data values in any
 deliverable here — checklist notes included; name fields and use placeholders.
 
 ## Checklist deliverable

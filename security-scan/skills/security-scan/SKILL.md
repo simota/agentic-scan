@@ -47,7 +47,7 @@ From the installed skill directory, first write a meta-only JSON fragment with
 the host's file-write tool. `init` prints the fresh `<run>` path and `<run>/out`:
 
 ```sh
-python3 scripts/scan_run.py init <repo> --meta <metadata-fragment> --parent <writable-parent> --lang ja
+python3 scripts/scan_run.py init <repo> --meta <metadata-fragment> --parent <writable-parent> --lang <ja|en>
 python3 scripts/scan_run.py preflight <run>
 python3 scripts/scan_run.py phase <run> REVIEW --total <units> --done <n>   # at each phase start and as units finish
 python3 scripts/scan_run.py progress <run> --text   # phase, percent, estimated finish

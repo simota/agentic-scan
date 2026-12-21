@@ -1,7 +1,7 @@
 # Report output formats
 
 **Read when:** CHECKLIST, to deliver a checklist; REPORT, to deliver findings.
-Write in the requester's language.
+Write in the language that `SKILL.md` (*Report language*) selects.
 
 A second-language copy of the same assessment is a re-render of its own
 `findings.json` into a subdirectory named for the language, never a new run and

@@ -195,11 +195,12 @@ def scan(repo):
     repo = Path(repo).resolve()
     if not repo.is_dir():
         raise RecordError(f"{repo} is not a directory")
-    catalog, texts = Catalog(), {}
+    catalog, texts, unread = Catalog(), {}, []
     for rel, path in repo_files(repo):
         try:
             text = path.read_text(encoding="utf-8")
         except (OSError, UnicodeDecodeError):
+            unread.append(rel)
             continue
         texts[rel] = text
         scan_file(rel, text, catalog)
@@ -209,14 +210,15 @@ def scan(repo):
         for item in sorted((i for i in catalog.items if i["kind"] == kind), key=lambda i: i["location"]):
             counts[kind] = counts.get(kind, 0) + 1
             items.append(dict(id=f"{PREFIX[kind]}-{counts[kind]:02d}", **item, basis="inferred"))
-    return dict(surfaces=items, links=infer_links(items, texts), dropped=catalog.dropped)
+    return dict(surfaces=items, links=infer_links(items, texts), dropped=catalog.dropped, unread=unread)
 
 
 def shape_errors(data):
     errors = []
     ids = set()
-    if set(data) - {"surfaces", "links", "dropped"}:
-        errors.append(f"unknown keys {sorted(set(data) - {'surfaces', 'links', 'dropped'})}")
+    unknown = set(data) - {"surfaces", "links", "dropped", "unread"}
+    if unknown:
+        errors.append(f"unknown keys {sorted(unknown)}")
     for item in data.get("surfaces", []):
         if not isinstance(item, dict) or set(item) - {"id", "kind", "name", "note", "location", "basis"}:
             errors.append(f"surface {item!r}: unknown keys")
@@ -283,6 +285,8 @@ def main(argv=None):
             write_json(args.out, data)
             counts = {k: sum(1 for s in data["surfaces"] if s["kind"] == k) for k in SURFACE_KINDS}
             print(f"wrote {args.out}: {counts}, {len(data['links'])} inferred links")
+            for name in data["unread"]:
+                print(f"surfaces.py: not scanned, unreadable or not UTF-8: {name}", file=sys.stderr)
         else:
             merge(args.path, args.fragments)
             print(f"merged into {args.path}")

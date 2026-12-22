@@ -1,4 +1,5 @@
 """Offline tests for the bug-scan scripts. They build throwaway git repositories and records."""
+import contextlib
 import copy
 import json
 import os
@@ -234,6 +235,30 @@ class SurfaceTests(TempDir):
         data = surfaces.scan(root)
         self.assertEqual([s["name"] for s in data["surfaces"]], ["GET /real"])
         self.assertNotIn("DO-NOT-STORE", json.dumps(data))
+
+    def test_source_that_cannot_be_read_is_named(self):
+        root = self.dir / "app"
+        root.mkdir()
+        (root / "ok.py").write_text("@app.get('/ok')\n", encoding="utf-8")
+        out, err = self.dir / "s.json", io.StringIO()
+        with contextlib.redirect_stderr(err):
+            self.assertEqual(surfaces.main(["scan", str(root), "--out", str(out)]), 0)
+        self.assertEqual((common.load_json(out)["unread"], err.getvalue()), ([], ""))
+        (root / "pay.py").write_bytes("# caf\xe9\n@app.route('/pay')\n".encode("latin-1"))
+        (root / "locked.py").write_text("@app.get('/locked')\n", encoding="utf-8")
+        (root / "locked.py").chmod(0)
+        unread = ["locked.py", "pay.py"] if os.geteuid() != 0 else ["pay.py"]
+        with contextlib.redirect_stderr(err):
+            self.assertEqual(surfaces.main(["scan", str(root), "--out", str(out)]), 0)
+        data = common.load_json(out)
+        self.assertEqual(data["unread"], unread)
+        for name in unread:
+            self.assertIn(name, err.getvalue())
+        self.assertIn("GET /ok", [s["name"] for s in data["surfaces"]])
+        fragment = self.dir / "f.json"
+        common.write_json(fragment, {"surfaces": [dict(id="API-09", kind="api", name="ANY /pay", location="pay.py:2", basis="traced")]})
+        surfaces.merge(out, [fragment])
+        self.assertEqual(common.load_json(out)["unread"], unread)
 
     def test_line_numbers_match_a_full_count_in_any_order(self):
         text = "a\nbb\n\nccc\nd" * 50

@@ -62,24 +62,28 @@ def _complete_pdf(path):
 
 
 def _stop(proc):
-    """Reap an engine and its POSIX process group, returning its prior status."""
+    """Reap an engine and its POSIX process group; return its own exit status, or None if it ran until this stop."""
     status = proc.poll()
     grouped = os.name == "posix"
 
     def stop_group(sig):
+        """Signal the group; False when the engine had already exited by itself."""
         try:
             os.killpg(proc.pid, sig)
         except ProcessLookupError:
-            pass
+            return False
         except PermissionError:
             # macOS reports EPERM, not ESRCH, while the group's remaining
             # members are exiting. A leader still running is signalled
             # directly, so a refusal can never leave the wait below unbounded.
-            if proc.poll() is None:
-                proc.send_signal(sig)
+            if proc.poll() is not None:
+                return False
+            proc.send_signal(sig)
+        return True
 
+    signalled = True
     if grouped:
-        stop_group(signal.SIGTERM)
+        signalled = stop_group(signal.SIGTERM)
     elif status is None:
         proc.terminate()
     try:
@@ -97,11 +101,7 @@ def _stop(proc):
         # running after a successful print, timeout, or interruption.
         if grouped:
             stop_group(signal.SIGKILL)
-    if status is None and grouped and proc.returncode not in (-signal.SIGTERM, -signal.SIGKILL):
-        # The engine may have exited on its own between poll() and killpg().
-        # Preserve a failure instead of treating it as our intentional stop.
-        return proc.returncode
-    return status
+    return status if signalled else proc.returncode
 
 
 def _publish(source, destination, mode):
@@ -195,11 +195,13 @@ def to_pdf(html_path, pdf_path, failures=None, timeout=None, redact=None):
                 detail = _tail(err.read(), redact)
             if timed_out:
                 reason = f"timed out after {timeout:g} s"
+            elif status is None:
+                reason = "was stopped after printing; its PDF was discarded"
             elif staged.exists() and staged.stat().st_size:
                 reason = f"exited with status {status}; its PDF was discarded"
             else:
                 reason = f"exited with status {status} without writing a PDF"
-            if not timed_out and status == 0 and staged.exists():
+            if not timed_out and status in (None, 0) and staged.exists():
                 reason += " (empty, invalid or incomplete PDF)"
             failures.append(("chrome", reason + (" (as root, with --no-sandbox)" if sandbox else ""), detail))
             staged.unlink(missing_ok=True)

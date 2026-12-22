@@ -146,6 +146,7 @@ def describe_all(repo, shas):
 def mine(repo, since, max_fixes, depth, max_commits):
     if git(repo, "rev-parse", "--is-inside-work-tree", check=False).strip() != "true":
         raise RecordError(f"{repo} is not a git work tree")
+    repo = git(repo, "rev-parse", "--show-toplevel").rstrip("\n")
     commits = read_log(repo, since, max_commits)
     by_sha = {c["sha"]: c for c in commits}
     kinds, churn, fixes_per_module = Counter(), Counter(), Counter()

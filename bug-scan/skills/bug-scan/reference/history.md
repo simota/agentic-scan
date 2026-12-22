@@ -7,6 +7,9 @@ python3 scripts/history.py <repo> --out <out>/history.json [--since "12 months a
 python3 scripts/history.py <repo> --releases <sha> [<sha>…]
 ```
 
+The output always covers the whole repository, with paths and modules from its root, even when `<repo>` is a
+directory inside it. To review one part, read the `modules` and `fix_candidates` that belong to it.
+
 It runs read-only git with hooks, fsmonitor, external diff and textconv turned off. It stores no author
 and no diff body; subjects are masked for secrets and e-mail addresses.
 

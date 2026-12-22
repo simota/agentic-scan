@@ -118,6 +118,14 @@ class HistoryTests(TempDir):
         run_git(repo, "tag", "v1.0")
         self.assertEqual(history.releases(repo, [head])[head]["first"], "v1.0")
 
+    def test_a_subdirectory_reports_the_same_history_as_its_repository(self):
+        repo = self.repo()
+        whole = history.mine(repo, "", 200, 2, 5000)
+        self.assertEqual(len(next(c for c in whole["fix_candidates"] if "reject blank" in c["subject"])["origins"]), 1)
+        for inside in ("api", "api/orders", "tests"):
+            with self.subTest(inside=inside):
+                self.assertEqual(history.mine(repo / inside, "", 200, 2, 5000), whole)
+
     def test_not_a_repository_is_refused(self):
         with self.assertRaises(common.RecordError):
             history.mine(self.dir, "", 200, 2, 5000)

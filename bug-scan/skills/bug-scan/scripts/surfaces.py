@@ -28,11 +28,12 @@ PREFIX = dict(screen="SC", api="API", job="JOB", db="DB", ext="EXT", cfg="CFG")
 # with \b gives the regex engine no prefix to scan for, so a file without the literal is skipped
 # with one substring test instead of a full regex pass. Case-insensitive patterns get None.
 API_PATTERNS = [
-    (re.compile(r"""@(?:\w+\.)?(?:route|get|post|put|patch|delete)\(\s*["'](?P<path>/[^"']*)["'](?P<rest>[^\n]*)""", re.I), None),
+    (re.compile(r"""@(?:\w+\.)?(?:route|get|post|put|patch|delete)\(\s*["'](?P<path>/[^"']*)["']""", re.I), None),
     (re.compile(r"""\b(?:app|router|server)\.(?P<method>get|post|put|patch|delete|all)\(\s*["'`](?P<path>/[^"'`]*)["'`]""", re.I), None),
     (re.compile(r"""\b(?:path|re_path)\(\s*r?["'](?P<path>[^"']+)["']\s*,""" ), "path("),
 ]
 METHOD_DECORATOR = re.compile(r"@(?:\w+\.)?(get|post|put|patch|delete)\(", re.I)
+METHODS_ARGUMENT = re.compile(r"""[^()]*?\bmethods\s*=\s*[\[({](?P<names>(?:\s*["']\w+["']\s*,?)+)\s*[\])}]\s*[,)]""")
 JOB_PATTERNS = [
     (re.compile(r"@(?:\w+\.)?(?:task|shared_task|periodic_task|scheduled_job)\b[^\n]*\n\s*(?:async\s+)?def\s+(?P<name>\w+)"), None),
     (re.compile(r"""new\s+Worker\(\s*["'](?P<name>[^"']+)["']"""), None),
@@ -94,8 +95,9 @@ class Catalog:
     def __init__(self):
         self.items, self.seen, self.dropped, self.per_kind = [], set(), {}, {}
 
-    def add(self, kind, name, note, where):
-        key = (kind, name.lower())
+    def add(self, kind, name, note, where, scope=""):
+        """Record a surface once per name; `scope` separates equal names that are different surfaces."""
+        key = (kind, name.lower(), scope)
         if key in self.seen:
             return
         if self.per_kind.get(kind, 0) >= MAX_PER_KIND:
@@ -112,6 +114,15 @@ def _matches(patterns, text):
             yield from pattern.finditer(text)
 
 
+def route_methods(match, text):
+    named = match.groupdict().get("method")
+    decorator = METHOD_DECORATOR.match(match.group(0))
+    if named or decorator:
+        return [(named or decorator.group(1)).upper()]
+    listed = METHODS_ARGUMENT.match(text, match.end())
+    return [m.upper() for m in re.findall(r"""["'](\w+)["']""", listed.group("names"))] if listed else ["ANY"]
+
+
 def scan_file(rel, text, catalog):
     line = Lines(text)
     for pattern in SCREEN_FILE:
@@ -125,12 +136,10 @@ def scan_file(rel, text, catalog):
         catalog.add("screen", match.group("path"), "<Route>", f"{rel}:{line(match.start())}")
     for match in _matches(API_PATTERNS, text):
         path = match.group("path")
-        groups = match.groupdict()
-        method = (groups.get("method") or "").upper()
-        if not method:
-            decorator = METHOD_DECORATOR.match(match.group(0))
-            method = decorator.group(1).upper() if decorator else "ANY"
-        catalog.add("api", f"{method} {path if path.startswith('/') else '/' + path}", "route", f"{rel}:{line(match.start())}")
+        router = match.group(0).lstrip("@").split("(")[0].lower()
+        for method in route_methods(match, text):
+            catalog.add("api", f"{method} {path if path.startswith('/') else '/' + path}", "route", f"{rel}:{line(match.start())}",
+                        scope=f"{rel}:{router}")
     for match in _matches(JOB_PATTERNS, text):
         catalog.add("job", match.group("name"), "job", f"{rel}:{line(match.start())}")
     for match in _matches(TABLE_PATTERNS, text):

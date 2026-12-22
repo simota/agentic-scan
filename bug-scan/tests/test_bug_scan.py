@@ -187,6 +187,35 @@ class SurfaceTests(TempDir):
         self.assertTrue(all(s["basis"] == "inferred" for s in data["surfaces"]))
         self.assertTrue(all(l["basis"] == "inferred" for l in data["links"]))
 
+    def scan_files(self, files):
+        root = self.dir / "scanned"
+        for name, text in files.items():
+            (root / name).parent.mkdir(parents=True, exist_ok=True)
+            (root / name).write_text(text, encoding="utf-8")
+        return surfaces.scan(root)
+
+    def test_equal_route_names_on_different_routers_are_separate_surfaces(self):
+        routes = '@router.get("/")\ndef a(): pass\n@router.get("/{id}")\ndef b(): pass\n'
+        data = self.scan_files({"users.py": routes, "orders.py": routes, "a.js": "router.get('/', h)\n", "b.js": "router.get('/', h)\n",
+                                "two.py": '@admin.get("/")\ndef a(): pass\n@public.get("/")\ndef b(): pass\n'})
+        self.assertEqual([(s["name"], s["location"]) for s in data["surfaces"]],
+                         [("GET /", "a.js:1"), ("GET /", "b.js:1"), ("GET /", "orders.py:1"), ("GET /{id}", "orders.py:3"),
+                          ("GET /", "two.py:1"), ("GET /", "two.py:3"), ("GET /", "users.py:1"), ("GET /{id}", "users.py:3")])
+
+    def test_one_route_seen_twice_and_names_shared_across_files_stay_one_surface(self):
+        data = self.scan_files({"a.py": '@app.get("/x")\ndef a(): os.environ["KEY"]\nif DEBUG:\n    @app.get("/x")\n    def b(): pass\n',
+                                "b.py": 'os.environ["KEY"]\nopen("https://pay.vendor.io/x")\n', "c.py": 'open("https://pay.vendor.io/y")\n'})
+        self.assertEqual([s["name"] for s in data["surfaces"]], ["GET /x", "pay.vendor.io", "KEY"])
+
+    def test_flask_methods_name_the_route(self):
+        data = self.scan_files({"items.py": '@bp.route("/items", methods=["GET"])\n@bp.route("/items", methods=["POST"])\n'
+                                            "@bp.route('/both', strict_slashes=False, methods=('get', 'POST'))\n@bp.route(\n    '/lines',\n    methods=['PUT'],\n)\n"
+                                            "@bp.route('/plain')\n@bp.route('/named', methods=METHODS)\n@bp.route('/sum', methods=['GET'] + MORE)\n"
+                                            "@bp.route('/none', methods=[])\n@bp.route('/mixed', methods=['GET', EXTRA])\n@bp.route('/last')\ndef view(methods=['DELETE']): pass\n"})
+        self.assertCountEqual([s["name"] for s in data["surfaces"]],
+                              ["GET /items", "POST /items", "GET /both", "POST /both", "PUT /lines", "ANY /plain", "ANY /named", "ANY /sum", "ANY /none",
+                               "ANY /mixed", "ANY /last"])
+
     def test_tests_and_vendored_code_are_skipped_and_source_is_not_stored(self):
         root = self.dir / "app"
         (root / "tests").mkdir(parents=True)

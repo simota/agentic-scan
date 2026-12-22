@@ -30,8 +30,8 @@ left out because they never run), `upward`, `into_internals` (imports of a
 package module's file other than its `__init__.py`: leads, not findings),
 `hubs` (distinct importing modules), `unresolved` (dynamic imports of a
 computed name), `unmatched` (imports that name a package or file of the
-checkout yet reach no file in it), `unparsed` (files this Python cannot
-parse) and `diagram`, the
+checkout yet reach no file in it), `unparsed` (files that
+cannot be read, or that this Python cannot parse) and `diagram`, the
 `{nodes, edges}` shape `architecture.before` takes. Exit status: 0 written,
 2 invalid arguments or modules.json.
 """
@@ -350,10 +350,16 @@ def build(repo, roots=(), exclude=(), modules_path=None):
     layers, declared = load_modules(modules_path) if modules_path else ([], [])
     files = python_files(repo, roots, [glob_regex(g.rstrip("/")) for g in exclude])
 
-    parsed, computed, unparsed = {}, [], []
+    parsed, computed, unparsed, line_count = {}, [], [], Counter()
     for rel in files:
         try:
-            tree = ast.parse((repo / rel).read_bytes(), filename=rel)
+            source = (repo / rel).read_bytes()
+        except OSError as exc:
+            unparsed.append({"path": rel, "error": f"{type(exc).__name__}: {exc.strerror}"})
+            continue
+        line_count[rel] = source.count(b"\n")
+        try:
+            tree = ast.parse(source, filename=rel)
         except (SyntaxError, ValueError) as exc:
             unparsed.append({"path": rel, "error": f"{type(exc).__name__}: {exc}"})
             continue
@@ -420,7 +426,7 @@ def build(repo, roots=(), exclude=(), modules_path=None):
     fan_in = Counter(e["to"] for e in edges)
     lines = Counter()
     for rel in files:
-        lines[module_of[rel]] += (repo / rel).read_bytes().count(b"\n")
+        lines[module_of[rel]] += line_count[rel]
     return {
         "python": ".".join(map(str, sys.version_info[:3])),
         "files": len(files),

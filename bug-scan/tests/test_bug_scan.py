@@ -876,6 +876,13 @@ class ImpactTests(TempDir):
         self.assertEqual(impact.main([str(out), "--files", "docs/readme.md", "--fail-on", "Info"]), 0)
         self.assertEqual(impact.main([str(out), "--repo", str(self.repo), "--base=--output=x"]), 2)
 
+    def test_patterns_recorded_for_the_repository_root_match_its_own_files_only(self):
+        record = dict(findings=[], fix_events=[dict(id="E-001", type="commission", pattern="BP03", module=".", origin=dict(strength="Traced")),
+                                               dict(id="E-002", type="omission", pattern="BP01", module="api/orders")])
+        result = impact.analyse(record, {"app.py": impact.WHOLE_FILE, "web/app.py": impact.WHOLE_FILE})
+        self.assertEqual([(p["module"], p["pattern"], p["files"]) for p in result["patterns"]], [(".", "BP03", ["app.py"])])
+        self.assertEqual(result["untouched_by_record"], ["web/app.py"])
+
     def test_excluded_records_never_count(self):
         self.record["findings"][0]["validation"]["verdict"] = "FalsePositive"
         result = impact.analyse(self.record, {"api/orders/validate.py": impact.WHOLE_FILE})

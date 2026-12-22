@@ -520,6 +520,86 @@ class RenderTests(TempDir):
         self.assertIn("c.py", contract_check.location_errors(dict(findings=[sibling]), repo)[0])
 
 
+class CitedEvidenceTests(TempDir):
+    FILES = ("api/orders/validate.py", "web/[id]/page.tsx", "docs/release notes/v1.md", "docs/設計/注文.md", ".github/workflows/ci.yml", ".husky/pre-commit",
+             "app.py", "Makefile", "a/util.py", "b/util.py")
+
+    def setUp(self):
+        super().setUp()
+        self.checkout = self.dir / "checkout"
+        for name in self.FILES:
+            (self.checkout / name).parent.mkdir(parents=True, exist_ok=True)
+            (self.checkout / name).write_text("line\n" * 50, encoding="utf-8")
+
+    def errors(self, evidence="", at=None, gate=None, **finding):
+        hop = {"from": "a", "to": "b", "state": "allowed", **({"at": at} if at else {})}
+        return contract_check.location_errors(dict(
+            findings=[dict(id="BG-001", status="Open", location=["app.py:1"], path=[hop], validation=dict(verdict="Valid", evidence=evidence), **finding)],
+            gates=[gate] if gate else []), self.checkout)
+
+    def assert_one(self, errors, *parts):
+        self.assertEqual(len(errors), 1, errors)
+        for part in parts:
+            self.assertIn(part, errors[0])
+
+    def test_missing_files_and_lines_past_the_end_are_refused_in_every_evidence_field(self):
+        for cited, reason in (("no/such/file.py:9", "does not exist"), ("app.py:51", "past the end"), ("app.py:49-51", "past the end"),
+                              ("web/[id]/ghost.tsx:3", "does not exist"), (".husky/ghost:1", "does not exist"), ("../x.py:1", "")):
+            with self.subTest(cited=cited):
+                self.assert_one(self.errors(at=cited), "BG-001", cited, reason)
+                self.assert_one(self.errors(gate=dict(id="G-01", status="present", evidence=cited)), "G-01", cited, reason)
+                self.assert_one(self.errors(evidence=cited), "BG-001", cited, reason)
+
+    def test_a_citation_inside_prose_is_checked(self):
+        for text, cited in (("Read api/orders/ghost.py:4242 and traced it", "api/orders/ghost.py:4242"), ("Read api/orders/validate.py:42, then ghost.py:7.", "ghost.py:7"),
+                            ("検証はapi/orders/validate.py:51で行う", "api/orders/validate.py:51"), ("(`docs/release notes/v1.md:99`)", "docs/release notes/v1.md:99"),
+                            ("validate.py:99 repeats it", "validate.py:99")):
+            with self.subTest(text=text):
+                self.assert_one(self.errors(evidence=text), cited)
+
+    def test_real_citations_in_prose_are_accepted(self):
+        for text in ("Read api/orders/validate.py:42 and traced the path end to end", "api/orders/validate.py:42-50, app.py:50:7",
+                     "検証はapi/orders/validate.py:42で行い、docs/設計/注文.md:3に従う", "see docs/release notes/v1.md:12", "`web/[id]/page.tsx:3`",
+                     "Runs .husky/pre-commit:1 through Makefile:5", "orders/validate.py:42 and validate.py:44", "util.py:99 in both packages",
+                     "…/validate.py:42 and .../validate.py:42"):
+            with self.subTest(text=text):
+                self.assertEqual(self.errors(evidence=text), [])
+                self.assertEqual(self.errors(gate=dict(id="G-01", status="present", evidence=text)), [])
+
+    def test_text_that_is_not_a_citation_of_the_checkout_is_left_alone(self):
+        for text in ("Calls api.example.com:443 and redis.internal:6379", "https://ci.example.com/build/log.txt:12", "http://localhost:3000/ghost.py:3",
+                     "Image registry.example.com/team/app:12 at 10.0.0.1:8080", "Changed in a1b2c3d:api/old.py:12", "Started 2026-11-06 12:30, ratio 3/4:1", "UNKNOWN"):
+            with self.subTest(text=text):
+                self.assertEqual(self.errors(evidence=text, at=text), [])
+
+    def test_records_and_gates_that_make_no_claim_about_current_code_are_skipped(self):
+        ghost = "no/such/file.py:9"
+        self.assertEqual(self.errors(gate=dict(id="G-01", status="absent", evidence=f"Looked for {ghost}")), [])
+        record = dict(findings=[dict(id="BG-001", status="Fixed", path=[dict(at=ghost)], validation=dict(verdict="Valid", evidence=ghost)),
+                                dict(id="BG-002", status="Open", validation=dict(verdict="FalsePositive", evidence=ghost))])
+        self.assertEqual(contract_check.location_errors(record, self.checkout), [])
+
+    def test_the_sample_passes_against_a_checkout_and_a_misshapen_record_is_reported(self):
+        record, surface_catalog, mined = sample()
+        cited = [g["evidence"] for g in record["gates"] if g["status"] == "present"]
+        for f in record["findings"]:
+            cited += common.as_list(f.get("location")) + [s["location"] for s in f.get("sibling_sites", [])] + [h["at"] for h in f.get("path", []) if "at" in h]
+        for location in cited:
+            path = self.checkout / common.location_path(location)
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text("line\n" * 200, encoding="utf-8")
+        self.assertEqual(contract_check.location_errors(record, self.checkout), [])
+        record["gates"][0].update(status="present", evidence=None)
+        record["findings"][0]["path"] = ["x"]
+        out = self.dir / "out"
+        for name, data in (("findings", record), ("surfaces", surface_catalog), ("history", mined)):
+            common.write_json(out / f"{name}.json", data)
+        self.assertTrue(any("needs evidence as path:line" in e for e in contract_check.check(out, self.checkout)))
+
+    def test_each_bad_citation_is_reported_once(self):
+        self.assert_one(self.errors(evidence="api/ghost.py:1 and api/ghost.py:1", at="api/ghost.py:1"), "api/ghost.py:1")
+
+
 class LedgerTests(TempDir):
     def record(self, *items, date="2026-01-01"):
         return dict(meta=dict(date=date), findings=[dict(id=f"BG-{n:03d}", title=t, status=s, key=k, pattern="BP01", location=[f"{k}.py:1"]) for n, (k, t, s) in enumerate(items, 1)])

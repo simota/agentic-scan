@@ -69,6 +69,16 @@ most 1 MiB as UTF-8, since they are published in one page:
   like; mock the region the finding is about, not the whole app. Fit each side
   within the viewport height: a taller side scrolls inside its own frame, and
   the two frames then scroll apart under the slider
+- Draw both sides to the finish of the shipped app: its type scale, spacing,
+  radii, colours and icons (as inline SVG), content at real length, and the
+  neighbouring parts of the screen that fill the viewport around the region. A
+  frame left mostly blank, or a control drawn as a bare box, hides whether the
+  fix works. The finish is equal on both sides: `before` is never drawn worse
+  than the code renders it, and `after` gains nothing `fix` does not name
+- After rendering, view `mockups.html` as an image at the opening viewport and
+  the narrowest one. Correct whatever is clipped, misaligned, blank or unlike
+  the app, then improve the weakest High mockup once more. Without a browser,
+  say in `limitations` that the mockups were not viewed
 - `viewport` is the size the mockup opens at; it falls back to the finding's
   `viewport`, then the first `flows.json` viewport. The page also offers every
   `flows.json` viewport, so write responsive CSS when the defect depends on
@@ -130,7 +140,7 @@ By default every mockup proposes its fix as three tiers of screen change,
 |---|---|---|
 | `minimal` | 梅 | The smallest visible change at the defect: one property, one rule, one element; everything around it stays |
 | `standard` | 竹 | The fix plus what the region needs to stay coherent with it: the sibling controls, the related states, the shared component's other uses on the screen |
-| `full` | 松 | The region reworked for its flow: layout, hierarchy or interaction rebuilt where the defect showed that the current structure is the cause |
+| `full` | 松 | The region reworked for its flow: layout, hierarchy or interaction rebuilt where the defect showed that the current structure is the cause, and composed as the app's designer would ship it, with one clear focal point and every state of its controls |
 
 - Every tier meets `expected` as fully as the others: 梅 is the narrowest
   complete fix, not a partial one, and 松 stays within the region the finding

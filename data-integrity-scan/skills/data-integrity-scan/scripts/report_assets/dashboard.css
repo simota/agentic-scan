@@ -107,9 +107,9 @@ th{font-size:11px;color:var(--muted);font-weight:700;background:var(--soft)}
 table.register>thead>tr>th:nth-child(1){width:9%}
 table.register>thead>tr>th:nth-child(2){width:9%}
 table.register>thead>tr>th:nth-child(3){width:14%}
-table.register>thead>tr>th:nth-child(4){width:9%}
+table.register>thead>tr>th:nth-child(4){width:11%}
 table.register>thead>tr>th:nth-child(5){width:11%}
-table.register>thead>tr>th:nth-child(6){width:30%}
+table.register>thead>tr>th:nth-child(6){width:28%}
 table.register>thead>tr>th:nth-child(7){width:18%}
 tr.row{cursor:pointer}
 tr.row:hover{background:var(--tint)}
@@ -244,13 +244,14 @@ html.app-shell{scroll-padding-top:calc(var(--appbar-h) + 150px)}
 /* Table layout: short metadata columns take fixed widths so the finding title
    gets the remaining measure; titles avoid a one-character last line. */
 @media(min-width:851px){
-  .app-shell table.register>thead>tr>th:nth-child(1){width:72px}
-  .app-shell table.register>thead>tr>th:nth-child(2){width:76px}
-  .app-shell table.register>thead>tr>th:nth-child(3){width:96px}
-  .app-shell table.register>thead>tr>th:nth-child(4){width:90px}
-  .app-shell table.register>thead>tr>th:nth-child(5){width:84px}
+  .app-shell table.register>thead>tr>th:nth-child(1){width:78px}
+  .app-shell table.register>thead>tr>th:nth-child(2){width:74px}
+  .app-shell table.register>thead>tr>th:nth-child(3){width:112px}
+  .app-shell table.register>thead>tr>th:nth-child(4){width:100px}
+  .app-shell table.register>thead>tr>th:nth-child(5){width:92px}
   .app-shell table.register>thead>tr>th:nth-child(6){width:auto}
-  .app-shell table.register>thead>tr>th:nth-child(7){width:150px}
+  .app-shell table.register>thead>tr>th:nth-child(7){width:130px}
+  table.register>tbody>tr.row>td:nth-child(-n+5){font-size:13px;overflow-wrap:break-word}
 }
 @media(min-width:1100px){
   /* The pinned region labels what scrolls: filters, then the column heads. */

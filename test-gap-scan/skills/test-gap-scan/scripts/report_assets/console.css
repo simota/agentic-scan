@@ -104,9 +104,9 @@ html.app-shell body { font-family: var(--sans); }
 .cx-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--cx-gap); }
 @media (min-width: 64rem) {
   .cx-grid { grid-template-columns: repeat(12, minmax(0, 1fr)); }
-  .cx-sev, .cx-triage { grid-column: 1 / -1; }
-  .cx-ver { grid-column: span 5; }
-  .cx-cov { grid-column: span 7; }
+  .cx-sev, .cx-ver, .cx-cov, .cx-triage { grid-column: 1 / -1; }
+  .cx-ver .cx-pb { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 1.5rem; align-items: start; }
+  .cx-ver .cx-vlist { margin-top: 0; }
 }
 .cx-p { min-width: 0; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
 .cx-ph { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0 0.5rem; margin: 0; padding: 0.5rem 0.875rem; border-bottom: 1px solid var(--line); color: var(--muted); font: 700 0.6875rem/1.6 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; }
@@ -150,6 +150,7 @@ html.app-shell body { font-family: var(--sans); }
 /* perspective lamps: flat dots, never glowing */
 .cx-lamps { display: grid; grid-template-columns: minmax(0, 1fr); margin: 0; padding: 0; list-style: none; }
 @media (min-width: 40rem) { .cx-lamps { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 1.25rem; } }
+@media (min-width: 64rem) { .cx-lamps { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 .cx-lamps li { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0 0.625rem; padding: 0.5rem 0; border-bottom: 1px solid var(--line); }
 .cx-lamp { width: 0.625rem; height: 0.625rem; margin-top: 0.45rem; border: 1.5px solid currentColor; border-radius: 50%; }
 .cx-lamp.cx-on { background: currentColor; }

@@ -77,4 +77,6 @@ It checks shape and consistency, not whether a finding is true. It refuses:
 - A `verified` reproduction with no `last_run`
 - Personal e-mail addresses, author keys, or anything shaped like a secret
 - Empty `checked_ok` or `limitations`, or a pattern missing from `perspectives`
-- With `--repo`: a cited file that is missing or a line past its end
+- With `--repo`: a cited file that is missing or a line past its end, in `location`, `sibling_sites`, a present
+  gate's `evidence`, and an unresolved record's `path[].at` and `validation.evidence`. In prose only a
+  `path:line` is read; cite code that is gone as `<commit>:path:line`, which is not checked

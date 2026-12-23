@@ -123,6 +123,11 @@ def inside(path, prefix):
     return bool(prefix) and (path == prefix or path.startswith(prefix + "/"))
 
 
+def in_module(path, module):
+    """history.py names the module of files at the repository root "."; it does not hold the directories beside them."""
+    return "/" not in path if module.strip() == "." else inside(path, module)
+
+
 def at_least(severity, minimum):
     return SEVERITIES.index(severity or "Info") <= SEVERITIES.index(minimum)
 
@@ -158,7 +163,7 @@ def analyse(record, changed):
         if event.get("type") not in DEFECT_TYPES:
             continue
         for path in changed:
-            if (event.get("file") and location_path(event["file"]) == path) or (event.get("module") and inside(path, event["module"])):
+            if (event.get("file") and location_path(event["file"]) == path) or (event.get("module") and in_module(path, event["module"])):
                 row = grouped[(event.get("module") or location_path(event["file"]), event.get("pattern") or "Unclassified")]
                 row["events"].add(event["id"])
                 row["files"].add(path)

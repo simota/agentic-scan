@@ -13,6 +13,13 @@
 | `ext` | `EXT-*` | Hosts in absolute URLs |
 | `cfg` | `CFG-*` | `os.environ`, `os.getenv`, `process.env` |
 
+An `api` is one method and path on one router in one file. Its name is the path as written there, without the
+prefix the router is mounted under, so two entries can both be `GET /`: tell them apart by `location`. A Flask
+route is named by its literal `methods=[…]`, and is `ANY` without one.
+
+`unread` lists the source files that could not be opened or are not UTF-8. Their surfaces are missing: read each
+file and add them with `merge`, or name it in `limitations`.
+
 It stores names and locations, never source text, and proposes links when a file defining one surface
 names another. A proposal is not a trace.
 

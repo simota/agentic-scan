@@ -2,6 +2,7 @@
 import contextlib
 import io
 import json
+import os
 from pathlib import Path
 import re
 import tempfile
@@ -112,6 +113,21 @@ class DepGraph(unittest.TestCase):
         g = self.graph()
         self.assertEqual([u["path_line"] for u in g["unresolved"]], ["src/acme/billing/core.py:8"])
         self.assertEqual([u["path"] for u in g["unparsed"]], ["src/acme/broken.py"])
+
+    def test_unreadable_files_are_unparsed_and_the_rest_is_still_graphed(self):
+        before = self.graph()
+        (self.repo / "src/acme/dangling.py").symlink_to("nowhere")
+        locked = self.repo / "src/acme/locked.py"
+        locked.write_text("import acme.cli\n", encoding="utf-8")
+        locked.chmod(0)
+        g = self.graph()
+        unread = {u["path"]: u["error"] for u in g["unparsed"]}
+        self.assertEqual(unread["src/acme/dangling.py"], "FileNotFoundError: No such file or directory")
+        if os.geteuid() != 0:
+            self.assertEqual(unread["src/acme/locked.py"], "PermissionError: Permission denied")
+            self.assertEqual(g["edges"], before["edges"])
+        self.assertEqual(next(m for m in g["modules"] if m["id"] == "dangling")["lines"], 0)
+        self.assertEqual([m for m in g["modules"] if m["id"] not in ("dangling", "locked")], before["modules"])
 
     def test_layers_flag_upward_edges_and_external_modules(self):
         g = self.with_modules()

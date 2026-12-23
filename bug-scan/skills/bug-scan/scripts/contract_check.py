@@ -6,43 +6,103 @@
 It checks shape and consistency, not whether a finding is true. Standard library only.
 """
 import argparse
+import glob
+import os
+import re
 import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from common import LOCATION, RecordError, as_list, closed, excluded, load_json  # noqa: E402
-from findings import contract_errors  # noqa: E402
+from findings import CITES_LINE, contract_errors, shape_errors  # noqa: E402
 import render  # noqa: E402
 
 REQUIRED = ("findings.json", "surfaces.json", "history.json", "dashboard.html", "report.html")
 
 
+LINES = r":(?P<line>[1-9][0-9]*)(?:-(?P<end>[1-9][0-9]*))?"
+MENTION = re.compile(r"(?<![\w./:-])(?P<path>[\w./-]+)" + LINES)
+WHOLE_CITATION = re.compile(r"(?!\.{3}|…)(?P<path>[^\s:/][^\s:]*/[^\s:]*)" + LINES)
+PATH_CHARACTER = re.compile(r"[A-Za-z0-9_./:-]")
+
+
+def file_ending_at(root, text, end):
+    """The longest path in text that stops at `end` and names a file; a path may hold spaces, brackets or any script."""
+    for start in range(end):
+        if text[start] != "/" and (start == 0 or not PATH_CHARACTER.match(text[start - 1])) and os.path.isfile(root / text[start:end]):
+            return text[start:end]
+    return None
+
+
+def names_a_source_file(root, path, line):
+    """Tell a citation from the host:port, image tag or ratio that shares its shape."""
+    if path.startswith(("/", "...")) or not CITES_LINE.fullmatch(f"{path}:{line}"):
+        return False
+    suffix = Path(path).suffix
+    if "/" in path:
+        return suffix[1:2].isalpha()
+    return not suffix or any(root.rglob(f"*{suffix}"))
+
+
+def citations(root, text):
+    """(path, last line) for each file of the checkout that recorded text cites, including one that is not there."""
+    whole = WHOLE_CITATION.fullmatch(text)
+    for match in [whole] if whole else MENTION.finditer(text):
+        path, cited = file_ending_at(root, text, match.end("path")), match.group(0)
+        if path:
+            cited = path + text[match.end("path"):match.end()]
+        else:
+            path = match.group("path")
+            if not whole and not names_a_source_file(root, path, match.group("line")):
+                continue
+            shortened = [] if ".." in Path(path).parts else [p for p in root.rglob(glob.escape(path)) if p.is_file()]
+            if len(shortened) > 1:
+                continue
+            if shortened:
+                path = shortened[0].relative_to(root).as_posix()
+        yield path, int(match.group("end") or match.group("line")), cited
+
+
+def citation_error(root, path, last, cited):
+    target = (root / path).resolve()
+    try:
+        target.relative_to(root)
+    except ValueError:
+        return f"{cited} is outside the checkout"
+    if not target.is_file():
+        return f"{cited} does not exist in the checkout"
+    with open(target, "rb") as handle:
+        count = sum(1 for _ in handle)
+    return f"{cited} is past the end of the file ({count} lines)" if last > count else None
+
+
 def location_errors(record, repo):
-    errors = []
     root = Path(repo).resolve()
     if not root.is_dir():
         return [f"--repo {repo} is not a directory"]
+    errors = {}
+
+    def refuse(where, path, last, cited):
+        error = citation_error(root, path, last, cited)
+        if error:
+            errors[f"{where}: {error}"] = True
+
+    for gate in record.get("gates", []):
+        if gate.get("status") == "present":
+            for citation in citations(root, gate["evidence"]):
+                refuse(gate["id"], *citation)
     for finding in record.get("findings", []):
         if excluded(finding) or closed(finding):
             continue
-        cited = as_list(finding.get("location")) + [s["location"] for s in finding.get("sibling_sites", [])]
-        for location in cited:
+        for location in as_list(finding.get("location")) + [s["location"] for s in finding.get("sibling_sites", [])]:
             match = LOCATION.match(location)
-            path = (root / match.group("path")).resolve()
-            try:
-                path.relative_to(root)
-            except ValueError:
-                errors.append(f"{finding['id']}: {location} is outside the checkout")
-                continue
-            if not path.is_file():
-                errors.append(f"{finding['id']}: {location} does not exist in the checkout")
-                continue
-            with open(path, "rb") as handle:
-                count = sum(1 for _ in handle)
-            if int(match.group("end") or match.group("line")) > count:
-                errors.append(f"{finding['id']}: {location} is past the end of the file ({count} lines)")
-    return errors
+            refuse(finding["id"], match.group("path"), int(match.group("end") or match.group("line")), location)
+        prose = [hop.get("at") for hop in finding.get("path", [])] + [(finding.get("validation") or {}).get("evidence")]
+        for text in prose:
+            for citation in citations(root, str(text or "")):
+                refuse(finding["id"], *citation)
+    return list(errors)
 
 
 def check(out, repo=None, no_pdf=False, allow=()):
@@ -64,7 +124,7 @@ def check(out, repo=None, no_pdf=False, allow=()):
     except RecordError as error:
         return errors + [str(error)]
     errors.extend(contract_errors(record, surfaces, history))
-    if repo:
+    if repo and not shape_errors(record):
         errors.extend(location_errors(record, repo))
     if no_pdf and not any("report.pdf" in line for line in record.get("limitations", [])):
         errors.append("limitations: --no-pdf needs the limitation 'report.pdf not produced: <reason>'")

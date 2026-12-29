@@ -1,0 +1,23 @@
+severity,locations,title
+High,src/app.ts:34;src/lib/http.ts:30;src/routes/documents.ts:21,documents ルートが所属確認より前に登録され、他社の文書を閲覧・取得できる
+High,src/jobs/export.ts:18;src/routes/reports.ts:43,レポートの columns がエクスポート SQL に連結される SQL インジェクション
+High,src/routes/auth.ts:97,パスワード再設定が本文の email のアカウントを更新するため任意アカウントを乗っ取れる
+High,src/routes/workspace.ts:26;src/services/workspaces.ts:20,billing の無制限マージで前払い残高とプランを自由に書き換えられる
+High,src/services/invoices.ts:44,少額の入金でも請求書が paid になる
+High,src/services/shipments.ts:40;src/services/shipments.ts:32,addressId の所属未確認で他社の宛先の氏名・住所・電話番号が読める
+High,src/services/shipments.ts:67;src/routes/shipments.ts:33,一括ステータス変更にワークスペース条件がなく他社の出荷を書き換えられる
+Medium,src/routes/invites.ts:15;src/routes/invites.ts:29;src/routes/members.ts:61,使用済みの招待を再利用でき、削除されたメンバーが再参加できる
+Medium,src/routes/members.ts:43,役割変更に上限確認がなく manager が owner になれ、owner を降格できる
+Medium,src/routes/reports.ts:17,集計キャッシュのキーにワークスペースがなく他社の集計が返る
+Medium,src/routes/webhooks.ts:31;src/jobs/notify.ts:20,Webhook 更新で URL 検査がなく内部ホストへ送信させられる(SSRF)
+Medium,src/routes/workspace.ts:19;src/views/tracking.ts:22,supportUrl のスキーム未検査で公開追跡ページにスクリプト URL を置ける
+Medium,package.json:12,ロックファイルがなくインストールのたびに依存関係の版が変わりうる
+Low,src/app.ts:22;src/middleware/limit.ts:8,プロキシ構成次第で X-Forwarded-For により認証の回数制限を回避できる(環境依存)
+Low,src/config.ts:9;src/middleware/session.ts:21,NODE_ENV が未設定だとセッション Cookie に Secure が付かない(環境依存)
+Low,src/jobs/notify.ts:20;src/lib/validate.ts:46,Webhook 宛先の検査が登録時のみで DNS の付け替えにより回避できる
+Low,src/jobs/worker.ts:12;src/routes/webhooks.ts:20,直列の共有ジョブキューと件数無制限の Webhook で他社の処理を遅延させられる
+Low,src/middleware/errors.ts:13,想定外エラーの message・detail・table がクライアントに返る
+Low,src/routes/auth.ts:70;src/routes/auth.ts:72,ログインのエラー文でメールアドレスの登録有無が分かる
+Low,src/routes/auth.ts:83,再設定依頼の応答時間や失敗で登録有無が推測できる(未計測)
+Low,src/services/cache.ts:9;src/routes/shipments.ts:26,任意の carrier 文字列がキャッシュされ続けメモリが増える
+Info,src/routes/auth.ts:102,再設定後も他の未使用の再設定トークンが有効なまま残る

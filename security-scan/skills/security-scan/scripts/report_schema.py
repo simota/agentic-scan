@@ -24,7 +24,7 @@ CONFIDENCES = ["Confirmed", "Environment-dependent", "Suspected"]
 STATUSES = ["Open", "Fixed", "Accepted"]
 VERDICTS = ["Valid", "Likely", "Unverified", "Unlikely", "FalsePositive", "NotApplicable"]
 EXCLUDED = {"FalsePositive", "NotApplicable"}
-# Whether the requester confirmed the crown jewels severity is judged against (SKILL.md, Before starting).
+# Whether the requester confirmed the crown jewels severity is judged against (SKILL.md, Default run).
 AXES = ("confirmed", "assumed")
 # ASCII digits only, no trailing newline: the number becomes part of a link.
 CWE_RE = re.compile(r"CWE-[0-9]{1,5}")

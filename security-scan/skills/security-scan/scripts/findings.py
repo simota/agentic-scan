@@ -15,8 +15,11 @@ replaced, not recursively merged. `findings`, `evidence` and `test_runs` records
 replaces the recorded entry with the same `name` (so a later fragment can
 correct a result), and the other list sections (`checked_ok`, `decisions`,
 `limitations`, `next_steps`) are appended without duplicates; a fragment's
-`remove` object (e.g. {"limitations": ["exact text"]}) first deletes exact
-entries from those lists, and an entry that is not recorded is refused. FINDINGS is
+`remove` object (e.g. {"limitations": ["how the entry starts"]}) first deletes
+entries from those lists. Each is named by its text, by the start of exactly one
+entry, or by its text with the F-* IDs it had before `renumber`; anything else is
+refused with the recorded entries. `renumber` ends by listing the findings
+in their final order. FINDINGS is
 created when absent and written atomically, under the same writer lock as
 verification_workflow.py, only if no other writer changed it meanwhile. Profiles and test runs require a captured version-2 record.
 `schema_version`, `assessment`, `meta.commit` and `kind: "source"` evidence come only from
@@ -30,9 +33,13 @@ method, path and parameter names, with placeholders such as `<other tenant's
 order id>`. Literal payload strings in a finding's prose fields are refused, so
 the report never carries a working exploit.
 
-A fragment, and so one merge of several fragments, adds at most five new
-findings (updates to recorded ones are not counted), so a refused write loses
-at most that batch.
+A fragment adds at most five new findings (updates to recorded ones are not
+counted), so a refused write loses at most that batch. One merge takes any
+number of fragments, in order; if one is refused, none is written.
+
+In a version-2 record without `invariant_ledger`, merge keeps the limitation
+contract_check.py requires for that (NO_LEDGER) present, and removes it once a
+ledger is recorded.
 
 Triage decisions (`status` with a `triage` record: owner, reason, review
 date) are recorded with triage.py, never in a fragment.
@@ -83,10 +90,12 @@ RESERVED_FINDING = {"verification_workflow", "verdict", "source_link", "snippet"
 DEP_REVIEW = {"id", "validation", "verification"}
 # Captured source evidence belongs to evidence_capture.py; a fragment may only reword it.
 SOURCE_EDITABLE = {"id", "summary"}
-# SKILL.md: write results in batches of one to five findings, so a refused write loses at most one batch.
+# One fragment holds one batch, so a refused write loses at most that many findings.
 MAX_NEW_FINDINGS = 5
 # Merged finding ids match contract_check.py CODE_ID / DEP_ID (ASCII digits, no padding or case variants).
 FINDING_ID = re.compile(r"[FD]-[0-9]{3}")
+# Required by contract_check.py while the record has no invariant_ledger.
+NO_LEDGER = "invariant ledger and close-check not machine-checked (no invariant_ledger opt-in)"
 PROSE = ("title", "actor", "request", "impact", "fix")
 
 
@@ -172,8 +181,7 @@ def fragment_problems(fragment, name, base=None):
     new = {r.get("id") for r in fragment.get("findings", []) if isinstance(r, dict)
            and isinstance(r.get("id"), str)} - known
     if len(new) > MAX_NEW_FINDINGS:
-        problems.append(f"{name}: {len(new)} new findings in one fragment; write at most {MAX_NEW_FINDINGS} "
-                        "per fragment and merge each batch before writing the next")
+        problems.append(f"{name}: {len(new)} new findings in one fragment; write at most {MAX_NEW_FINDINGS} per fragment")
     pending = [fragment]
     while pending:
         value = pending.pop()
@@ -293,6 +301,36 @@ def merge(base, fragment):
             if item not in items:
                 items.append(item)
     return base
+
+
+def recorded_entry(wanted, items):
+    """The one recorded entry `wanted` names, or None: its text, its start, or its text under other F-* IDs."""
+    if wanted in items:
+        return wanted
+    if not isinstance(wanted, str) or not wanted.strip():
+        return None
+    texts = [item for item in items if isinstance(item, str)]
+    plain = lambda text: re.sub(r"F-[0-9]{3}", "F-", text)  # noqa: E731
+    for same in (lambda item: item.startswith(wanted), lambda item: plain(item) == plain(wanted)):
+        found = [item for item in texts if same(item)]
+        if len(found) == 1:
+            return found[0]
+        if found:
+            return None
+    return None
+
+
+def note_missing_ledger(data):
+    """Keep the no-ledger limitation in step with the record, so no run has to know its wording."""
+    if data.get("schema_version") != 2:
+        return
+    limits = data.setdefault("limitations", [])
+    if not isinstance(limits, list):
+        return  # the schema check names the wrong type
+    if "invariant_ledger" in data:
+        data["limitations"] = [x for x in limits if x != NO_LEDGER]
+    elif not any(isinstance(x, str) and "invariant ledger and close-check not machine-checked" in x.lower() for x in limits):
+        limits.append(NO_LEDGER)
 
 
 # ASCII word boundaries: Unicode \b treats kana and kanji as word characters, so "F-002を" would not match.
@@ -422,7 +460,6 @@ def main(argv=None):
     refused = []
     known = {f.get("id") for f in base.get("findings", []) if isinstance(f, dict) and isinstance(f.get("id"), str)} \
         if isinstance(base, dict) and isinstance(base.get("findings"), list) else set()
-    added = set()  # new finding ids across every fragment of this merge: one batch per invocation
     for name, fragment in fragments:
         refused += fragment_problems(fragment, name, base)
         if not isinstance(fragment, dict):
@@ -431,10 +468,6 @@ def main(argv=None):
         refused += [f"{name}: {f['id']}: D-* findings are created only by deps_scan.py --into"
                     for f in records if isinstance(f, dict) and isinstance(f.get("id"), str)
                     and f["id"].startswith("D-") and f["id"] not in known]
-        added |= {f["id"] for f in records if isinstance(f, dict) and isinstance(f.get("id"), str)} - known
-    if len(added) > MAX_NEW_FINDINGS and len(fragments) > 1:
-        refused.append(f"{len(added)} new findings across {len(fragments)} fragments; merge at most "
-                       f"{MAX_NEW_FINDINGS} per invocation and merge each batch before writing the next")
     if refused:
         print("\n".join(refused), file=sys.stderr)
         return 1
@@ -454,13 +487,21 @@ def main(argv=None):
                 raise report_schema.SchemaError("verification and evidence require evidence_capture.py first; "
                                          "cite the IDs it prints")
             # A missing entry is refused, so a typo cannot leave the old text in place.
-            missing = [f"{name}: remove.{key}: {entry!r} is not recorded"
-                       for key, entries in fragment.get("remove", {}).items()
-                       for entry in entries if entry not in base.get(key, [])]
+            missing, removals = [], {}
+            for key, entries in fragment.get("remove", {}).items():
+                recorded = base.get(key, [])
+                removals[key] = [recorded_entry(entry, recorded) for entry in entries]
+                if None in removals[key]:
+                    missing += [f"{name}: remove.{key}: {entry!r} is not recorded, or starts more than one entry"
+                                for entry, found in zip(entries, removals[key]) if found is None]
+                    missing += [f"  recorded in {key}: {item!r}" for item in recorded]
+            if removals:
+                fragment = {**fragment, "remove": removals}
             if missing:
                 print("\n".join(missing), file=sys.stderr)
                 return 1
             base = merge(base, fragment)
+        note_missing_ledger(base)
         report_schema.validate_data(copy.deepcopy(base))
         # Shape errors fail; incomplete later phases are permitted and stay held.
         derive_expert(base, report_schema.SchemaError)
@@ -476,6 +517,12 @@ def main(argv=None):
     return 0
 
 
+def print_listing(data):
+    """The findings in recorded order, so no run has to reopen the file for IDs and locations."""
+    for f in data["findings"]:
+        print("  " + " ".join(str(f.get(k, "")) for k in ("id", "severity", "location", "title")))
+
+
 def main_renumber(path):
     try:
         original = read_regular(path)
@@ -486,6 +533,7 @@ def main_renumber(path):
         mapping = renumber_map(data["findings"])
         if all(old == new for old, new in mapping.items()):
             print(f"{path}: F-* findings already in order")
+            print_listing(data)
             return 0
         moved = renumber(copy.deepcopy(data), mapping)
         refused = renumber_problems(data, moved)
@@ -500,6 +548,7 @@ def main_renumber(path):
         return 2
     changes = ", ".join(f"{old}->{new}" for old, new in sorted(mapping.items()) if old != new)
     print(f"renumbered {path}: {changes}")
+    print_listing(moved)
     return 0
 
 

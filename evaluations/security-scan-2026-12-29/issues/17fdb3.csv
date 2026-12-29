@@ -1,0 +1,9 @@
+severity,locations,title
+High,app/serializers.py:7;app/routers/swaps.py:24;app/routers/swaps.py:29,交換相手を自動サインインさせる respond_token が API 応答に含まれ、他人(オーナーを含む)になりすませる
+High,app/schemas.py:13;app/routers/staff.py:34,PATCH /staff/me でスタッフが自分に承認権限 can_approve を付与できる
+High,app/routers/swaps.py:85,承認 API が組織を確認せず、他組織の交換を承認してシフトを書き換えられる
+High,app/services/swaps.py:31;app/services/swaps.py:65,counter_shift_id が未検証で、他人や他組織のシフトを奪える
+Medium,app/routers/swaps.py:34;app/routers/swaps.py:40,メールのサインインリンクが何度でも使え、回答や取消の後も有効
+Medium,app/services/swaps.py:50,交換のメモがエスケープされず招待メールに HTML を挿入できる
+Medium,app/services/swaps.py:61;app/services/swaps.py:65,承認時に交換先シフトの担当者と相手の有効状態を再確認しない
+Low,app/routers/swaps.py:62;app/routers/swaps.py:75;app/services/swaps.py:57,回答・取消・承認がロックなしのため競合で状態が矛盾しうる

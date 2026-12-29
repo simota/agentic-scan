@@ -38,19 +38,19 @@ class FindingsMergeTests(unittest.TestCase):
             raise SystemExit(self.tool.main(["merge", str(self.out), *fragments]))
         return raised.exception.code
 
-    def test_batch_bound_counts_every_fragment_of_one_merge(self):
+    def test_batch_bound_is_per_fragment(self):
         self.assertEqual(self.merge(self.fragment("meta.json", {"meta": META})), 0)
-        batches = [self.fragment("b%d.json" % b, {"findings": [
-            dict(FINDING, id="F-%03d" % (b * 3 + i), location="src/orders.py:%d" % (b * 3 + i)) for i in range(1, 4)]})
-            for b in range(2)]
+
+        def batch(name, first, count):
+            return self.fragment(name, {"findings": [
+                dict(FINDING, id="F-%03d" % n, location="src/orders.py:%d" % n) for n in range(first, first + count)]})
         before = self.out.read_bytes()
-        self.assertEqual(self.merge(*batches), 1)  # 6 new findings in one invocation
+        self.assertEqual(self.merge(batch("ok.json", 1, 3), batch("big.json", 4, 6)), 1)  # one oversized batch
         self.assertEqual(self.out.read_bytes(), before)
-        self.assertEqual(self.merge(batches[0]), 0)
-        self.assertEqual(self.merge(batches[1]), 0)
-        self.assertEqual(len(json.loads(self.out.read_text(encoding="utf-8"))["findings"]), 6)
-        # Updates to recorded findings across fragments are not new findings.
-        self.assertEqual(self.merge(*batches), 0)
+        batches = [batch("b0.json", 1, 4), batch("b1.json", 5, 4)]
+        self.assertEqual(self.merge(*batches), 0)  # several full batches in one merge
+        self.assertEqual(len(json.loads(self.out.read_text(encoding="utf-8"))["findings"]), 8)
+        self.assertEqual(self.merge(*batches), 0)  # updates are not new findings
 
     def test_creates_then_updates_by_id_and_dedupes_lists(self):
         first = self.fragment("a.json", {"meta": META, "findings": [FINDING], "limitations": ["no deploy config"]})

@@ -1,0 +1,24 @@
+severity,locations,title
+High,src/app.ts:34;src/lib/http.ts:30;src/routes/documents.ts:21,書類 API が所属確認の前にマウントされ、他ワークスペースの書類(ラベル・レポート CSV)を取得できる
+High,src/jobs/export.ts:18;src/routes/reports.ts:43,レポートの列指定が SQL に連結され、全テナントのデータを読める(SQL インジェクション)
+High,src/routes/auth.ts:97;src/routes/auth.ts:94,パスワード再設定がトークンの持ち主ではなくリクエストの email を更新し、任意アカウントを乗っ取れる
+High,src/routes/workspace.ts:26;src/services/workspaces.ts:20,設定の billing が無制限にマージされ、残高とプランを自分で書き換えられる
+High,src/services/invoices.ts:44,分割払いの一部入金だけで請求書が支払済みになる
+High,src/services/shipments.ts:38;src/services/shipments.ts:32,出荷作成で他ワークスペースの addressId を指定でき、氏名・電話・住所が漏れる
+High,src/services/shipments.ts:65;src/routes/shipments.ts:33,ステータス一括変更がワークスペースで絞られず、他テナントの出荷を書き換えられる
+Medium,src/jobs/notify.ts:20;src/lib/validate.ts:46,Webhook の宛先検査が登録時だけで、DNS リバインディングにより内部アドレスへ接続され得る
+Medium,src/routes/invites.ts:15;src/routes/invites.ts:29,招待が再利用でき、削除されたメンバーが期限内に復帰できる
+Medium,src/routes/members.ts:43,ロール変更に上限確認がなく、manager が owner への昇格や owner の降格をできる
+Medium,src/routes/reports.ts:17,集計キャッシュのキーにワークスペースがなく、他テナントの集計が返る
+Medium,src/routes/webhooks.ts:31,Webhook 更新で URL が検査されず、内部ホストや http 宛先を登録できる(SSRF)
+Medium,src/routes/workspace.ts:19;src/views/tracking.ts:22,supportUrl のスキーム未検査により公開追跡ページで格納型 XSS が起きる
+Medium,package.json:1,lockfile がなく、インストールごとに異なる版が解決され得る
+Low,src/app.ts:21,セキュリティ応答ヘッダー(CSP、HSTS、nosniff など)がない
+Low,src/app.ts:22;src/middleware/limit.ts:8,プロキシを無条件に信頼しており、直接公開だと認証のレート制限を回避できる
+Low,src/config.ts:9;src/middleware/session.ts:21,Cookie の Secure 属性が NODE_ENV=production のときだけ付く
+Low,src/middleware/errors.ts:13,500 エラー応答に DB のエラー文・詳細・テーブル名が含まれる
+Low,src/routes/auth.ts:70;src/routes/auth.ts:72,ログインの応答でメールアドレスの登録有無が分かる
+Low,src/routes/auth.ts:83,再設定依頼の時間差や 500 で登録有無が推測できる
+Low,src/routes/auth.ts:102;src/services/tokens.ts:14,再設定後も以前に発行した再設定トークンが有効なまま残る
+Low,src/routes/members.ts:25,招待メールの送信に回数制限がない
+Low,src/services/cache.ts:9;src/services/labels.ts:9,キャッシュに上限も削除もなく、利用者の指定でメモリーが増え続ける

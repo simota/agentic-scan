@@ -1,0 +1,12 @@
+severity,locations,title
+High,accounts/forms.py:35;accounts/models.py:19,ProfileForm が is_lead を除外しておらず、技術者が /me/ への POST で自分をリードに昇格できる（通常のプロフィール保存ではリード権限が消える）
+High,quotes/views.py:99;quotes/views.py:98,見積一覧 overview の cache_page が利用者・会社を区別せず、他社の顧客名と金額が返る
+High,quotes/forms.py:21;quotes/views.py:65;quotes/services.py:89,明細の part が自社に限定されず、他社部品の名称・原価・価格の取得と他社在庫の引き落としができる
+Medium,quotes/views.py:139;quotes/views.py:21,顧客の承諾 API の応答に社内メモと原価が含まれる
+Medium,quotes/views.py:109;quotes/views.py:112,顧客別の見積一覧に権限と担当の確認がなく、技術者が担当外の顧客の住所と見積（下書き含む）を閲覧できる
+Medium,quotes/views.py:26;quotes/views.py:55,見積詳細が顧客用の承諾リンクを技術者にも返し、顧客になりすまして承諾・辞退できる
+Medium,quotes/services.py:53;quotes/views.py:80,明細削除に状態確認がなく、送付済み・承諾済みの見積の内容と合計を書き換えられる
+Medium,quotes/services.py:85;quotes/services.py:87;quotes/services.py:92,承諾処理が行ロックと状態の再確認をせず、同時リクエストで在庫の二重引き落とし・複数見積の承諾・取り下げ後の承諾が起きる
+Low,quotes/services.py:66;quotes/services.py:65,誰でも登録できる会社の名称と本文を使い、任意の宛先へ自社ドメインからメールを送れる
+Low,quotes/services.py:95,承諾時の他見積の自動取り下げが queryset.update のためジョブの履歴に残らない
+Low,quotes/views.py:138,在庫不足のエラー文で匿名の顧客に部品の在庫数が漏れる

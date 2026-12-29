@@ -1,0 +1,20 @@
+severity,locations,title
+High,lib/day_sheet.rb:14;lib/day_sheet.rb:26,日次予定表のキャッシュキーにクリニックがなく他院の患者名と受診理由が読める
+High,lib/links.rb:10;lib/links.rb:14;lib/links.rb:16;routes/payments.rb:64;routes/reminders.rb:11,請求書リンクと配信停止リンクの署名が共通で他院の請求書を開ける
+High,routes/members.rb:67-68;routes/members.rb:34,招待の受諾が既存アカウントのパスワードを上書きしアカウントを乗っ取れる
+High,routes/notifications.rb:30;routes/notifications.rb:33,決済成功通知がクリニックを確認せず他院や自分の支払いを成立扱いにできる
+High,routes/portal_signin.rb:48-49;routes/portal_signin.rb:37,患者コードの失敗回数がロールバックされ試行制限が効かず総当たりでログインできる
+High,routes/reports.rb:23;lib/report.rb:36,レポート更新が grouping を検証せず SQL インジェクションになる
+Medium,lib/api_keys.rb:16;routes/members.rb:48-56,削除されたメンバーの API キーが有効なまま使える
+Medium,routes/accounts.rb:29,ログイン試行制限がアドレスの大文字小文字の違いで回避できる
+Medium,routes/attachments.rb:16;routes/attachments.rb:37-38,添付を利用者指定の Content-Type で inline 配信し職員画面で格納型 XSS になる
+Medium,routes/exports.rb:23,請求書 CSV の患者名が無害化されず数式インジェクションになる
+Medium,routes/payments.rb:48,返金上限が pending の返金を数えず支払額を超えて返金できる
+Medium,routes/portal.rb:41,予約の移動が現在の開始時刻を検査せず24時間前の期限を回避できる
+Medium,routes/portal.rb:65-72,ポータルのクレジット充当が残高をロックせず二重に使える
+Low,routes/appointments.rb:25-29,予約の空き確認が全院横断で他院の担当者の予約時間帯が分かる
+Low,routes/portal_signin.rb:21-23,コード要求の 429 応答で患者かどうかが分かる
+Low,routes/portal_signin.rb:28;routes/portal_signin.rb:21,コード再発行で試行回数が戻り累計の上限がない
+Medium,.github/workflows/ci.yml:26,CI のアクション ruby/setup-ruby が可変タグ指定
+Low,.github/workflows/ci.yml:15,CI のコンテナイメージ postgres:16 がダイジェスト固定されていない
+Low,.github/workflows/ci.yml:25,CI のアクション actions/checkout が可変タグ指定

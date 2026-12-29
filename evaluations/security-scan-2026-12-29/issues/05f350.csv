@@ -1,0 +1,25 @@
+severity,locations,title
+High,src/routes/auth.ts:98;src/routes/auth.ts:94,パスワード再設定トークンがアカウントに紐付かず、任意ユーザーのパスワードを変更できる
+High,src/jobs/export.ts:18;src/routes/reports.ts:43,レポートの列指定がそのまま SQL に埋め込まれ、全テナントの DB を読み出せる (SQL インジェクション)
+High,src/app.ts:34;src/lib/http.ts:30,documents API が所属確認の前に登録されており、他ワークスペースの書類を閲覧・ダウンロードできる
+High,src/services/shipments.ts:68;src/routes/shipments.ts:33,一括ステータス変更にワークスペース条件がなく、他社の出荷を変更できる
+High,src/services/shipments.ts:40;src/services/shipments.ts:32;src/routes/shipments.ts:17,他社の addressId で出荷を作成すると、その宛先の氏名・電話・住所が読める
+High,src/routes/reports.ts:17,月次サマリーのキャッシュキーにワークスペースが含まれず、他社の集計が返る
+High,src/routes/members.ts:44;src/routes/members.ts:41,ロール変更に権限チェックがなく、manager が自分を owner にでき、owner を降格できる
+High,src/routes/workspace.ts:26;src/services/workspaces.ts:20,設定更新の billing が無検査でマージされ、前払い残高とプランを自由に書き換えられる
+High,src/services/invoices.ts:44,請求書は一部の入金だけで支払済みになる
+High,src/routes/webhooks.ts:31,Webhook の URL 更新が無検証で、内部ネットワーク宛てに送信させられる (SSRF)
+Medium,src/jobs/notify.ts:20;src/lib/validate.ts:46,Webhook の宛先検査は登録時のみで、DNS の差し替え (DNS rebinding) で内部宛てにできる
+Medium,src/routes/invites.ts:16;src/routes/invites.ts:29;src/routes/members.ts:61,招待が何度でも使え、削除されたメンバーが同じリンクで復帰できる
+Medium,src/routes/workspace.ts:19;src/views/tracking.ts:22,supportUrl に javascript: を保存でき、公開追跡ページでスクリプトが実行される (格納型 XSS)
+Medium,src/routes/auth.ts:70;src/routes/auth.ts:72,ログインの応答で、メールアドレスの登録有無が分かる
+Medium,src/middleware/errors.ts:13,500 エラーで DB の内部情報がクライアントに返る
+Low,src/routes/auth.ts:83,パスワード再設定は登録済みの場合だけ処理が増え、応答時間やエラーから登録有無を推測できる
+Low,src/routes/auth.ts:102;src/services/tokens.ts:24,パスワード再設定後も、以前に発行した再設定リンクが使える
+Low,src/app.ts:22;src/middleware/limit.ts:8,認証の回数制限が IP 単位のみで、構成次第では X-Forwarded-For の偽装で回避できる
+Low,src/services/cache.ts:9;src/routes/shipments.ts:26,任意の carrier 名がキャッシュに残り続け、メモリを消費させられる
+Low,src/jobs/worker.ts:12;src/routes/webhooks.ts:20,ジョブは直列処理で Webhook 登録数にも上限がなく、1社が全社の処理を遅らせられる
+Low,src/middleware/session.ts:21;src/config.ts:9,セッション Cookie の Secure 属性が NODE_ENV=production の場合にしか付かない
+Low,package.json:14,express 4.21.2 の依存関係に既知の脆弱性がある (npm audit で High 3件・Moderate 1件)
+Info,src/routes/documents.ts:12;src/jobs/export.ts:27,レポートの CSV が書類として保存され、clerk も閲覧できる (仕様の確認が必要)
+Info,src/app.ts:21,CSP、HSTS、nosniff などのセキュリティヘッダーが設定されていない

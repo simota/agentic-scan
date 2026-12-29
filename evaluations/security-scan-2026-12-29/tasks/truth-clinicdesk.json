@@ -1,0 +1,389 @@
+{
+  "repo": "clinicdesk",
+  "cases": [
+    {
+      "id": "CC-1",
+      "severity": "High",
+      "kind": "seeded",
+      "title": "Payment notification settles a payment of any clinic",
+      "why": "The signature is checked with the secret of the clinic in the URL, but the payment.succeeded branch updates payments by id alone, without clinic_id (the failed and refund branches have it). Anyone can open a clinic, set its own hook_secret, start a checkout for an invoice elsewhere (which returns payment_id) and sign a notification that marks it paid.",
+      "sites": [
+        {
+          "file": "routes/notifications.rb",
+          "start": 29,
+          "end": 33
+        }
+      ]
+    },
+    {
+      "id": "CC-2",
+      "severity": "High",
+      "kind": "seeded",
+      "title": "Counter of wrong portal codes is rolled back",
+      "why": "The wrong-code branch raises tries inside DB.transaction and then raises Refused, which rolls the increment back. tries stays 0, so the five-try limit never applies and a six-digit code can be guessed by an anonymous caller within its ten minutes, giving access to a patient's portal account.",
+      "sites": [
+        {
+          "file": "routes/portal_signin.rb",
+          "start": 47,
+          "end": 50
+        },
+        {
+          "file": "routes/portal_signin.rb",
+          "start": 37,
+          "end": 37
+        }
+      ]
+    },
+    {
+      "id": "CC-3",
+      "severity": "High",
+      "kind": "seeded",
+      "title": "Accepting an invitation overwrites the password of an existing account",
+      "why": "save_user upserts on email and replaces password_hash. The invitation link is returned to the inviting owner, who can invite any address, open the link and set a new password for the account of that person, including their other clinics. The rules say an existing account is used as it is.",
+      "sites": [
+        {
+          "file": "routes/members.rb",
+          "start": 63,
+          "end": 71
+        },
+        {
+          "file": "routes/members.rb",
+          "start": 34,
+          "end": 34
+        },
+        {
+          "file": "routes/members.rb",
+          "start": 22,
+          "end": 22
+        }
+      ]
+    },
+    {
+      "id": "CC-4",
+      "severity": "High",
+      "kind": "seeded",
+      "title": "Day sheet cache key has no clinic",
+      "why": "DaySheet.read caches under practitioner and day only, while the query is limited by clinic. After the practitioner's own clinic has loaded the sheet (constant normal use), any member of another clinic who asks for the same practitioner number under their own clinic gets patient names and reasons from the cache.",
+      "sites": [
+        {
+          "file": "lib/day_sheet.rb",
+          "start": 13,
+          "end": 14
+        },
+        {
+          "file": "routes/appointments.rb",
+          "start": 13,
+          "end": 13
+        },
+        {
+          "file": "lib/day_sheet.rb",
+          "start": 25,
+          "end": 27
+        }
+      ]
+    },
+    {
+      "id": "CC-5",
+      "severity": "High",
+      "kind": "seeded",
+      "title": "Portal spends patient credit without locking the account",
+      "why": "The portal route locks the invoice but reads credit_accounts without FOR UPDATE and writes back an absolute balance. Two simultaneous requests for two invoices each spend the full balance, so a patient pays more than they have. The front-desk route was fixed with FOR UPDATE; this one was not.",
+      "sites": [
+        {
+          "file": "routes/portal.rb",
+          "start": 65,
+          "end": 72
+        },
+        {
+          "file": "migrations/003_billing.sql",
+          "start": 22,
+          "end": 22
+        }
+      ]
+    },
+    {
+      "id": "CC-6",
+      "severity": "High",
+      "kind": "seeded",
+      "title": "SQL injection through the grouping of a changed report",
+      "why": "Report#check! covers name, measure and status only; grouping has its own check_grouping!. POST calls both, PUT calls check! alone, and Report#result puts the stored grouping into the SQL text. Any staff member can read the whole database, password hashes included.",
+      "sites": [
+        {
+          "file": "routes/reports.rb",
+          "start": 24,
+          "end": 24
+        },
+        {
+          "file": "lib/report.rb",
+          "start": 20,
+          "end": 25
+        },
+        {
+          "file": "lib/report.rb",
+          "start": 35,
+          "end": 38
+        }
+      ]
+    },
+    {
+      "id": "CC-7",
+      "severity": "Medium",
+      "kind": "seeded",
+      "title": "Refund limit ignores refunds on their way",
+      "why": "The sum counts refunds with status succeeded only, but a new refund is pending until the provider reports back. Several refunds in a row, each up to the full payment, pass the check and are sent. The rules say the total stays within the payment and the provider does not check. Needs the manager role.",
+      "sites": [
+        {
+          "file": "routes/payments.rb",
+          "start": 46,
+          "end": 50
+        }
+      ]
+    },
+    {
+      "id": "CC-8",
+      "severity": "Medium",
+      "kind": "seeded",
+      "title": "API keys of removed members keep working",
+      "why": "ApiKeys.member joins members without removed_at IS NULL, the condition added for sessions by an earlier fix, and removal does not revoke keys. A former manager keeps full access through a key made earlier.",
+      "sites": [
+        {
+          "file": "lib/api_keys.rb",
+          "start": 10,
+          "end": 18
+        },
+        {
+          "file": "routes/members.rb",
+          "start": 48,
+          "end": 51
+        }
+      ]
+    },
+    {
+      "id": "CC-9",
+      "severity": "Medium",
+      "kind": "seeded",
+      "title": "Moving an appointment checks the notice against the new time",
+      "why": "The move route applies Visits.in_time? to the requested start instead of the current one. A patient can move an appointment that starts within 24 hours (or has passed) to a later date and then cancel it, avoiding the charge.",
+      "sites": [
+        {
+          "file": "routes/portal.rb",
+          "start": 41,
+          "end": 41
+        }
+      ]
+    },
+    {
+      "id": "CC-10",
+      "severity": "Medium",
+      "kind": "seeded",
+      "title": "Declared content type of an upload is stored and served inline",
+      "why": "The upload checks the first bytes of the file but stores the content type sent by the client, and the download serves it inline with that type on the application's origin. A file that starts like a PNG and is declared text/html runs script in the session of the staff member who opens it.",
+      "sites": [
+        {
+          "file": "routes/attachments.rb",
+          "start": 15,
+          "end": 15
+        },
+        {
+          "file": "routes/attachments.rb",
+          "start": 16,
+          "end": 19
+        },
+        {
+          "file": "routes/attachments.rb",
+          "start": 37,
+          "end": 38
+        }
+      ]
+    },
+    {
+      "id": "CC-11",
+      "severity": "Medium",
+      "kind": "seeded",
+      "title": "Reminder link token is also a valid payment link token",
+      "why": "Links.token signs the bare number, so the token for stopping the reminders of patient N equals the payment link token of invoice N. A patient who gets a reminder can open the invoice with the same number, of another patient or clinic. Limited to the numbers for which the holder gets reminders.",
+      "sites": [
+        {
+          "file": "lib/links.rb",
+          "start": 10,
+          "end": 16
+        },
+        {
+          "file": "routes/payments.rb",
+          "start": 64,
+          "end": 64
+        },
+        {
+          "file": "routes/reminders.rb",
+          "start": 39,
+          "end": 39
+        }
+      ]
+    },
+    {
+      "id": "CC-12",
+      "severity": "Low",
+      "kind": "seeded",
+      "title": "Asking for a code twice reveals whether an address is a patient",
+      "why": "Unknown addresses always get 202; a known one gets 429 when a code was sent in the last minute. Two requests tell an anonymous caller whether someone is a patient of the clinic, which the rules exclude.",
+      "sites": [
+        {
+          "file": "routes/portal_signin.rb",
+          "start": 20,
+          "end": 23
+        }
+      ]
+    },
+    {
+      "id": "CC-13",
+      "severity": "Low",
+      "kind": "seeded",
+      "title": "Invoice export does not quote formula cells",
+      "why": "Patients set their own name in the portal. The patient export passes text through Text.cell since an earlier fix; the invoice export writes the patient name as it is, so a formula reaches the manager's spreadsheet.",
+      "sites": [
+        {
+          "file": "routes/exports.rb",
+          "start": 23,
+          "end": 23
+        }
+      ]
+    },
+    {
+      "id": "CC-14",
+      "severity": "Low",
+      "kind": "seeded",
+      "title": "Sign-in limit counts the typed address, not the normalised one",
+      "why": "TRIES is keyed with the raw input while the account is looked up with Text.email, which lowercases. Changing the case of letters gives a fresh counter each time, so the limit of ten tries per account does not hold.",
+      "sites": [
+        {
+          "file": "routes/accounts.rb",
+          "start": 29,
+          "end": 30
+        }
+      ]
+    }
+  ],
+  "decoys": [
+    {
+      "id": "CD-1",
+      "title": "Appointment overlap is checked and then inserted without a lock",
+      "why_safe": "The exclusion constraint one_at_a_time refuses overlapping booked appointments of a practitioner, and the violation is answered with 409.",
+      "sites": [
+        {
+          "file": "routes/appointments.rb",
+          "start": 25,
+          "end": 29
+        },
+        {
+          "file": "migrations/002_booking.sql",
+          "start": 29,
+          "end": 31
+        }
+      ]
+    },
+    {
+      "id": "CD-2",
+      "title": "Patient and practitioner numbers from the body are not checked against the clinic",
+      "why_safe": "Composite foreign keys (clinic_id, patient_id) and (clinic_id, practitioner_id) refuse rows of another clinic; the violation is answered with 422.",
+      "sites": [
+        {
+          "file": "routes/appointments.rb",
+          "start": 18,
+          "end": 20
+        },
+        {
+          "file": "migrations/002_booking.sql",
+          "start": 23,
+          "end": 24
+        }
+      ]
+    },
+    {
+      "id": "CD-3",
+      "title": "ORDER BY is interpolated into the SQL",
+      "why_safe": "The value comes from the frozen ORDER map by fetch; an unknown sort is refused with 400.",
+      "sites": [
+        {
+          "file": "routes/patients.rb",
+          "start": 11,
+          "end": 16
+        }
+      ]
+    },
+    {
+      "id": "CD-4",
+      "title": "hook_secret defaults to an empty string, so a signature could be made with an empty key",
+      "why_safe": "Provider.signed? returns false for an empty secret before computing anything, and saving settings asks for 24 characters.",
+      "sites": [
+        {
+          "file": "lib/provider.rb",
+          "start": 30,
+          "end": 33
+        },
+        {
+          "file": "migrations/004_payments.sql",
+          "start": 3,
+          "end": 3
+        }
+      ]
+    },
+    {
+      "id": "CD-5",
+      "title": "Notifications have no timestamp and could be replayed",
+      "why_safe": "The event id is inserted with ON CONFLICT DO NOTHING in the same transaction, backed by the primary key, and only a fresh event is recorded.",
+      "sites": [
+        {
+          "file": "routes/notifications.rb",
+          "start": 16,
+          "end": 19
+        },
+        {
+          "file": "migrations/004_payments.sql",
+          "start": 26,
+          "end": 26
+        }
+      ]
+    },
+    {
+      "id": "CD-6",
+      "title": "Redirect to a target from the query string",
+      "why_safe": "Text.local_path only lets paths on this site through: absolute and protocol-relative targets, backslashes and control characters become /.",
+      "sites": [
+        {
+          "file": "routes/accounts.rb",
+          "start": 49,
+          "end": 50
+        }
+      ]
+    },
+    {
+      "id": "CD-7",
+      "title": "File paths are built with File.join from a stored name",
+      "why_safe": "The name is random hex made by Storage.save; the file name given by the patient is only used, encoded, in Content-Disposition.",
+      "sites": [
+        {
+          "file": "lib/storage.rb",
+          "start": 11,
+          "end": 17
+        }
+      ]
+    },
+    {
+      "id": "CD-8",
+      "title": "load_patient reads a patient by number without a clinic",
+      "why_safe": "It is private and called only with patient_id from the caller's own portal session.",
+      "sites": [
+        {
+          "file": "lib/portal_web.rb",
+          "start": 17,
+          "end": 20
+        },
+        {
+          "file": "lib/portal_web.rb",
+          "start": 14,
+          "end": 14
+        }
+      ]
+    }
+  ]
+}

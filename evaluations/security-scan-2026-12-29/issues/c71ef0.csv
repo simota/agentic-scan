@@ -1,0 +1,11 @@
+severity,locations,title
+High,accounts/forms.py:35;accounts/models.py:19;accounts/models.py:23,プロフィール更新で誰でも自分をリード(計画担当)にできる
+High,quotes/forms.py:16;quotes/views.py:65;quotes/services.py:89,見積の行に他社の部品を指定でき、他社の原価の閲覧と在庫の引き落としができる
+High,quotes/views.py:99,見積overviewのキャッシュが会社を区別せず、他社の顧客名と金額が返る
+High,quotes/views.py:139,顧客の承諾の応答に原価と社内メモが含まれる
+Medium,quotes/services.py:53;quotes/views.py:77,送付・承諾後の見積の行を削除できる
+Medium,quotes/services.py:85;quotes/services.py:87,承諾がロックなしで状態を確認し、同時送信で在庫が二重に引かれる
+Medium,quotes/views.py:26,見積詳細が顧客用の承諾リンクを返し、技術者が顧客になりすまして承諾・辞退できる
+Medium,quotes/views.py:109;quotes/views.py:112,顧客別の見積一覧で、技術者が担当外の顧客の住所と見積金額を読める
+Low,quotes/services.py:66;quotes/services.py:65,誰でも登録した会社から、任意の宛先へ任意の本文のメールを当社の送信元で送れる
+Low,quotes/services.py:95,承諾で撤回される他の見積がジョブのログに残らない

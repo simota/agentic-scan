@@ -1,0 +1,4 @@
+CREATE TABLE payments (
+  id INTEGER PRIMARY KEY, invoice_id INTEGER NOT NULL, amount INTEGER NOT NULL, event_id TEXT NOT NULL
+);
+CREATE TABLE attachments (id INTEGER PRIMARY KEY, order_id INTEGER NOT NULL, path TEXT NOT NULL);

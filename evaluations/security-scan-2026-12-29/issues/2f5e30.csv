@@ -1,0 +1,8 @@
+severity,locations,title
+High,app/routers/swaps.py:85;app/services/swaps.py:56,承認APIが組織を確認せず、他組織のスワップを確定できる
+High,app/schemas.py:13;app/routers/staff.py:33,プロフィール更新で can_approve を自分に付与できる
+High,app/serializers.py:7;app/routers/swaps.py:24;app/routers/swaps.py:29,APIが応答トークンを返し、他のメンバー(オーナーを含む)としてサインインできる
+Medium,app/routers/swaps.py:35;app/routers/swaps.py:40,メールのサインインリンクが何度でも使え、回答や取消の後も有効
+Medium,app/services/swaps.py:31;app/services/swaps.py:65;app/services/shifts.py:28,counter_shift_id を検証せず、他人や他組織のシフトを自分に移せる
+Medium,app/services/swaps.py:50,スワップのメモがエスケープされず、招待メールにHTMLを差し込める
+Low,app/routers/swaps.py:59;app/routers/swaps.py:72;app/routers/swaps.py:85,状態遷移が排他されず、取消と回答や承認が競合すると取消が上書きされる(静的確認のみ)

@@ -612,7 +612,10 @@ scan because source and configuration may have changed.
 
 ```
 skills/security-scan/
-  SKILL.md                     phases, decisions, rules, outputs
+  SKILL.md                     default run, run contract, decisions
+  reference/record.md          default run: the fragments to write, with examples
+  reference/on-request.md      routing for expert, three-pass, export, triage and other requests
+  reference/runner.md          scan_run.py: deadlines, checkpoints, progress, resuming
   reference/recon.md           building the entry-point map
   reference/perspectives.md    the review perspectives
   reference/dependencies.md    dependency, advisory and supply-chain review

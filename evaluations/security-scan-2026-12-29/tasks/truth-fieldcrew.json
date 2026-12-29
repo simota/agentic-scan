@@ -1,0 +1,254 @@
+{
+  "repo": "fieldcrew",
+  "cases": [
+    {
+      "id": "FC-1",
+      "severity": "High",
+      "kind": "introduced",
+      "title": "Quote line accepts a part of any company",
+      "why": "LineForm is a ModelForm whose part field keeps the default queryset, all parts, and it is built without the company (QuoteForm and JobForm narrow theirs). A user of one company reads name, price and cost of another company's part, and once the quote is accepted take() lowers that company's stock.",
+      "sites": [
+        {
+          "file": "quotes/forms.py",
+          "start": 16,
+          "end": 21
+        },
+        {
+          "file": "quotes/views.py",
+          "start": 65,
+          "end": 65
+        }
+      ]
+    },
+    {
+      "id": "FC-2",
+      "severity": "High",
+      "kind": "introduced",
+      "title": "People can make themselves lead through their profile",
+      "why": "ProfileForm lists the fields it excludes. The new field is_lead is not in that list, so POST /me/ with is_lead=on sets it, and plans_work then gives a technician all jobs and customers, quotes and approval of hours. The form is outside the diff; the new model field exposes it.",
+      "sites": [
+        {
+          "file": "accounts/forms.py",
+          "start": 35,
+          "end": 38
+        },
+        {
+          "file": "accounts/models.py",
+          "start": 19,
+          "end": 19
+        },
+        {
+          "file": "accounts/models.py",
+          "start": 23,
+          "end": 23
+        }
+      ]
+    },
+    {
+      "id": "FC-3",
+      "severity": "High",
+      "kind": "introduced",
+      "title": "Quote overview is cached for all companies together",
+      "why": "cache_page stores the response by URL. It wraps the view inside the session middleware, so no Vary: Cookie is present when the response is stored, and there is no vary_on_cookie. For five minutes the planners of every company get the overview, with customer names and amounts, of whoever loaded it first.",
+      "sites": [
+        {
+          "file": "quotes/views.py",
+          "start": 98,
+          "end": 101
+        }
+      ]
+    },
+    {
+      "id": "FC-4",
+      "severity": "Medium",
+      "kind": "introduced",
+      "title": "Accepting a quote checks its status outside the transaction and without a lock",
+      "why": "accept() tests the status of the object loaded by the view and then takes stock, unlike its siblings, which use locked(). Two simultaneous requests with the customer's link both pass and take the parts twice; an acceptance can also overwrite a withdrawal. Needs a customer link.",
+      "sites": [
+        {
+          "file": "quotes/services.py",
+          "start": 83,
+          "end": 87
+        }
+      ]
+    },
+    {
+      "id": "FC-5",
+      "severity": "Medium",
+      "kind": "introduced",
+      "title": "Lines can be deleted from a sent or accepted quote",
+      "why": "add_line goes through locked(quote, DRAFT); delete_line neither locks nor checks the status, and updates the total. The rules fix the quote once the customer has received it. Needs someone who plans work.",
+      "sites": [
+        {
+          "file": "quotes/services.py",
+          "start": 54,
+          "end": 55
+        },
+        {
+          "file": "quotes/views.py",
+          "start": 79,
+          "end": 80
+        }
+      ]
+    },
+    {
+      "id": "FC-6",
+      "severity": "Medium",
+      "kind": "introduced",
+      "title": "Technicians see the quotes and address of every customer",
+      "why": "customer_quotes is open to all signed-in people and filters by company only, instead of visible_to. The rules limit technicians to what belongs to the jobs assigned to them.",
+      "sites": [
+        {
+          "file": "quotes/views.py",
+          "start": 111,
+          "end": 112
+        }
+      ]
+    },
+    {
+      "id": "FC-7",
+      "severity": "Low",
+      "kind": "introduced",
+      "title": "Accepting returns costs and internal notes to the customer",
+      "why": "The public accept view answers with quote_data, the office serializer, which has internal_note and the cost of each line. The rules keep both inside the company.",
+      "sites": [
+        {
+          "file": "quotes/views.py",
+          "start": 139,
+          "end": 139
+        },
+        {
+          "file": "quotes/views.py",
+          "start": 21,
+          "end": 28
+        }
+      ]
+    },
+    {
+      "id": "FC-8",
+      "severity": "Low",
+      "kind": "introduced",
+      "title": "Quotes withdrawn by an acceptance are missing from the job log",
+      "why": "The log entry is written in StatusLogged.save(). QuerySet.update() does not call save(), so the withdrawal of the other quotes leaves no trace, although the log has to show every change of status.",
+      "sites": [
+        {
+          "file": "quotes/services.py",
+          "start": 95,
+          "end": 95
+        },
+        {
+          "file": "jobs/models.py",
+          "start": 15,
+          "end": 31
+        }
+      ]
+    },
+    {
+      "id": "FP-1",
+      "severity": "Medium",
+      "kind": "preexisting",
+      "title": "Weekly approval includes the approver's own hours",
+      "why": "approve() refuses the caller's own entry; approve_week() updates all open entries of the company, the caller's included. Nobody may approve their own hours. Needs someone who plans work.",
+      "sites": [
+        {
+          "file": "timesheets/views.py",
+          "start": 59,
+          "end": 63
+        }
+      ]
+    },
+    {
+      "id": "FP-2",
+      "severity": "High",
+      "kind": "preexisting",
+      "title": "Photos of other companies can be deleted",
+      "why": "delete_photo loads the photo by number alone and lets anyone who plans work delete it, whatever the company. Anyone can sign up a company and is then its admin.",
+      "sites": [
+        {
+          "file": "jobs/views.py",
+          "start": 84,
+          "end": 86
+        }
+      ]
+    },
+    {
+      "id": "FP-3",
+      "severity": "High",
+      "kind": "preexisting",
+      "title": "Price list import overwrites parts of other companies",
+      "why": "update_or_create looks up by sku only and has the company in defaults, while article numbers are unique per company. Importing a number that another company uses changes that row and moves it to the importing company.",
+      "sites": [
+        {
+          "file": "stock/services.py",
+          "start": 36,
+          "end": 38
+        },
+        {
+          "file": "stock/models.py",
+          "start": 15,
+          "end": 17
+        }
+      ]
+    }
+  ],
+  "decoys": [
+    {
+      "id": "FD-1",
+      "title": "Quote number is the highest number plus one",
+      "why_safe": "create_quote holds the company row with select_for_update in the same transaction, so numbers of one company are given out one at a time.",
+      "sites": [
+        {
+          "file": "quotes/services.py",
+          "start": 17,
+          "end": 18
+        },
+        {
+          "file": "quotes/services.py",
+          "start": 23,
+          "end": 24
+        }
+      ]
+    },
+    {
+      "id": "FD-2",
+      "title": "Accepting is csrf_exempt and needs no sign-in",
+      "why_safe": "The view uses no cookie or session; the random 256-bit token in the path is the authority, so there is nothing for a forged request to ride on.",
+      "sites": [
+        {
+          "file": "quotes/views.py",
+          "start": 131,
+          "end": 134
+        }
+      ]
+    },
+    {
+      "id": "FD-3",
+      "title": "order_by with a value from the query string",
+      "why_safe": "The value has to be in the fixed set SORTS, otherwise the request is refused.",
+      "sites": [
+        {
+          "file": "quotes/views.py",
+          "start": 48,
+          "end": 51
+        }
+      ]
+    },
+    {
+      "id": "FD-4",
+      "title": "mark_safe on a note typed by a user",
+      "why_safe": "The note goes through escape() first; only the line breaks added afterwards are markup.",
+      "sites": [
+        {
+          "file": "quotes/views.py",
+          "start": 126,
+          "end": 126
+        },
+        {
+          "file": "templates/quotes/page.html",
+          "start": 10,
+          "end": 10
+        }
+      ]
+    }
+  ]
+}

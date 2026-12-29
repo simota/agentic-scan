@@ -1,0 +1,12 @@
+severity,locations,title
+High,accounts/forms.py:35;accounts/models.py:19;accounts/models.py:23,技術者がプロフィール更新で is_lead を自分に設定して計画担当に昇格できる（通常の更新でリーダー指定が外れる不具合もある）
+High,quotes/forms.py:19;quotes/forms.py:26;stock/services.py:17,見積明細に他社の部品を指定でき、部品名・価格・原価が読め、承諾で他社の在庫が減る
+High,quotes/views.py:99,見積概要のページキャッシュが会社を区別せず他社の顧客名と金額が返る
+Medium,quotes/services.py:52;quotes/views.py:80,送付後・承諾後の見積の明細を削除できる
+Medium,quotes/services.py:85;quotes/services.py:87,承諾に行ロックと状態の再確認がなく在庫の二重引き落としや取下げ済み見積の承諾が起きる
+Medium,quotes/views.py:55;quotes/views.py:26,担当技術者に顧客用の回答リンクが返り顧客になりすまして承諾・辞退できる
+Medium,quotes/views.py:109,技術者が担当外を含む全顧客の住所と見積金額を読める
+Medium,quotes/views.py:139;quotes/views.py:26;quotes/views.py:27,承諾の応答が原価と社内メモを顧客に返す
+Low,quotes/services.py:63,誰でも任意の宛先へ任意の本文の見積メールを運営者の送信元から送れる（送信数の上限なし）
+Low,quotes/services.py:95,承諾時の他の見積の一括取下げが案件の履歴に残らない
+Low,quotes/views.py:138;stock/services.py:19,承諾失敗のエラー文が在庫の残数を顧客に返す

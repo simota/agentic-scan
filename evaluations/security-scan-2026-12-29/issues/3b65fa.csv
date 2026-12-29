@@ -1,0 +1,7 @@
+severity,locations,title
+High,app/serializers.py:7;app/routers/swaps.py:24;app/routers/swaps.py:29;app/routers/swaps.py:39-40,スワップの応答が respond_token を返し、申し出た人が相手(オーナー含む)としてサインインできる
+High,app/schemas.py:13;app/routers/staff.py:32-35,一般スタッフが PATCH /staff/me で自分に承認者権限 can_approve を付けられる
+Medium,app/routers/swaps.py:85;app/services/swaps.py:56-67,承認 API が組織を確認せず、他組織のスワップを確定できる
+Medium,app/services/swaps.py:31;app/services/swaps.py:64-65,counter_shift_id が検証されず、承認時に第三者や他組織のシフトが申し出た人に移る
+Medium,app/routers/swaps.py:34-40,メールのサインインリンクが1回で失効せず、48時間は何度でも使える
+Medium,app/services/swaps.py:50,スワップのメモがエスケープされず招待メールの HTML に差し込める

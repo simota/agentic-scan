@@ -1,0 +1,24 @@
+severity,locations,title
+High,src/routes/auth.ts:98;src/routes/auth.ts:94,パスワード再設定でトークンの持ち主ではなくリクエストの email のパスワードが変わり、任意アカウントを乗っ取れる
+High,src/app.ts:34;src/lib/http.ts:30,/api/documents が所属確認より前にマウントされ、x-workspace-id の指定だけで他社の書類を一覧・取得できる
+High,src/jobs/export.ts:18;src/routes/reports.ts:43,レポート列名がそのまま SQL に埋め込まれ、manager が全テーブルを読める(SQLインジェクション)
+High,src/services/shipments.ts:68;src/routes/shipments.ts:33,一括ステータス変更にワークスペース条件がなく、他社の出荷を変更できる
+High,src/routes/members.ts:44,ロール変更に権限チェックがなく、manager が自分を owner に昇格し owner を降格できる
+High,src/routes/workspace.ts:26;src/services/workspaces.ts:20,設定更新の billing が無検証でマージされ、前払残高と料金プランを自由に書き換えられる
+High,src/services/invoices.ts:44,一部入金だけで請求書が paid になる(1セントで完済扱い)
+High,src/services/shipments.ts:40;src/services/shipments.ts:32;src/routes/shipments.ts:17,出荷作成で addressId の所属を確認せず、他社の宛先(氏名・電話・住所)を読める
+High,src/routes/reports.ts:17,月次サマリーのキャッシュキーにワークスペースがなく、他社の集計値が返る
+High,src/routes/invites.ts:16;src/routes/invites.ts:29;src/routes/members.ts:61,使用済み招待を再利用でき、削除されたメンバーが自分で復帰できる
+High,src/routes/webhooks.ts:31,webhook の URL 更新が無検証で、内部ホストや http へ送信させられる(SSRF)
+Medium,src/lib/validate.ts:46;src/jobs/notify.ts:20,webhook の宛先検査が登録時だけで、DNS を後から内部 IP に向けられる(DNSリバインディング)
+Medium,src/routes/workspace.ts:19;src/views/tracking.ts:22,supportUrl に javascript: URL を設定でき、公開追跡ページで格納型 XSS になる
+Medium,src/middleware/errors.ts:13,500 応答に DB のエラーメッセージ・detail・テーブル名が含まれる
+Medium,src/routes/auth.ts:70;src/routes/auth.ts:72;src/routes/auth.ts:83,ログインの応答(と再設定の処理時間)からメールアドレスの登録有無が分かる
+Low,src/routes/auth.ts:102;src/services/tokens.ts:14,パスワード再設定後も、同じユーザーの他の再設定トークンが有効なまま残る
+Low,src/middleware/limit.ts:8;src/app.ts:22,認証の回数制限が IP 単位のみで、直接公開時は X-Forwarded-For の偽装で回避できる
+Low,src/middleware/session.ts:21;src/config.ts:9,セッション Cookie の Secure 属性が NODE_ENV=production の場合しか付かない
+Low,src/services/cache.ts:9;src/routes/shipments.ts:26;src/services/labels.ts:9,任意の carrier 名がキャッシュに残り続け、メモリを消費させられる
+Low,src/routes/documents.ts:21;src/jobs/export.ts:27,レポートの出力CSVが書類として保存され、clerk も取得できる
+Low,package.json:14,express 4.21.2 の間接依存(body-parser・path-to-regexp・qs)に既知の脆弱性がある
+Info,src/app.ts:21,CSP・HSTS・nosniff などのセキュリティヘッダーがない
+Info,src/jobs/worker.ts:12;src/jobs/notify.ts:18,ジョブが単一の直列キューで、1社の大量エクスポートや多数の webhook が全社の処理を遅らせる

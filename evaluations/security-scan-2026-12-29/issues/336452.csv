@@ -1,0 +1,25 @@
+severity,locations,title
+High,src/routes/auth.ts:96-99,パスワード再設定がトークン所有者ではなく本文の email のアカウントを更新するため任意アカウントを乗っ取れる
+High,src/jobs/export.ts:18;src/routes/reports.ts:43,レポート列名が SQL に直接連結され SQL インジェクションで全データを読める
+High,src/app.ts:34;src/lib/http.ts:30;src/routes/documents.ts:19-25,文書 API に所属確認がなく他社のラベルや CSV 出力を一覧・取得できる
+High,src/services/shipments.ts:39-43;src/services/shipments.ts:32;src/routes/shipments.ts:17,出荷作成で addressId の所属を確認せず他社の宛先の個人情報を読める
+High,src/services/shipments.ts:65-70;src/routes/shipments.ts:33-36,一括ステータス更新にワークスペース条件がなく他社の出荷を変更できる
+High,src/routes/workspace.ts:22-26;src/services/workspaces.ts:20,設定更新の billing を無検査でマージし前払残高とプランを書き換えられる
+High,src/services/invoices.ts:44,一部入金でも請求書が支払済みになり延滞停止も回避できる
+Medium,src/routes/members.ts:41-46,ロール変更に権限比較がなく manager が owner に昇格し owner を降格できる
+Medium,src/routes/invites.ts:14-29;src/routes/members.ts:61,招待が再利用でき除名されたメンバーが同じリンクで復帰できる
+Medium,src/routes/reports.ts:17,月次集計のキャッシュキーにワークスペースがなく他社の集計が返る
+Medium,src/routes/webhooks.ts:31-35,Webhook の URL 更新が検証を通らず内部ホストへ送信させられる (SSRF)
+Medium,src/routes/workspace.ts:19;src/views/tracking.ts:22,サポート URL のスキーム未検証で公開追跡ページに格納型 XSS
+Medium,src/services/labels.ts:32;src/db.ts:4,ラベル購入がトランザクション中に別の DB 接続を要求し同時実行でプールが固まる
+Medium,package.json:1,ロックファイルがなくインストールごとに依存の版が変わり得る
+Low,src/app.ts:22;src/middleware/limit.ts:8,試行制限が IP 単位のみでプロキシ構成次第で回避できる
+Low,src/jobs/notify.ts:18;src/jobs/worker.ts:10,直列ジョブ処理のため遅い Webhook が他社の出力と通知を止める
+Low,src/jobs/notify.ts:20;src/lib/validate.ts:46-47,Webhook の接続先検査が登録時のみで DNS 変更により内部宛に送られ得る
+Low,src/middleware/errors.ts:12-13,想定外エラー時に内部のエラー詳細とテーブル名を返す
+Low,src/middleware/session.ts:21;src/config.ts:9,Cookie の Secure 属性が NODE_ENV=production のときだけ付く
+Low,src/routes/auth.ts:70-72;src/routes/auth.ts:83-88,ログイン応答の違いでメールアドレスの登録有無が分かる
+Low,src/routes/auth.ts:102;src/services/tokens.ts:14-20,パスワード再設定後も他の再設定トークンが有効なまま残る
+Low,src/routes/members.ts:25-38,招待メール送信に回数制限がなく任意の宛先へ大量送信できる
+Low,src/services/cache.ts:9;src/routes/shipments.ts:26,任意の carrier 名でキャッシュが際限なく増える
+Info,src/app.ts:19-22,CSP や HSTS などのセキュリティ応答ヘッダが未設定

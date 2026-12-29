@@ -1,0 +1,12 @@
+severity,locations,title
+High,accounts/forms.py:35;accounts/models.py:19,誰でも自分のプロフィール更新で is_lead を立てて計画担当の権限を得られる
+High,quotes/forms.py:19;quotes/views.py:65;quotes/services.py:89,見積もり行に他社の部品を指定でき、原価の閲覧と他社在庫の引き落としができる
+High,quotes/views.py:99,見積もり一覧（overview）のキャッシュが会社を区別せず、他社の顧客名と金額が返る
+High,quotes/views.py:139;quotes/views.py:21,顧客の承諾応答が原価と社内メモを含む見積もり全体を返す
+Medium,quotes/services.py:53;quotes/views.py:77,送付済み・承諾済みの見積もりから行を削除でき、金額と内容が変わる
+Medium,quotes/services.py:85,承諾処理が行ロックなしで状態を判定し、並行要求で在庫が二重に引かれる
+Medium,quotes/views.py:26;quotes/views.py:55,見積もり詳細が顧客用の回答リンクを技術者にも返し、顧客になりすまして回答できる
+Medium,quotes/views.py:109,技術者が担当外を含む全顧客の住所と見積もり一覧を読める
+Low,quotes/services.py:66,匿名で作った会社から任意の宛先と本文のメールを運営ドメインで送れる
+Low,quotes/services.py:95,承諾時に自動で取り下げる見積もりがジョブの記録に残らない
+Low,quotes/views.py:138;stock/services.py:19,在庫不足の承諾エラーが部品の残数と部品名を顧客に返す

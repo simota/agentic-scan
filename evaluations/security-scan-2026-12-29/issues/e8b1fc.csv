@@ -1,0 +1,12 @@
+severity,locations,title
+High,accounts/forms.py:35;accounts/models.py:19,技術者が自分のプロフィール更新で is_lead を立てて計画担当の権限を得られる(通常の更新では任命が解除される)
+High,quotes/forms.py:21;quotes/views.py:65;quotes/services.py:89,見積明細に他社の部品を指定でき、原価の閲覧と他社在庫の引き落としができる
+High,quotes/views.py:99,見積 overview のキャッシュが会社を区別せず、他社の顧客名と金額が返る
+High,quotes/views.py:139;quotes/views.py:21,顧客の承諾 API の応答に原価と社内メモが含まれる
+Medium,quotes/services.py:53;quotes/views.py:80,送付済み・承諾済みの見積の明細を削除できる
+Medium,quotes/services.py:85,承諾がロック前の状態を確認するため、同時リクエストで在庫を二重に引き落とせる
+Medium,quotes/views.py:56;quotes/views.py:26,技術者が見積詳細から顧客用の回答リンクを取得して顧客に代わり承諾できる
+Medium,quotes/views.py:110;quotes/views.py:112,技術者が担当外を含む社内全顧客の住所と見積を読める
+Low,quotes/services.py:66,誰でも任意の宛先へ任意の本文のメールを自社ドメインから送れる
+Low,quotes/services.py:95,承諾時に取り下げた他の見積がジョブログに記録されない
+Low,quotes/views.py:138;stock/services.py:19,在庫不足のエラーで顧客に部品の残数が見える

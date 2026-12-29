@@ -1,0 +1,23 @@
+severity,locations,title
+High,lib/day_sheet.rb:14;routes/appointments.rb:13,当日予定表のキャッシュキーに院がなく、他院の患者名と受診理由が返る
+High,lib/links.rb:10;lib/links.rb:14;lib/links.rb:16;routes/payments.rb:64,メール用リンクの署名に用途の区別がなく、配信停止リンクで他人の請求書が開ける
+High,routes/members.rb:67;routes/members.rb:34,招待の受諾が既存アカウントのパスワードと氏名を上書きし、乗っ取れる
+High,routes/notifications.rb:30,支払い成功の通知が院を確認せず、他院の請求書を入金済みにできる
+High,routes/portal_signin.rb:48;routes/portal_signin.rb:49,患者サインインコードの失敗回数がロールバックされ、試行が無制限
+High,routes/reports.rb:24;lib/report.rb:36,保存レポートの更新で集計列が検証されずSQLインジェクションになる
+Medium,lib/api_keys.rb:14;routes/members.rb:48,削除されたメンバーのAPIキーが使え続ける
+Medium,routes/accounts.rb:29,ログイン試行制限が大文字小文字の違いで回避できる
+Medium,routes/attachments.rb:37;routes/attachments.rb:16,添付を患者指定のContent-Typeでインライン配信し、職員画面で蓄積型XSSになる
+Medium,routes/exports.rb:23,請求書CSVの患者名が数式として解釈される
+Medium,routes/payments.rb:48;routes/payments.rb:50,未確定の返金が上限に含まれず、支払額を超えて返金できる
+Medium,routes/portal.rb:41,予約変更の24時間制限が変更先の時刻を見ており、直前の予約を移して取り消せる
+Medium,routes/portal.rb:66;routes/portal.rb:71,患者ポータルのクレジット利用が残高をロックせず、二重に使える
+Medium,routes/portal_signin.rb:22;routes/portal_signin.rb:20,コード要求の429応答で患者登録の有無が分かる
+Medium,routes/portal_signin.rb:28,コード再発行で試行回数が戻り、総量の上限がないため長期の推測ができる
+Low,.github/workflows/ci.yml:26,CIのruby/setup-rubyが可変タグ指定でコミットSHAに固定されていない
+Low,routes/appointments.rb:27,予約の重複確認が院を限定せず、他院の担当者の予定の有無が分かる
+Low,routes/members.rb:55,削除されたownerが事前に作った招待が残り、再参加できる
+Low,.github/workflows/ci.yml:15,CIのpostgresコンテナがダイジェストに固定されていない
+Low,.github/workflows/ci.yml:25,CIのactions/checkoutが可変タグ指定でコミットSHAに固定されていない
+Info,README.md:6,Ruby 3.3は2027-03-31にサポート終了予定
+Info,routes/portal_signin.rb:9,患者ポータルにサインアウトがない

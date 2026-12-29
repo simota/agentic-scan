@@ -1,0 +1,24 @@
+severity,locations,title
+High,src/app.ts:34;src/lib/http.ts:30;src/routes/documents.ts:22,ドキュメント API が所属確認より前に登録され、他社の書類を取得できる
+High,src/jobs/export.ts:18;src/routes/reports.ts:43,レポートの列指定が SQL に連結される SQL インジェクション
+High,src/routes/auth.ts:98,パスワード再設定で本文のメールアドレスを更新対象にするため、他人のアカウントを乗っ取れる
+High,src/routes/invites.ts:16;src/routes/invites.ts:29;src/routes/members.ts:61,招待トークンを再利用でき、削除されたメンバーが再参加できる
+High,src/routes/workspace.ts:26;src/services/workspaces.ts:20,billing を丸ごと上書きでき、前払い残高とプランを自由に変更できる
+High,src/services/invoices.ts:44,請求書が少額の一部入金だけで支払済みになる
+High,src/services/shipments.ts:38;src/services/shipments.ts:32,他社の住所 ID で出荷を作成でき、氏名・電話・住所を読める
+High,src/services/shipments.ts:68;src/routes/shipments.ts:33,一括ステータス更新にワークスペース条件がなく、他社の出荷を変更できる
+Medium,src/routes/members.ts:44,役割変更に上下確認がなく、manager が owner に昇格したり owner を降格できる
+Medium,src/routes/reports.ts:17,月次サマリーのキャッシュキーにワークスペースがなく、他社の集計が返る
+Medium,src/routes/webhooks.ts:31,Webhook の更新で URL を検証しないため SSRF が可能
+Medium,src/routes/workspace.ts:19;src/views/tracking.ts:22,サポート URL のスキーム未検証により公開追跡ページで保存型 XSS が可能
+Medium,package.json:1,ロックファイルがなく、インストールのたびに依存の版が変わり得る
+Low,src/app.ts:22;src/middleware/limit.ts:8,プロキシがない構成では転送ヘッダーで認証の回数制限を回避できる(構成依存)
+Low,src/jobs/notify.ts:20;src/lib/validate.ts:46,Webhook の宛先確認が登録時だけで DNS の付け替えに弱い
+Low,src/jobs/worker.ts:12,全テナント共通の直列ジョブキューを1社が占有できる
+Low,src/middleware/errors.ts:13,予期しないエラーの内部情報をクライアントに返す
+Low,src/middleware/session.ts:21,NODE_ENV が production でないとセッション Cookie に Secure が付かない(構成依存)
+Low,src/routes/auth.ts:70;src/routes/auth.ts:72,ログインの応答で登録済みメールアドレスかどうかが分かる
+Low,src/routes/auth.ts:102;src/services/tokens.ts:26,パスワード再設定後も別の再設定トークンが有効なまま残る
+Low,src/services/cache.ts:9;src/routes/shipments.ts:26,任意の運送会社名でキャッシュが増え続けメモリを消費させられる
+Info,src/app.ts:19,CSP・HSTS などのセキュリティヘッダーがない
+Info,src/routes/auth.ts:83,再設定要求の応答時間の差で登録有無が推測できる

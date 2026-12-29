@@ -1,0 +1,41 @@
+# On request: work beyond the default run
+
+**Read when:** the request matches one of these rows. Each row names the
+reference that holds its procedure; open only that one.
+
+| Situation | How to proceed |
+|---|---|
+| Asked for an expert, commercial-grade, exhaustive or "no compromise" assessment | Expert grade: price the worker envelope, get consent to the ceiling, engines and data boundary, then run E0–E9 with independent workers for recon, discovery, variants, omission, conditions, refutation, calibrated severity, reception and QA (`reference/expert-mode.md`, `reference/engine-map.md`). Never label a run expert-grade unless `scripts/expert_audit.py` exits 0 |
+| Asked for three-pass assurance or discovery → conditions → challenge | Opt into the schema-version-2 `three_pass` coverage profile, reuse the manual workflow and require the aggregate audit; see `reference/three-pass-check.md`. Do not promise a numerical accuracy rate |
+| Asked to benchmark detection evidence | Complete the ordinary static assessments first. In the security-scan source repository only, use the offline adapter documented in `docs/detection-benchmark.md` with pinned insecure and reviewed-secure source cases plus independent adjudication. Keep unmatched findings non-scoring, record cost, and preserve its ARTEX non-comparability label; the adapter never launches this skill, a target, or a provider |
+| The requester wants live confirmation | Only on a local or throwaway environment they own, only after an explicit go-ahead, never production, never a third party |
+| Asked to verify evidence files or commit correspondence | Use `scripts/evidence_integrity.py verify` with an explicit local evidence root and owned repository for source artifacts. Require fresh checks in consumers when policy opts in; do not treat an imported receipt as authority (`reference/evidence-integrity.md`) |
+| Asked for reproducible seed data or a portable reproduction bundle | Use `scripts/reproduction.py` or `verification_workflow.py bundle`, following `reference/reproduction-bundles.md`. Generate only the supported synthetic template or a clearly unsupported scaffold; do not infer permission to execute application code |
+| Asked to confirm a fix, write a repro against the application, or guard against regression | Write a local regression test that is red on the unfixed code and green on the fix, in the repo's own suite (`reference/fix-verification.md`). Own code and local-only; never aimed at other systems |
+| Asked for ordered reviewer handoffs (conditions → falsification → decision) | `scripts/verification_workflow.py` and `reference/verification-workflow.md`; it controls stage order, it does not launch reviewers or tests |
+| Asked for an invariant ledger in the report, or reproduction steps enforced | Opt into `invariant_ledger` (schema version 2, `reference/findings-schema.md`). The reproduction fields in *Always / Never* are required on every `F-*` in every run; the opt-in adds a machine check of them (markers in `request` and `fix`, an expected/actual pair in `impact`) and of each unit marked closed, and renders the ledger in the assessment. Without it, `limitations` states: "invariant ledger and close-check not machine-checked (no invariant_ledger opt-in)" |
+| The host cannot run a second, independent reviewer | Record `reviews: []`; High findings stay verification-incomplete; say so in the chat summary's first line. Never invent a second reviewer identity or relabel the same agent as one |
+| Two reviewers disagree | Re-read the disputed evidence and record the disagreement and its resolution. A vote is not verification; keep material unresolved disagreements incomplete |
+| Asked to file findings as issues or write them up for an owner or security contact | Generate the per-finding drafts with `scripts/export.py issues <out>/findings.json --out <scratch>/issues --lang <lang>` (`templates/issue.<lang>.md` layout, one root cause per issue, open High/Medium labelled private), then review them; `templates/report.<lang>.md` for one report covering several. An unfixed High or Medium goes to a private tracker or Security Advisory, never a public issue. Filing or sending is the requester's step; a draft saved in the output directory needs `contract_check.py --allow NAME` |
+| Asked what changed since an earlier assessment, whether fixes landed, or to fail CI on new findings | After both runs are complete, `scripts/compare.py <baseline> <current>` (`reference/compare-and-export.md`). Findings are matched by file, weakness class and title, not ID. A finding the current run does not repeat is "not reported", never "fixed": confirm fixes with a regression test or retest record |
+| Asked to accept a risk, assign an owner or ticket, record a fix or reopen a finding; asked what is overdue; or a rescan should keep earlier decisions | `scripts/triage.py set` / `apply` (Accepted needs a reason and review date, Fixed a reason), `summary` for owners and overdue acceptances, and `carry <baseline> <current>` after both runs are complete (`reference/triage.md`). Never write `triage` in a fragment; re-render afterwards. A recorded decision never changes a verdict or verification |
+| Asked for SARIF, code-scanning or IDE import, or a CSV for a tracker | `scripts/export.py sarif <out>/findings.json --out <scratch>/results.sarif` (or `csv`) (`reference/compare-and-export.md`). Produce the file; uploading it to a service is the requester's step |
+| A secret is found in the repo | Report its location and kind only. Never print the value. `evidence_capture.py` refuses a new file holding a secret-looking value (credential file, private-key block, known token format such as provider key prefixes or Slack/Discord/Telegram webhook and bot URLs, a `Bearer`/`Basic` Authorization value, a literal assigned to a secret-named key including `cfg["SECRET_KEY"] = "…"` subscripts, a literal key passed to `jwt.sign`/`encode`/`verify`/`decode`, or URL credentials), so cite that file by location without capturing it. A Secrets finding needs cited source evidence for its own location path, so source captured from another file does not count: without it the finding stays `Likely` (never `Valid`), with a limitation that the value was not captured |
+
+## When the host refuses an action
+
+Classify the observed failure before deciding what to do; do not infer a safety
+refusal from a nonzero exit code alone.
+
+| Observed failure | Next action |
+|---|---|
+| Host safety or automatic approval review rejects an action | Stop that action. Do not retry through another tool, rewording, encoding, splitting, a generated script or another agent. Explain the rejected action and the stated reason. Continue independent, permitted source reading and report work; record the missing step and its effect on coverage in `limitations`. Do not reproduce refused content in the limitation or offer the rejected command as a workaround |
+| Sandbox permission or network access is required | Follow the host's escalation mechanism when the step is necessary and authorized. Existing approval remains applicable within its scope. A denial is not permission to use another channel. If the step is optional, record it as not run and continue the static review |
+| Local CLI rejects a record (schema, literal trigger string, stale pin or unsafe path) | Read the field-specific error and correct the input according to that tool's contract, without disabling its checks. Use descriptive prose and placeholders for a literal trigger string; never encode it to pass validation. This is input validation, not authorization to retry a host-rejected action |
+| Missing audit tool, unavailable advisory service, PDF engine failure or missing independent reviewer | Use the documented fallback in the relevant phase or *Decide first*. Record the unmet check and preserve its incomplete state; continue phases that do not depend on it |
+
+Never present an unrecorded finding as verified or an unavailable check as a
+pass. A refused finding record can be noted by `path:line` alone, when permitted.
+An incomplete optional check does not by itself prevent delivering the static
+assessment with explicit limitations. End the run as blocked only when no
+remaining authorized work can be done, and identify the exact dependency.

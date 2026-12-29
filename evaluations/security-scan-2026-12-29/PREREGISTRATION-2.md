@@ -35,3 +35,12 @@ outside a diff and what `location` holds.
 | Order | `random.Random(20261230)`, 24 runs, at most 6 at once |
 | Development runs | At most 2 before the freeze, on round-1 tasks |
 | Insensitive tasks | If every A, B2, D2 and C run again finds every case, the result supports "no loss on tasks of this difficulty" only, and is reported that way |
+
+## Added before the first round-2 run
+
+- Tasks: `clinicdesk` (full audit, Ruby/Sinatra) and `fieldcrew` (branch diff,
+  Django). Answer keys, SHA-256: clinicdesk
+  `e1417f5dc370bfd23d9df1b86e57132015403d375dfa46d430754c9d5e04f527`, fieldcrew
+  `19c069f18f2d3aaeee2029d8658b5f50423c00aba74a1d71674e1e6661252fd4`.
+- Development runs used: 2 of D2, one per round-1 task (0.70M and 0.77M cumulative
+  input tokens, 8 calls each, contract ok). They led to no change.

@@ -32,7 +32,7 @@ list to use for the chat summary and any list the requester asked for.
   "title": "One line: the rule broken and where",
   "severity": "High | Medium | Low | Info",
   "confidence": "Confirmed | Environment-dependent | Suspected",
-  "category": "a perspective name from reference/hunt.md §3, exactly",
+  "category": "a perspective name from §3, exactly",
   "location": "path/from/repo/root.py:41-47",
   "cwe": "CWE-639",
   "actor": "signed-in member of tenant A, no admin role",
@@ -83,7 +83,8 @@ list to use for the chat summary and any list the requester asked for.
  "next_steps": ["fix order"]}
 ```
 
-All fifteen perspectives of `reference/hunt.md` §3 appear once, each with a
+Perspectives: Actor and tenant, Role and privilege, Identity and session, Input handling, Data exposure, Business rules, Files and content, Availability, Configuration and deployment, Secrets, Dependencies and platform, Build and delivery, Integrations, Client side, Privacy.
+All fifteen appear once, each with a
 `result`: counts, `No finding`, `N/A` with the reason, or `Not checked` with
 what is needed. In a diff review, one the diff does not reach is `N/A` with the
 note "outside the diff". `merge` and `deps_scan.py` add the limitations the contract

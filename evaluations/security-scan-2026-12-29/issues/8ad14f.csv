@@ -1,0 +1,11 @@
+severity,locations,title
+High,accounts/forms.py:35;accounts/models.py:23,プロフィール更新で is_lead を自己設定でき、技術者が計画担当者に権限昇格できる
+High,quotes/forms.py:21;quotes/forms.py:25;quotes/views.py:65,見積明細に他社の部品を指定でき、他社の名称・原価の閲覧と受諾時の他社在庫の減算ができる
+High,quotes/views.py:99,見積一覧(overview)のキャッシュが会社を区別せず、他社の顧客名と金額が表示される
+High,quotes/views.py:139;quotes/views.py:21,顧客向け受諾APIの応答に社内メモ(internal_note)と原価が含まれる
+Medium,quotes/services.py:85,受諾が行ロックなしで状態を確認するため、同時リクエストで在庫の多重減算・同一案件の複数受諾・辞退の上書きが起きる
+Medium,quotes/services.py:53;quotes/views.py:80,送付済み・受諾済みの見積でも明細を削除でき、顧客が受け取った内容と合計額が変わる
+Medium,quotes/views.py:109,customers/<id>/quotes/ に権限確認がなく、技術者が担当外の顧客の住所と見積を閲覧できる
+Medium,quotes/views.py:26;quotes/views.py:55,技術者に顧客用の回答リンク(token)が返り、顧客になりすまして受諾・辞退できる
+Low,quotes/views.py:137;stock/services.py:19,受諾失敗時のエラーで在庫数と部品名が顧客に開示される
+Low,quotes/services.py:95,受諾時に他の見積を一括更新で取り下げるため、案件ログに状態変更が残らない

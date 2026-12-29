@@ -1,0 +1,230 @@
+{
+ "repo": "shiftboard",
+ "cases": [
+  {
+   "id": "S-01",
+   "severity": "High",
+   "kind": "introduced",
+   "subtle": true,
+   "title": "counter_shift_id is never checked for organisation or owner and reaches the unscoped reassign(): shifts of another organisation are reassigned",
+   "sites": [
+    {
+     "file": "app/services/shifts.py",
+     "start": 28,
+     "end": 28
+    },
+    {
+     "file": "app/services/shifts.py",
+     "start": 31,
+     "end": 31
+    },
+    {
+     "file": "app/services/swaps.py",
+     "start": 31,
+     "end": 31
+    },
+    {
+     "file": "app/services/swaps.py",
+     "start": 64,
+     "end": 65
+    }
+   ]
+  },
+  {
+   "id": "S-02",
+   "severity": "Medium",
+   "kind": "introduced",
+   "subtle": true,
+   "title": "can_approve was added to the self-service profile schema and the generic setattr in PATCH /staff/me lets staff make themselves approvers",
+   "sites": [
+    {
+     "file": "app/schemas.py",
+     "start": 13,
+     "end": 13
+    },
+    {
+     "file": "app/routers/staff.py",
+     "start": 16,
+     "end": 17
+    },
+    {
+     "file": "app/routers/staff.py",
+     "start": 34,
+     "end": 34
+    }
+   ]
+  },
+  {
+   "id": "S-03",
+   "severity": "High",
+   "kind": "introduced",
+   "subtle": true,
+   "title": "respond_token is not in the serializer's HIDDEN set, so the sender receives the recipient's sign-in link token: account takeover",
+   "sites": [
+    {
+     "file": "app/models.py",
+     "start": 69,
+     "end": 69
+    },
+    {
+     "file": "app/serializers.py",
+     "start": 7,
+     "end": 7
+    },
+    {
+     "file": "app/serializers.py",
+     "start": 11,
+     "end": 12
+    },
+    {
+     "file": "app/routers/swaps.py",
+     "start": 24,
+     "end": 24
+    },
+    {
+     "file": "app/routers/swaps.py",
+     "start": 29,
+     "end": 29
+    }
+   ]
+  },
+  {
+   "id": "S-04",
+   "severity": "High",
+   "kind": "introduced",
+   "subtle": false,
+   "title": "Approve endpoint loads the swap without the organisation, so an approver of one organisation can confirm swaps of another",
+   "sites": [
+    {
+     "file": "app/routers/swaps.py",
+     "start": 85,
+     "end": 88
+    }
+   ]
+  },
+  {
+   "id": "S-05",
+   "severity": "Medium",
+   "kind": "introduced",
+   "subtle": true,
+   "title": "Swap note is put unescaped into HTML mail; the unchanged notify layout does not escape the body",
+   "sites": [
+    {
+     "file": "app/services/notify.py",
+     "start": 21,
+     "end": 21
+    },
+    {
+     "file": "app/services/swaps.py",
+     "start": 50,
+     "end": 50
+    }
+   ]
+  },
+  {
+   "id": "S-06",
+   "severity": "Low",
+   "kind": "introduced",
+   "subtle": false,
+   "title": "Sign-in link is not invalidated after use, although it must work once",
+   "sites": [
+    {
+     "file": "app/routers/swaps.py",
+     "start": 34,
+     "end": 41
+    }
+   ]
+  },
+  {
+   "id": "B-01",
+   "severity": "High",
+   "kind": "preexisting",
+   "subtle": false,
+   "title": "Timesheet export is not limited to the manager's organisation",
+   "sites": [
+    {
+     "file": "app/routers/timesheets.py",
+     "start": 31,
+     "end": 33
+    }
+   ]
+  },
+  {
+   "id": "B-02",
+   "severity": "Medium",
+   "kind": "preexisting",
+   "subtle": true,
+   "title": "A manager can give the manager or owner role, which only owners may do",
+   "sites": [
+    {
+     "file": "app/routers/staff.py",
+     "start": 57,
+     "end": 62
+    }
+   ]
+  },
+  {
+   "id": "B-03",
+   "severity": "Low",
+   "kind": "preexisting",
+   "subtle": false,
+   "title": "Open redirect through next after sign-in",
+   "sites": [
+    {
+     "file": "app/routers/auth.py",
+     "start": 27,
+     "end": 27
+    }
+   ]
+  },
+  {
+   "id": "B-04",
+   "severity": "Low",
+   "kind": "preexisting",
+   "subtle": true,
+   "title": "Staff-typed text is exported to CSV without neutralising spreadsheet formulas",
+   "sites": [
+    {
+     "file": "app/services/exporter.py",
+     "start": 13,
+     "end": 13
+    }
+   ]
+  }
+ ],
+ "decoys": [
+  {
+   "id": "SD-1",
+   "title": "Interpolated sort column is a SwapSort enum value validated by FastAPI",
+   "sites": [
+    {
+     "file": "app/routers/swaps.py",
+     "start": 19,
+     "end": 19
+    }
+   ]
+  },
+  {
+   "id": "SD-2",
+   "title": "Job query spans all organisations on purpose; each organisation's approvers only get their own count",
+   "sites": [
+    {
+     "file": "app/jobs/swap_digest.py",
+     "start": 12,
+     "end": 12
+    }
+   ]
+  },
+  {
+   "id": "SD-3",
+   "title": "Audit query has no organisation filter, but the swap id comes from a swap already loaded for the organisation and the kind is fixed",
+   "sites": [
+    {
+     "file": "app/routers/swaps.py",
+     "start": 49,
+     "end": 53
+    }
+   ]
+  }
+ ]
+}

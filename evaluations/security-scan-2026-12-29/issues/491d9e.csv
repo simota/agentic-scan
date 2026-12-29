@@ -1,0 +1,11 @@
+severity,locations,title
+High,accounts/forms.py:35;accounts/models.py:19,プロフィール更新で is_lead を書き換えられ、誰でも計画担当の権限を得る(送らない更新では lead が外れる)
+High,quotes/forms.py:21;quotes/views.py:82;quotes/services.py:89,見積の明細に他社の部品を指定でき、価格・原価の閲覧と他社在庫の引き落としができる
+High,quotes/views.py:99,見積概要の cache_page が会社を区別せず、他社の金額と顧客名が表示される
+High,quotes/views.py:139;quotes/views.py:26;quotes/views.py:27,顧客の承諾応答に原価と社内メモが含まれる
+Medium,quotes/services.py:53;quotes/views.py:77,送信済み・承諾済みの見積から明細を削除でき、合計が書き換わる
+Medium,quotes/services.py:85,承諾の状態確認が行ロックなしで、同時実行により二重の在庫引き落としや取り下げ済み見積の承諾が起こる
+Medium,quotes/views.py:26;quotes/views.py:55,担当 technician に顧客用リンクが返り、顧客に代わって承諾・辞退できる
+Medium,quotes/views.py:112;quotes/views.py:108,technician が担当外の顧客の住所と見積一覧を読める
+Low,quotes/services.py:95,承諾で自動的に取り下げる見積がジョブのログに記録されない
+Low,quotes/views.py:138;stock/services.py:19,在庫不足エラーで部品の在庫数と部品名が顧客に返る

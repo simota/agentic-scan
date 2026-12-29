@@ -1,0 +1,9 @@
+severity,locations,title
+High,app/schemas.py:13;app/routers/staff.py:34,一般スタッフが PATCH /staff/me で自分に承認者権限 can_approve を付与できる
+High,app/serializers.py:7;app/routers/swaps.py:29;app/routers/swaps.py:24,交換の応答に respond_token が含まれ、宛先の同僚(マネージャーやオーナーを含む)としてログインできる
+High,app/routers/swaps.py:85,交換の承認が組織を確認せず、別組織の承認者が交換を確定できる
+High,app/services/swaps.py:31;app/services/swaps.py:65,counter_shift_id が未検証で、別組織や第三者のシフトを申請者自身に付け替えられる
+Medium,app/routers/swaps.py:34;app/routers/swaps.py:39,交換メールのログインリンクが一度で失効せず、回答や取消の後も48時間使える
+Medium,app/services/swaps.py:50,交換の note がエスケープされず招待メールに HTML として差し込まれる
+Low,app/services/swaps.py:63,承認時に宛先の有効状態を確認せず、無効化されたメンバーにシフトが割り当たる
+Low,app/services/swaps.py:57;app/routers/swaps.py:62;app/routers/swaps.py:75,状態遷移が排他されず、承認と取消の競合で状態とシフトが食い違い得る(静的解析による推定)

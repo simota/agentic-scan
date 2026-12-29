@@ -1,0 +1,11 @@
+severity,locations,title
+High,accounts/forms.py:35;accounts/models.py:19,本人用プロフィール更新で is_lead を設定でき、技術者が自分を作業計画者に昇格できる
+High,quotes/forms.py:19;quotes/views.py:65,見積明細の part が会社で絞られず、他社の部品の原価・価格の閲覧と在庫の引き落としができる
+High,quotes/views.py:99,見積 overview のキャッシュが利用者・会社で分かれず、他社の金額と顧客名が表示される
+High,quotes/views.py:139;quotes/views.py:26,顧客の承諾応答に原価と社内メモが含まれる
+Medium,quotes/services.py:53;quotes/views.py:80,送付・承諾後でも見積の明細を削除でき、顧客が受け取った内容と合計が変わる
+Medium,quotes/services.py:85;quotes/services.py:87,承諾処理が行ロックなしの状態確認で、同時送信により在庫が二重に引かれ、取り下げ・辞退も上書きされる
+Medium,quotes/views.py:57;quotes/views.py:26,技術者にも見積詳細が回答用リンク・原価・社内メモを返し、顧客になりすまして承諾できる
+Medium,quotes/views.py:109;quotes/views.py:112,顧客別の見積一覧に役割と担当ジョブの制限がなく、技術者が全顧客の住所と見積金額を読める
+Low,quotes/services.py:66;quotes/services.py:65,見積メールで任意の宛先に任意の本文を運営のアドレスから送れる
+Low,quotes/services.py:95,承諾時に取り下げる他の見積がジョブの履歴に記録されない

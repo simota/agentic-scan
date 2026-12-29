@@ -1,0 +1,12 @@
+severity,locations,title
+High,accounts/forms.py:35;accounts/models.py:19,本人のプロフィール更新で is_lead を設定でき、技術者が自分をリードに昇格できる
+High,quotes/forms.py:21;quotes/services.py:89,見積もり行の部品が会社で絞られず、他社の部品の価格と原価が読め、他社の在庫を減らせる
+High,quotes/views.py:99,overview のキャッシュが利用者を区別せず、他社の顧客名と金額が配信される
+High,quotes/views.py:139;quotes/views.py:26,顧客への承諾応答に原価と内部メモが含まれる
+Medium,quotes/services.py:53;quotes/views.py:80,行の削除が状態を確認せず、送付済み・承諾済みの見積もりを書き換えられる
+Medium,quotes/services.py:85;quotes/services.py:87,承諾がロックなしで状態を判定し、同時実行で在庫の二重引き落としや二重承諾が起きる
+Medium,quotes/views.py:58;quotes/views.py:26,詳細APIが顧客用の承諾リンクを返し、技術者が顧客になりすまして承諾できる
+Medium,quotes/views.py:111;quotes/views.py:112,顧客別の見積もり一覧で技術者が担当外の顧客の住所と金額を読める
+Low,quotes/services.py:66,登録した誰でも任意の宛先へ自由な本文のメールを送れる
+Low,quotes/services.py:95,承諾時に取り下げた他の見積もりがジョブのログに記録されない
+Low,quotes/views.py:138;stock/services.py:19,在庫不足のエラー文で顧客に社内の在庫数が分かる

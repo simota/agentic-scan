@@ -1,0 +1,32 @@
+parcelkit A n=3 points=100[100-100] in_total=1.33228e+06[1.16482e+06-1.42258e+06] in_new=132449[126821-134003] out_tokens=36835[36719-38380] api_calls=11[10-11] tool_calls=27[27-31] skill_bytes=131302[116752-140788] wall_s=227.9[227.3-229.2] errors=1[1-2] peak=178561[172937-180117]
+parcelkit B n=3 points=100[100-100] in_total=849003[810908-1.10416e+06] in_new=92891[87642-96723] out_tokens=34882[31402-35665] api_calls=8[8-10] tool_calls=22[21-23] skill_bytes=25170[25000-25470] wall_s=213.3[188.8-217.1] errors=0[0-0] peak=139011[133762-142839]
+parcelkit C n=3 points=100[100-100] in_total=817208[731363-1.07117e+06] in_new=70486[66597-75593] out_tokens=22460[21034-23398] api_calls=9[8-11] tool_calls=11[10-14] skill_bytes=0[0-7856] wall_s=193.1[177.3-238.2] errors=0[0-0] peak=116606[112715-121707]
+parcelkit D n=3 points=100[100-100] in_total=1.10073e+06[917819-1.62723e+06] in_new=92665[87096-101696] out_tokens=34367[34027-34816] api_calls=10[9-14] tool_calls=21[21-24] skill_bytes=21352[18563-30560] wall_s=205.9[205.6-233.8] errors=1[1-2] peak=138781[133214-147804]
+shiftboard A n=3 points=96.67[96.67-96.67] in_total=1.32936e+06[1.14479e+06-1.34249e+06] in_new=103977[100343-115169] out_tokens=21069[20916-22981] api_calls=12[10-12] tool_calls=28[28-29] skill_bytes=123926[103606-143520] wall_s=139.7[135.8-148.5] errors=2[0-2] peak=150089[146455-161285]
+shiftboard B n=3 points=100[96.67-100] in_total=912578[727618-1.08372e+06] in_new=71938[67868-75736] out_tokens=18652[17781-19598] api_calls=10[8-11] tool_calls=20[14-21] skill_bytes=36414[28966-71329] wall_s=120.1[115.9-130.9] errors=0[0-1] peak=118058[113984-121850]
+shiftboard C n=3 points=100[100-100] in_total=541317[467286-646083] in_new=51894[48830-52819] out_tokens=13064[12529-13334] api_calls=7[6-8] tool_calls=9[9-11] skill_bytes=0[0-7842] wall_s=100.6[92.6-110.7] errors=1[1-2] peak=98014[94952-98943]
+shiftboard D n=3 points=96.67[93.33-96.67] in_total=923297[818143-992020] in_new=67961[66369-69921] out_tokens=18978[17515-19559] api_calls=10[9-11] tool_calls=18[18-19] skill_bytes=27253[22323-39107] wall_s=125.2[123.4-127.8] errors=1[1-2] peak=114079[112483-116037]
+B ratios to A {'in_total': 0.662, 'skill_bytes': 0.243} points 100.0 A 98.33500000000001
+  B token goal <=0.70: met
+  B skill bytes <=0.50: met
+  B mandatory quality: met
+  B mean of medians >= A-2: met
+  B full-audit median: met
+  B cases found by all A runs found by >=2 runs: met
+   out_tokens [0.947, 0.885]
+  B out_tokens <=1.10: met
+   wall_s [0.936, 0.86]
+  B wall_s <=1.10: met
+D ratios to A {'in_total': 0.76, 'skill_bytes': 0.191} points 98.33500000000001 A 98.33500000000001
+  D token goal <=0.70: NOT MET
+  D skill bytes <=0.50: met
+  D mandatory quality: met
+  D mean of medians >= A-2: met
+  D full-audit median: met
+  D cases found by all A runs found by >=2 runs: met
+   out_tokens [0.933, 0.901]
+  D out_tokens <=1.10: met
+   wall_s [0.903, 0.896]
+  D wall_s <=1.10: met
+B minus D mean of medians 1.66
+spread max 3.3400000000000034

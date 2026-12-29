@@ -1,0 +1,22 @@
+severity,locations,title
+High,lib/report.rb:36;routes/reports.rb:24,保存レポートの更新で grouping が未検証になり、SQLインジェクションで全医院のデータを読み書きできる
+High,routes/members.rb:67;routes/members.rb:34,招待の承諾で既存アカウントのパスワードが上書きされ、任意のアカウントを乗っ取れる
+High,routes/portal_signin.rb:48;routes/portal_signin.rb:49,患者ポータルのコード試行回数がロールバックされ、6桁コードを総当たりできる
+High,routes/notifications.rb:30,決済通知 payment.succeeded が医院を照合せず、他院の請求書を支払済みにできる
+High,lib/day_sheet.rb:14;lib/day_sheet.rb:26,日別予約表のキャッシュキーに医院IDがなく、他院の患者名と受診理由が見える
+High,routes/attachments.rb:37;routes/attachments.rb:16;routes/attachments.rb:15,患者の添付を申告どおりの Content-Type でインライン配信し、職員画面で格納型XSSになる
+High,lib/links.rb:10;lib/links.rb:16;routes/payments.rb:64;routes/reminders.rb:10,支払いリンクと配信停止リンクのトークンが同一で、他院の請求書を閲覧できる
+High,lib/api_keys.rb:16;routes/members.rb:48,削除したメンバーの API キーが使え続ける
+High,routes/payments.rb:48,返金額の上限チェックが処理中の返金を数えず、支払額を超えて返金できる
+Medium,routes/portal.rb:65;routes/portal.rb:71,ポータルのクレジット支払いが残高をロックせず、同時送信で二重に使える
+Medium,routes/accounts.rb:29;routes/accounts.rb:30,ログイン試行制限が大文字小文字の違いで回避できる
+Medium,routes/portal.rb:41;routes/portal.rb:30,24時間以内の予約も移動でき、キャンセル期限と受診料を回避できる
+Medium,routes/exports.rb:23,請求書CSVの患者名が数式として解釈される(CSVインジェクション)
+Low,routes/portal_signin.rb:22,コード要求の応答で、そのアドレスが患者かどうか分かる
+Low,routes/appointments.rb:25,予約の重複確認で、他院の担当者の予約有無が分かる
+Low,routes/members.rb:53;routes/members.rb:18,削除した owner が作成済みの招待リンクで戻れる可能性がある
+Low,Gemfile.lock:23;Gemfile:7,puma 6.6.1 に公開済みの脆弱性がある
+Low,routes/attachments.rb:9,添付アップロードに件数・容量・頻度の上限がない
+Info,routes/notifications.rb:33;routes/payments.rb:28,同じ請求書に複数のオンライン決済を作れ、二重払いになり得る
+Info,routes/portal_signin.rb:55,患者ポータルにサインアウトがない
+Info,.github/workflows/ci.yml:25;.github/workflows/ci.yml:26,CI の GitHub Actions がタグ指定で固定されていない

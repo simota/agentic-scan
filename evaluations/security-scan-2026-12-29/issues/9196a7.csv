@@ -1,0 +1,19 @@
+severity,locations,title
+High,lib/api_keys.rb:16;routes/members.rb:48,削除されたメンバーの API キーが有効なまま残る
+High,lib/day_sheet.rb:14;lib/day_sheet.rb:26,日別予定表のキャッシュキーにクリニックがなく、他院の患者名と受診理由が見える
+High,lib/links.rb:10;lib/links.rb:14;lib/links.rb:16,支払リンクと配信停止リンクの署名が共通で、番号が一致すれば他院の請求が開ける
+High,routes/members.rb:67;routes/members.rb:34,招待の受諾で既存アカウントのパスワードが上書きされ、乗っ取れる
+High,routes/notifications.rb:30,支払成功通知がクリニックで絞られず、他院の支払を成功にできる
+High,routes/portal.rb:66,ポータルのクレジット支払が残高をロックせず、同時実行で残高以上に使える
+High,routes/portal_signin.rb:48;routes/portal_signin.rb:49;routes/portal_signin.rb:37,コードの誤入力回数がロールバックされ、6桁コードを無制限に試せる
+High,routes/reports.rb:24;lib/report.rb:36,保存レポートの更新が集計列を検証せず、SQL インジェクションになる
+Medium,routes/accounts.rb:29,ログイン試行制限が大文字小文字の変更で回避できる
+Medium,routes/attachments.rb:16;routes/attachments.rb:37,添付を申告どおりの Content-Type でインライン配信し、格納型 XSS になる
+Medium,routes/exports.rb:23,請求 CSV の患者名が数式無効化されていない
+Medium,routes/payments.rb:48,返金上限が保留中の返金を数えず、支払額を超えて返金できる
+Medium,routes/portal.rb:41,予約変更の24時間制限が新しい日時しか見ず、直前の予約を移動して料金を回避できる
+Medium,routes/portal_signin.rb:22,コード送信の応答差で、アドレスが患者かどうか判別できる
+Low,routes/appointments.rb:26,予約の重複確認が所属確認より先で、他院の担当者の予約時間帯が分かる
+Medium,.github/workflows/ci.yml:26,ruby/setup-ruby がコミット SHA ではなく可変タグで指定されている
+Low,.github/workflows/ci.yml:15,CI の postgres イメージがダイジェストで固定されていない
+Low,.github/workflows/ci.yml:25,actions/checkout がコミット SHA ではなく可変タグで指定されている

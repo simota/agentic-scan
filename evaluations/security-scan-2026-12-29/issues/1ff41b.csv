@@ -1,0 +1,24 @@
+severity,locations,title
+High,src/app.ts:34;src/lib/http.ts:30;src/routes/documents.ts:21,書類APIに所属確認がなく任意のワークスペースの書類を読める
+High,src/jobs/export.ts:18;src/routes/reports.ts:43,レポートの列名がSQLに連結される（SQLインジェクション）
+High,src/routes/auth.ts:98;src/routes/auth.ts:94,パスワード再設定が本文のemailのアカウントを書き換える（アカウント乗っ取り）
+High,src/routes/workspace.ts:26;src/services/workspaces.ts:20,billingを丸ごと受け付け前払い残高とプランを書き換えられる
+High,src/services/invoices.ts:44,請求書が一部入金だけで支払い済みになる
+High,src/services/shipments.ts:43;src/routes/shipments.ts:17;src/services/shipments.ts:32,addressIdの所有を確認せず他社の宛先の個人情報を読める
+High,src/services/shipments.ts:68;src/routes/shipments.ts:33,一括ステータス更新にワークスペース条件がなく他社の出荷を変更できる
+Medium,src/routes/invites.ts:16;src/routes/invites.ts:29,招待が再利用でき削除されたメンバーが再参加できる
+Medium,src/routes/members.ts:44,役割変更に権限上限の確認がなくmanagerがownerになれる
+Medium,src/routes/reports.ts:17,集計のキャッシュキーにワークスペースがなく他社の集計が返る
+Medium,src/routes/webhooks.ts:31,Webhook URLの更新が検証を通らない（SSRF）
+Medium,src/routes/workspace.ts:19;src/views/tracking.ts:22,supportUrlのスキームを検証せず公開追跡ページで格納型XSSになる
+Medium,src/services/labels.ts:32;src/db.ts:4,ラベル購入がトランザクション中に別のDB接続を待ち接続プールが固まる
+Medium,package.json:11,lockfileがなく依存関係の版が固定されない
+Low,src/app.ts:21,CSP・HSTS・nosniffなどのセキュリティヘッダーがない
+Low,src/app.ts:22;src/middleware/limit.ts:8,プロキシがない配置ではX-Forwarded-Forの偽装で回数制限を回避できる（環境依存）
+Low,src/jobs/notify.ts:18;src/routes/webhooks.ts:20,Webhookが無制限かつ直列送信で全社のジョブ処理を遅らせられる
+Low,src/jobs/notify.ts:20;src/lib/validate.ts:46,Webhook送信時に宛先を再確認せずDNSの切り替えで内部へ接続を試みる
+Low,src/middleware/errors.ts:13,予期しないエラーの内部情報がクライアントに返る
+Low,src/middleware/session.ts:21;src/config.ts:9,NODE_ENVがproductionでないとCookieにSecureが付かない（環境依存）
+Low,src/routes/auth.ts:70;src/routes/auth.ts:72,ログインの応答でメールアドレスの登録有無が分かる
+Low,src/routes/members.ts:25,招待メールの送信に回数制限がない
+Low,src/services/cache.ts:9;src/routes/shipments.ts:26,キャッシュに上限も削除もなくメモリを増やせる

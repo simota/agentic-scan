@@ -1,0 +1,8 @@
+severity,locations,title
+High,app/routers/swaps.py:85; app/services/swaps.py:56,承認APIが組織を確認せず、他組織の交代を確定できる
+High,app/schemas.py:13; app/routers/staff.py:34,本人のプロフィール更新でcan_approveを設定でき、誰でも承認者になれる
+High,app/serializers.py:7; app/routers/swaps.py:29; app/routers/swaps.py:24,交代の応答にサインイン用トークンrespond_tokenが含まれ、他人のアカウントを乗っ取れる
+Medium,app/routers/swaps.py:34; app/routers/swaps.py:40,メールのサインインリンクが1回で失効せず、48時間何度でも使える
+Medium,app/services/swaps.py:50,交代メールのメモがエスケープされず、アプリ発のメールに任意のHTMLを入れられる
+Medium,app/services/swaps.py:31; app/services/swaps.py:65,counter_shift_idを検証せず、他組織や第三者のシフトを交代で奪える
+Low,app/services/swaps.py:63,承認時に当事者が有効かを確認せず、無効化された人にシフトが割り当たる

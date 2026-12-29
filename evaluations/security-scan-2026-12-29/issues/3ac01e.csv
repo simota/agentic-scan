@@ -1,0 +1,12 @@
+severity,locations,title
+High,accounts/forms.py:33-38;accounts/models.py:19,ProfileForm の除外リストに is_lead がなく、誰でも自分をリード（計画担当）にできる
+High,quotes/forms.py:19-33;quotes/views.py:65;quotes/services.py:88-89,見積明細の part が会社で絞られず、他社の部品の原価を読み在庫を引き落とせる
+High,quotes/views.py:98-99,見積一覧 overview の cache_page が会社を区別せず、他社の顧客名と金額が返る
+High,quotes/views.py:139;quotes/views.py:21-28,顧客の承諾応答が社内向けの全データ（原価、社内メモ）を返す
+Medium,quotes/services.py:52-55;quotes/views.py:75-81,送付済み・承諾済みの見積でも明細を削除でき、顧客が受け取った内容と合計が変わる
+Medium,quotes/services.py:83-95,承諾が見積行をロックせず状態を再確認しないため、並行実行で在庫が二重に引かれる
+Medium,quotes/views.py:55-58;quotes/views.py:26,見積詳細が technician にも顧客用の承諾リンクを返し、顧客になりすまして回答できる
+Medium,quotes/views.py:109-116,顧客別の見積一覧が役割を確認せず、technician が担当外の見積と顧客住所を読める
+Low,quotes/services.py:63-66,誰でもサインアップして任意の宛先に任意の本文のメールを自社ドメインから送れる
+Low,quotes/services.py:92-95;jobs/models.py:27-31,承諾に伴う他の見積の取下げが一括更新のため、ジョブの履歴に残らない
+Low,quotes/views.py:137-138;stock/services.py:19,承諾失敗のエラー文で顧客に部品の在庫数が伝わる

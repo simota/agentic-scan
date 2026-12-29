@@ -1,0 +1,9 @@
+severity,locations,title
+High,app/serializers.py:7;app/routers/swaps.py:29;app/routers/swaps.py:24,スワップの respond_token が API 応答に含まれ、申請者や承認者が相手(オーナー含む)としてサインインできる
+High,app/schemas.py:13;app/routers/staff.py:34,can_approve が ProfileFields にあるため、誰でも PATCH /staff/me で自分を承認者にできる
+High,app/routers/swaps.py:85,スワップ承認が組織を確認せず、他組織のスワップを承認してシフトを移せる
+High,app/services/swaps.py:31;app/services/swaps.py:65,counter_shift_id の組織と所有者を確認せず、他組織や無関係な同僚のシフトを承認時に取得できる
+Medium,app/routers/swaps.py:40;app/routers/swaps.py:35,メールのサインインリンクが1回で失効せず、キャンセル後も48時間何度でもログインできる
+Medium,app/services/swaps.py:50,スワップの note が未エスケープで招待メールに入り、HTML 注入(偽リンク、サインインリンクの持ち出し)ができる
+Low,app/services/swaps.py:57;app/routers/swaps.py:75;app/routers/swaps.py:62,状態遷移に排他がなく、承認とキャンセルが競合するとシフトは移ったまま cancelled になる
+Low,app/services/swaps.py:63,承認時に相手が有効なメンバーか再確認せず、無効化済みメンバーにシフトが割り当たる

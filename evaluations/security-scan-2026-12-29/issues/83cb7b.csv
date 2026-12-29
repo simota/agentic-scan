@@ -1,0 +1,11 @@
+severity,locations,title
+High,accounts/forms.py:35;accounts/models.py:19,プロフィール更新でis_leadを送ると技術者が自分をleadにできる
+High,quotes/forms.py:21;quotes/forms.py:25;quotes/views.py:65;quotes/services.py:89,見積明細で他社の部品を指定でき、名称・価格・原価が読め、承諾で他社の在庫が減る
+High,quotes/views.py:99,overviewのキャッシュが会社を区別せず他社の見積と顧客名が表示される
+High,quotes/views.py:139;quotes/views.py:26,承諾の応答が原価と内部メモを顧客に返す
+Medium,quotes/services.py:53;quotes/views.py:80,明細削除が状態を確認せず、送付・承諾後の見積を書き換えられる
+Medium,quotes/services.py:85;quotes/services.py:87,承諾がロックなしで状態を確認し、同時実行で在庫の二重引当や取下げの上書きが起きる
+Medium,quotes/services.py:95,承諾時の他の見積の取下げが案件ログに残らない
+Medium,quotes/views.py:26,見積詳細が顧客用の承諾リンクを技術者にも返し、顧客に代わって回答できる
+Medium,quotes/views.py:112;quotes/views.py:109,顧客別の見積一覧が担当外の技術者にも顧客の住所と全見積を返す
+Medium,timesheets/views.py:59;accounts/models.py:23,leadの追加により作業者のleadが一括承認で自分の時間を承認できる

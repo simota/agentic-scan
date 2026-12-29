@@ -22,8 +22,8 @@ the chat summary and move on.
 Paths below are relative to this skill's directory; call the scripts by
 absolute path, never a same-named file in the audited repository. `<out>` is a
 new or empty output directory and `<scratch>` a separate scratch directory, both outside
-the audited repository. Read `reference/hunt.md` before the code and
-`reference/record.md` before the first fragment. Together with this file they are
+the audited repository. Read `reference/record.md` before the first fragment.
+Together with this file it is
 enough for a default run: open another reference only when a row below or an
 error message sends you there, and do not read the scripts' source.
 
@@ -33,8 +33,8 @@ error message sends you there, and do not read the scripts' source.
    months of `git log`: a fix often missed a sibling path. Name the actors
    (anonymous, each role, another tenant, someone who lost access) and the
    critical assets severity is judged against.
-2. **Hunt.** Follow `reference/hunt.md`: rules first, then the perspective
-   sweep. Read every file in scope that takes input, decides access or touches
+2. **Hunt.** Write down the rules this app states, find the paths that break
+   them, then consider each perspective listed in `reference/record.md`. Read every file in scope that takes input, decides access or touches
    protected data; try to disprove each candidate before keeping it.
 3. **Record.** With the host's file-write tool, write the fragments
    `reference/record.md` describes into `<scratch>` (never a heredoc, `python -c` or a

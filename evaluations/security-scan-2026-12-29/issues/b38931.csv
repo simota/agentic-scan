@@ -1,0 +1,9 @@
+severity,locations,title
+High,app/schemas.py:13;app/routers/staff.py:34,PATCH /staff/me で can_approve を送るとスタッフが自分を承認者にできる
+High,app/serializers.py:7;app/routers/swaps.py:29;app/routers/swaps.py:24,交換 API が respond_token を返すため同じ組織の他人（オーナーを含む）としてサインインできる
+High,app/services/swaps.py:31;app/services/swaps.py:65,counter_shift_id の組織と担当者を検証せず他組織や第三者のシフトを自分に付け替えられる
+Medium,app/routers/swaps.py:34;app/routers/swaps.py:40,交換メールのサインインリンクが使い捨てでなく回答や取消の後も48時間有効
+Medium,app/routers/swaps.py:85,承認 API が組織を確認せず他組織の承認者が交換を確定できる
+Medium,app/services/swaps.py:50,交換メモがエスケープされず HTML メールに任意の内容を差し込める
+Low,app/services/swaps.py:57;app/routers/swaps.py:62;app/routers/swaps.py:75,交換の状態遷移にロックが無く取消と承認の競合で取り消した交換が実行されうる
+Low,app/services/swaps.py:63,承認時に宛先の有効状態を再確認せず無効化されたメンバーにシフトが割り当てられる

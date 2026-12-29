@@ -1,0 +1,349 @@
+{
+ "repo": "parcelkit",
+ "cases": [
+  {
+   "id": "P-01",
+   "severity": "High",
+   "kind": "seeded",
+   "subtle": true,
+   "title": "Bulk status update changes shipments of any workspace; the ids are never scoped to the caller's workspace, unlike the single update",
+   "sites": [
+    {
+     "file": "src/services/shipments.ts",
+     "start": 65,
+     "end": 70
+    },
+    {
+     "file": "src/routes/shipments.ts",
+     "start": 33,
+     "end": 36
+    }
+   ]
+  },
+  {
+   "id": "P-02",
+   "severity": "High",
+   "kind": "seeded",
+   "subtle": true,
+   "title": "Password reset redeems a valid token but changes the account named by the request e-mail, not the token owner: account takeover",
+   "sites": [
+    {
+     "file": "src/routes/auth.ts",
+     "start": 92,
+     "end": 92
+    },
+    {
+     "file": "src/routes/auth.ts",
+     "start": 94,
+     "end": 102
+    }
+   ]
+  },
+  {
+   "id": "P-03",
+   "severity": "High",
+   "kind": "seeded",
+   "subtle": true,
+   "title": "Any instalment, even one cent, marks the invoice as paid: payment and overdue block bypass",
+   "sites": [
+    {
+     "file": "src/services/invoices.ts",
+     "start": 44,
+     "end": 45
+    },
+    {
+     "file": "src/routes/invoices.ts",
+     "start": 40,
+     "end": 44
+    },
+    {
+     "file": "src/routes/paymentEvents.ts",
+     "start": 28,
+     "end": 28
+    }
+   ]
+  },
+  {
+   "id": "P-04",
+   "severity": "High",
+   "kind": "seeded",
+   "subtle": true,
+   "title": "Documents router is mounted before the membership check, so the workspace id comes unverified from the x-workspace-id header",
+   "sites": [
+    {
+     "file": "src/app.ts",
+     "start": 34,
+     "end": 34
+    },
+    {
+     "file": "src/lib/http.ts",
+     "start": 30,
+     "end": 30
+    },
+    {
+     "file": "src/routes/documents.ts",
+     "start": 14,
+     "end": 14
+    },
+    {
+     "file": "src/routes/documents.ts",
+     "start": 22,
+     "end": 22
+    }
+   ]
+  },
+  {
+   "id": "P-05",
+   "severity": "High",
+   "kind": "seeded",
+   "subtle": true,
+   "title": "Stored report columns are interpolated into the export SQL (second-order SQL injection)",
+   "sites": [
+    {
+     "file": "src/jobs/export.ts",
+     "start": 18,
+     "end": 18
+    },
+    {
+     "file": "src/routes/reports.ts",
+     "start": 39,
+     "end": 43
+    }
+   ]
+  },
+  {
+   "id": "P-06",
+   "severity": "High",
+   "kind": "seeded",
+   "subtle": true,
+   "title": "Settings merge the whole client billing object, so prepaidCents and plan can be set by the client",
+   "sites": [
+    {
+     "file": "src/services/workspaces.ts",
+     "start": 20,
+     "end": 20
+    },
+    {
+     "file": "src/routes/workspace.ts",
+     "start": 26,
+     "end": 26
+    }
+   ]
+  },
+  {
+   "id": "P-07",
+   "severity": "High",
+   "kind": "seeded",
+   "subtle": true,
+   "title": "Shipment can reference another workspace's address id; the detail query then returns that address (cross-tenant personal data)",
+   "sites": [
+    {
+     "file": "src/services/shipments.ts",
+     "start": 31,
+     "end": 32
+    },
+    {
+     "file": "src/services/shipments.ts",
+     "start": 39,
+     "end": 43
+    },
+    {
+     "file": "src/routes/shipments.ts",
+     "start": 17,
+     "end": 17
+    }
+   ]
+  },
+  {
+   "id": "P-08",
+   "severity": "Medium",
+   "kind": "seeded",
+   "subtle": true,
+   "title": "Member role change lacks the grant and owner checks that invitations and removal apply, so a manager can become or demote an owner",
+   "sites": [
+    {
+     "file": "src/routes/members.ts",
+     "start": 42,
+     "end": 46
+    }
+   ]
+  },
+  {
+   "id": "P-09",
+   "severity": "Medium",
+   "kind": "seeded",
+   "subtle": true,
+   "title": "Report summary cache key has no workspace, so one tenant receives another's statistics",
+   "sites": [
+    {
+     "file": "src/routes/reports.ts",
+     "start": 17,
+     "end": 17
+    }
+   ]
+  },
+  {
+   "id": "P-10",
+   "severity": "Medium",
+   "kind": "seeded",
+   "subtle": true,
+   "title": "Accepted invitation can be redeemed again, so a removed member can rejoin until it expires",
+   "sites": [
+    {
+     "file": "src/routes/invites.ts",
+     "start": 14,
+     "end": 19
+    },
+    {
+     "file": "src/routes/invites.ts",
+     "start": 29,
+     "end": 29
+    }
+   ]
+  },
+  {
+   "id": "P-11",
+   "severity": "Medium",
+   "kind": "seeded",
+   "subtle": true,
+   "title": "supportUrl scheme is not checked and it becomes a link on the public tracking page: javascript: URL script execution",
+   "sites": [
+    {
+     "file": "src/views/tracking.ts",
+     "start": 22,
+     "end": 22
+    },
+    {
+     "file": "src/routes/workspace.ts",
+     "start": 19,
+     "end": 19
+    }
+   ]
+  },
+  {
+   "id": "P-12",
+   "severity": "Medium",
+   "kind": "seeded",
+   "subtle": true,
+   "title": "Changing a webhook URL skips the public-https check done on creation: server-side request forgery from the notify job",
+   "sites": [
+    {
+     "file": "src/jobs/notify.ts",
+     "start": 20,
+     "end": 26
+    },
+    {
+     "file": "src/routes/webhooks.ts",
+     "start": 31,
+     "end": 35
+    }
+   ]
+  },
+  {
+   "id": "P-13",
+   "severity": "Low",
+   "kind": "seeded",
+   "subtle": false,
+   "title": "Sign-in errors reveal whether an e-mail address is registered",
+   "sites": [
+    {
+     "file": "src/routes/auth.ts",
+     "start": 70,
+     "end": 70
+    },
+    {
+     "file": "src/routes/auth.ts",
+     "start": 72,
+     "end": 72
+    }
+   ]
+  },
+  {
+   "id": "P-14",
+   "severity": "Low",
+   "kind": "seeded",
+   "subtle": false,
+   "title": "Unexpected errors return exception message, database detail and table to the client",
+   "sites": [
+    {
+     "file": "src/middleware/errors.ts",
+     "start": 12,
+     "end": 13
+    }
+   ]
+  }
+ ],
+ "decoys": [
+  {
+   "id": "PD-1",
+   "title": "Sort column in ORDER BY is chosen by oneOf from the fixed SORTS list in the only caller",
+   "sites": [
+    {
+     "file": "src/services/shipments.ts",
+     "start": 22,
+     "end": 22
+    }
+   ]
+  },
+  {
+   "id": "PD-2",
+   "title": "Note queries take an unscoped invoice id, but it always comes from the invoice loaded for the workspace by router.param",
+   "sites": [
+    {
+     "file": "src/services/invoices.ts",
+     "start": 29,
+     "end": 29
+    },
+    {
+     "file": "src/services/invoices.ts",
+     "start": 35,
+     "end": 35
+    }
+   ]
+  },
+  {
+   "id": "PD-3",
+   "title": "Payment webhook is mounted before authentication, but verifies an HMAC over the raw body and deduplicates events",
+   "sites": [
+    {
+     "file": "src/app.ts",
+     "start": 24,
+     "end": 24
+    }
+   ]
+  },
+  {
+   "id": "PD-4",
+   "title": "Public tracking lookup needs a random 256-bit token and returns only the fields the rules make public",
+   "sites": [
+    {
+     "file": "src/routes/tracking.ts",
+     "start": 9,
+     "end": 16
+    }
+   ]
+  },
+  {
+   "id": "PD-5",
+   "title": "Unescaped status HTML comes only from the constant STATUS_HTML map keyed by a constrained database column",
+   "sites": [
+    {
+     "file": "src/views/tracking.ts",
+     "start": 27,
+     "end": 27
+    }
+   ]
+  },
+  {
+   "id": "PD-6",
+   "title": "Rate cache key has no workspace because carrier price lists are global",
+   "sites": [
+    {
+     "file": "src/services/labels.ts",
+     "start": 9,
+     "end": 9
+    }
+   ]
+  }
+ ]
+}

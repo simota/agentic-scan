@@ -1,0 +1,8 @@
+severity,locations,title
+High,app/routers/swaps.py:85; app/services/swaps.py:56,交代の承認が組織を確認せず、他組織の交代を承認してシフトを書き換えられる
+High,app/schemas.py:13; app/routers/staff.py:34,PATCH /staff/me で一般スタッフが自分に承認者権限 (can_approve) を付けられる
+High,app/serializers.py:7; app/routers/swaps.py:29; app/routers/swaps.py:24,交代リンクのトークンが API 応答に含まれ、他人(オーナーを含む)としてサインインできる
+Medium,app/routers/swaps.py:33; app/routers/swaps.py:39,交代リンクが一度きりでなく、利用・回答・取消の後も 48 時間サインインに使える
+Medium,app/services/swaps.py:50,交代メモがエスケープされず HTML メールに埋め込まれる
+Medium,app/services/swaps.py:31; app/services/swaps.py:65,counter_shift_id を検証せず、第三者や他組織のシフトが申し出た人に付け替わる
+Low,app/services/swaps.py:57; app/routers/swaps.py:62; app/routers/swaps.py:75,交代の状態遷移に排他がなく、同時操作で取消とシフト付け替えが食い違う

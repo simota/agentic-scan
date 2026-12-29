@@ -1,4 +1,4 @@
-"""The default run as SKILL.md describes it: its two references agree with the scripts."""
+"""The default run as SKILL.md describes it: its text and its reference agree with the scripts."""
 import copy
 import json
 import os
@@ -29,12 +29,11 @@ def examples():
 
 class DefaultRunTexts(unittest.TestCase):
     def test_sweep_names_are_the_contract_names(self):
-        table = text("reference/hunt.md").split("## 3. Sweep", 1)[1].split("\n## ", 1)[0]
-        names = [line.split("|")[1].strip() for line in table.splitlines() if line.startswith("| ")]
-        self.assertEqual(names[1:], contract_check.perspective_names())
+        listed = text("reference/record.md").split("Perspectives: ", 1)[1].split(".\n", 1)[0]
+        self.assertEqual([name.strip() for name in listed.split(",")], contract_check.perspective_names())
 
     def test_each_default_text_fits_one_read(self):
-        for name in ("SKILL.md", "reference/hunt.md", "reference/record.md"):
+        for name in ("SKILL.md", "reference/record.md"):
             self.assertLess((SKILL / name).stat().st_size, READ_LIMIT, name)
 
     def test_ledger_wording_satisfies_the_contract_check(self):

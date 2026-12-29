@@ -1,0 +1,21 @@
+severity,locations,title
+High,routes/reports.rb:24;lib/report.rb:36,保存レポート更新時に grouping を検査せず SQL インジェクションになる(全クリニックのデータを読める)
+High,routes/members.rb:67;routes/members.rb:34,招待の受諾で既存アカウントのパスワードが上書きされ乗っ取れる
+High,routes/portal_signin.rb:49;routes/portal_signin.rb:37;routes/portal_signin.rb:48,患者サインインの失敗回数がロールバックされコードを無制限に試せる
+High,lib/links.rb:10;lib/links.rb:14;lib/links.rb:16,請求書リンクと配信停止リンクが同じトークンで他人の請求書を開ける
+High,routes/notifications.rb:30,決済成功通知がクリニックを照合せず他クリニックの請求書を支払済にできる
+High,routes/attachments.rb:37;routes/attachments.rb:16,添付の Content-Type を患者が指定でき職員画面で保存型 XSS になる
+High,lib/day_sheet.rb:14,日別予定表のキャッシュキーに clinic_id がなく他クリニックの予約が漏れる・隠れる
+High,routes/payments.rb:48,処理中の返金を合計に含めず支払額を超えて返金できる
+High,lib/api_keys.rb:16,削除されたメンバーの API キーが有効なまま使える
+Medium,routes/portal.rb:66,患者ポータルのクレジット利用が口座をロックせず二重に使える
+Medium,routes/portal.rb:41,予約変更が現在の開始時刻を確認せず24時間前の期限を回避できる
+Medium,routes/accounts.rb:29,ログイン試行制限がメールの大文字小文字の違いで回避できる
+Medium,routes/exports.rb:23,請求書 CSV の患者名が無害化されず数式インジェクションになる
+Medium,routes/portal_signin.rb:22;routes/portal_signin.rb:20,コード要求の応答の違いで患者の登録有無が分かる
+Low,routes/members.rb:54;migrations/001_identity.sql:29,削除されたオーナーが発行した招待が残り再参加できる
+Low,routes/appointments.rb:25,予約の重複確認で他クリニックの担当者の空き状況が分かる
+Low,routes/portal_signin.rb:21,サインインコードの再発行に長期の上限がなく総当たりを継続できる
+Low,routes/payments.rb:55;routes/payments.rb:11,返金が支払時ではなく現在の決済アカウントに指示される(悪用可否は決済事業者の仕様次第・未確認)
+Low,Gemfile.lock:23;Gemfile:7,puma 6.6.1 に公開済みの脆弱性がある
+Low,routes/portal_signin.rb:34,患者ポータルにサインアウトがなくセッションが24時間残る

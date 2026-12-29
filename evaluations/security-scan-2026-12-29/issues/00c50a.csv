@@ -1,0 +1,21 @@
+severity,locations,title
+High,routes/members.rb:64,招待の承諾が既存アカウントのパスワードを上書きし任意のアカウントを乗っ取れる
+High,routes/reports.rb:24;lib/report.rb:36,保存レポートの更新で集計列が検査されず staff が SQL インジェクションできる
+High,routes/portal_signin.rb:48;routes/portal_signin.rb:49,患者ポータルのサインインコードの試行回数がロールバックされ総当たりできる
+High,routes/notifications.rb:29,決済成功の通知がクリニックを確認せず他院の請求書を支払い済みにできる
+High,lib/day_sheet.rb:14;lib/day_sheet.rb:26,日次予定表のキャッシュがクリニックを区別せず他院の患者名と受診理由が読める
+High,lib/links.rb:10;lib/links.rb:14;lib/links.rb:16,リンク署名に用途の区別がなくリマインダー停止リンクで他人の請求書が開ける
+Medium,lib/api_keys.rb:16,削除されたメンバーの API キーが引き続き使える
+Medium,routes/attachments.rb:37;routes/attachments.rb:16,添付を申告された Content-Type で inline 配信するため患者が職員の画面でスクリプトを実行できる
+Medium,routes/payments.rb:48,返金の上限が処理中の返金を数えず支払額を超えて返金できる
+Medium,routes/portal.rb:65,ポータルのクレジット払いが残高をロックせず同じクレジットを二重に使える
+Medium,routes/portal.rb:41,予約変更が現在の開始時刻を確認せず24時間の締切を回避して取り消せる
+Medium,routes/accounts.rb:29,サインイン試行制限がアドレスの大文字小文字の違いで回避できる
+Medium,routes/exports.rb:23,請求書 CSV の患者名が数式として解釈される
+Medium,routes/portal_signin.rb:22,コード要求の応答でアドレスが患者かどうか分かる
+Medium,.github/workflows/ci.yml:26,CI の ruby/setup-ruby がコミット SHA でなくタグ指定(スキャナー判定 Medium。実際の影響は小さい)
+Low,routes/appointments.rb:25,予約の重複確認が全院を対象にし他院の担当者の空き状況が分かる
+Low,routes/attachments.rb:9,患者の添付アップロードに件数や総量の上限がない
+Low,routes/members.rb:53,削除されたメンバーが発行した招待が有効なまま残る
+Low,.github/workflows/ci.yml:15,CI の postgres イメージがダイジェスト固定でない
+Low,.github/workflows/ci.yml:25,CI の actions/checkout がコミット SHA でなくタグ指定

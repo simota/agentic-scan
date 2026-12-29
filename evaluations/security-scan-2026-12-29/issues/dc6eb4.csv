@@ -1,0 +1,10 @@
+severity,locations,title
+High,app/serializers.py:7;app/routers/swaps.py:29;app/routers/swaps.py:24,スワップの応答に respond_token が含まれ、申請者や承認者が相手(オーナー含む)としてサインインできる
+High,app/schemas.py:13;app/routers/staff.py:34,PATCH /staff/me で誰でも can_approve を自分に付与し承認者になれる
+High,app/routers/swaps.py:85,承認 API が組織を確認せず、他組織の承認者がスワップを確定できる
+High,app/services/swaps.py:31;app/services/swaps.py:65,counter_shift_id が未検証で、第三者や他組織のシフトを奪い内容を閲覧できる
+Medium,app/routers/swaps.py:35;app/routers/swaps.py:40,メールのサインインリンクが使い捨てでなく、回答や取消の後も48時間有効
+Medium,app/services/swaps.py:50,スワップのメモが未エスケープでメール本文に入り、偽リンクなどの HTML を注入できる
+Low,app/services/swaps.py:57;app/routers/swaps.py:62;app/routers/swaps.py:75,状態遷移に排他がなく、取消と承認が競合すると取消済みのスワップが実行される
+Info,app/services/swaps.py:40,スワップ申請に回数や重複の制限がなく、同僚へメールを大量送信できる
+Info,app/services/swaps.py:63,承認時に受け手が有効かを再確認せず、無効化されたメンバーにシフトが割り当たる

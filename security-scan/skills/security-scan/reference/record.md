@@ -9,7 +9,7 @@ Three kinds of JSON file, all written to scratch and merged by
 refuses one. If one fragment of a merge is refused, none is written: fix that
 one and repeat the command. A later fragment corrects a finding by sending its
 `id` and the fields that change; list entries are deleted with
-`{"remove": {"limitations": ["exact text"]}}`.
+`{"remove": {"limitations": ["how the entry starts"]}}`.
 
 ## 1. `meta.json`, before capture
 
@@ -22,8 +22,9 @@ one and repeat the command. A later fragment corrects a finding by sending its
 
 ## 2. Findings: one to five new ones per file
 
-Every field below is required except `cwe`. The IDs are provisional; `renumber`
-orders them.
+Every field below is required except `cwe`. The IDs are provisional: `renumber`
+orders them, rewrites every mention of them in the record, and prints the final
+list to use for the chat summary and any list the requester asked for.
 
 ```json
 {"findings": [{
@@ -52,6 +53,8 @@ orders them.
     "run_ids": []}}]}
 ```
 
+- `location` is one path with a line or range, where the fix goes; every other
+  place is named in `request` or `impact`.
 - The Japanese markers are `前提条件：`, `手順：`, `対比：`, `期待：`, `実際：`,
   `テスト：`. Keep each `reason` to one sentence; the detail belongs in
   `request` and `impact`.
@@ -82,5 +85,6 @@ orders them.
 
 All fifteen perspectives of `reference/hunt.md` §3 appear once, each with a
 `result`: counts, `No finding`, `N/A` with the reason, or `Not checked` with
-what is needed. `merge` and `deps_scan.py` add the limitations the contract
+what is needed. In a diff review, one the diff does not reach is `N/A` with the
+note "outside the diff". `merge` and `deps_scan.py` add the limitations the contract
 words themselves; leave those lines in place.

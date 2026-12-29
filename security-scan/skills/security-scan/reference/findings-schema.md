@@ -85,9 +85,10 @@ Merge semantics:
   later fragment can correct a `Not checked` result; new names append.
 - The ordinary `checked_ok`, `decisions`, `limitations` and `next_steps` lists
   append without duplicates. To delete an entry, send
-  `{"remove": {"limitations": ["exact text"]}}` (any of those four lists): the
-  exact entries are removed before the fragment's additions, and an entry that
-  is not recorded is refused (exit 1), so a typo cannot leave the old text.
+  `{"remove": {"limitations": ["how the entry starts"]}}` (any of those four
+  lists): removal comes before the fragment's additions. An entry is named by its
+  text (the F-* IDs it had before `renumber` also match) or by a start no other
+  entry has; anything else is refused (exit 1) with the recorded entries.
 - The merge takes the same `findings.json.workflow.lock` writer lock as
   `verification_workflow.py`, refuses when the file changed after it was read,
   and replaces it atomically, keeping its permissions.

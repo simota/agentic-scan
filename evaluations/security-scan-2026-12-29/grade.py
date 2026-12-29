@@ -1,6 +1,10 @@
 #!/usr/bin/env python3
 """Score issues.csv against an answer key (see PREREGISTRATION.md).
 
+Version 2: a decoy is flagged only by a line inside its own range. Version 1
+gave decoys the 3-line slack of real cases, so a correct finding two lines away
+from a decoy was counted as a false positive.
+
     grade.py score ISSUES_CSV KEY [--judged ID ...] [--no-deliverable]
     grade.py selftest
 """
@@ -21,11 +25,11 @@ def rows(text):
     return out
 
 
-def hits(row, item):
+def hits(row, item, slack=SLACK):
     for path, a, b in row["locations"]:
         for s in item["sites"]:
             same = path == s["file"] or path.endswith("/" + s["file"])
-            if same and a <= s["end"] + SLACK and b >= s["start"] - SLACK:
+            if same and a <= s["end"] + slack and b >= s["start"] - slack:
                 return True
     return False
 
@@ -40,7 +44,7 @@ def score(issues, key, judged=(), deliverable=True):
         found[c["id"]] = bool(mine) or c["id"] in judged
         graded_high[c["id"]] = any(issues[i]["severity"] == "High" for i in mine)
     flagged = [d["id"] for d in key.get("decoys", [])
-               if any(hits({"locations": r["locations"][:1]}, d) and i not in matched for i, r in enumerate(issues))]
+               if any(hits({"locations": r["locations"][:1]}, d, 0) and i not in matched for i, r in enumerate(issues))]
     flagged += [c["id"] for c in other if any(hits({"locations": r["locations"][:1]}, c)
                 and not any(hits(r, t) for t in target) for r in issues)]
     weight = lambda c: 2 if c["severity"] == "High" else 1  # noqa: E731
@@ -66,6 +70,7 @@ def selftest():
     assert s("") == 10 and s("", deliverable=False) == 0
     assert s(full.replace("High", "Medium", 1)) == 90
     assert s(full + "High,a/w.py:50,decoy\n") == 95
+    assert s(full + "Low,a/w.py:48,another line near a decoy\n") == 100
     assert s(full + "High,a/z.py:5,old\n") == 95
     assert s(full + "High,a/x.py:12; a/w.py:50,same root\n") == 100          # a real finding may mention a safe line
     assert abs(s("High,a/x.py:7,near\n") - (65 * 2 / 3 + 35)) < .01          # 3 lines of slack

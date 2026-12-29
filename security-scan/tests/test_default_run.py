@@ -90,12 +90,19 @@ class DefaultRunFlow(unittest.TestCase):
         rest["limitations"].append("assessment.pdf not produced: no PDF engine")
         self.run_script("findings.py", "merge", record, self.fragment("f1.json", {"findings": first}),
                         self.fragment("f2.json", {"findings": second}), self.fragment("rest.json", rest))
-        self.run_script("findings.py", "renumber", record)
+        listing = self.run_script("findings.py", "renumber", record)
+        self.assertIn("\n  F-001 High a.py:1-2 ", listing)
+        self.assertEqual(self.run_script("findings.py", "renumber", record).count("\n  F-0"), 6)
+        # The next correction still names the entry by the text it was written with.
+        self.run_script("findings.py", "merge", record, self.fragment("fix.json", {
+            "remove": {"decisions": ["Critical assets were assumed; confirm F-006"]},
+            "decisions": ["Critical assets were assumed; confirm F-001 with the owner"]}))
         self.run_script("render.py", record, "--out", self.out, "--lang", "en", "--repo", self.repo, "--no-pdf")
         self.assertIn("contract ok - 6 findings", self.run_script("contract_check.py", self.out, "--no-pdf"))
         data = json.loads(record.read_text())
         self.assertEqual((data["findings"][0]["id"], data["findings"][0]["severity"]), ("F-001", "High"))
-        self.assertIn("confirm F-001", data["decisions"][0])
+        self.assertIn("confirm F-001 with the owner", data["decisions"][0])
+        self.assertEqual(len(data["decisions"]), 1)
         self.assertEqual(data["limitations"].count(findings.NO_LEDGER), 1)
 
     def test_a_refused_fragment_leaves_the_record_untouched(self):
@@ -107,6 +114,25 @@ class DefaultRunFlow(unittest.TestCase):
         many = self.fragment("many.json", {"findings": [dict(base, id=f"F-{n:03d}") for n in range(2, 8)]})
         more = self.fragment("more.json", {"findings": [dict(base, id="F-009")]})
         self.assertIn("at most 5 per fragment", self.run_script("findings.py", "merge", record, more, many, code=1))
+        self.assertEqual(record.read_bytes(), before)
+
+    def test_remove_names_exactly_one_entry(self):
+        items = ["Fix F-002 first", "Fix the rest", "Ask the owner about F-003"]
+        for wanted, found in (("Fix the rest", 1), ("Ask", 2), ("Fix F-007 first", 0), ("Ask the owner about F-001", 2),
+                              ("Fix", None), ("the owner", None), ("", None), (" ", None)):
+            self.assertEqual(findings.recorded_entry(wanted, items), None if found is None else items[found], wanted)
+        # An exact entry wins over the longer entries it starts.
+        self.assertEqual(findings.recorded_entry("Fix", [*items, "Fix"]), "Fix")
+
+    def test_a_refused_removal_shows_what_is_recorded(self):
+        record = self.out / "findings.json"
+        start = self.fragment("start.json", {"meta": {"project": "p", "date": "2026-01-02"}, "findings": [],
+                                             "decisions": ["Fix F-001", "Fix F-002"]})
+        self.run_script("findings.py", "merge", record, start)
+        before = record.read_bytes()
+        printed = self.run_script("findings.py", "merge", record,
+                                  self.fragment("bad.json", {"remove": {"decisions": ["Fix"]}}), code=1)
+        self.assertIn("recorded in decisions: 'Fix F-002'", printed)
         self.assertEqual(record.read_bytes(), before)
 
     def test_ledger_limitation_follows_the_record(self):

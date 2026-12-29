@@ -15,8 +15,11 @@ replaced, not recursively merged. `findings`, `evidence` and `test_runs` records
 replaces the recorded entry with the same `name` (so a later fragment can
 correct a result), and the other list sections (`checked_ok`, `decisions`,
 `limitations`, `next_steps`) are appended without duplicates; a fragment's
-`remove` object (e.g. {"limitations": ["exact text"]}) first deletes exact
-entries from those lists, and an entry that is not recorded is refused. FINDINGS is
+`remove` object (e.g. {"limitations": ["how the entry starts"]}) first deletes
+entries from those lists. Each is named by its text, by the start of exactly one
+entry, or by its text with the F-* IDs it had before `renumber`; anything else is
+refused with the recorded entries. `renumber` ends by listing the findings
+in their final order. FINDINGS is
 created when absent and written atomically, under the same writer lock as
 verification_workflow.py, only if no other writer changed it meanwhile. Profiles and test runs require a captured version-2 record.
 `schema_version`, `assessment`, `meta.commit` and `kind: "source"` evidence come only from
@@ -300,6 +303,23 @@ def merge(base, fragment):
     return base
 
 
+def recorded_entry(wanted, items):
+    """The one recorded entry `wanted` names, or None: its text, its start, or its text under other F-* IDs."""
+    if wanted in items:
+        return wanted
+    if not isinstance(wanted, str) or not wanted.strip():
+        return None
+    texts = [item for item in items if isinstance(item, str)]
+    plain = lambda text: re.sub(r"F-[0-9]{3}", "F-", text)  # noqa: E731
+    for same in (lambda item: item.startswith(wanted), lambda item: plain(item) == plain(wanted)):
+        found = [item for item in texts if same(item)]
+        if len(found) == 1:
+            return found[0]
+        if found:
+            return None
+    return None
+
+
 def note_missing_ledger(data):
     """Keep the no-ledger limitation in step with the record, so no run has to know its wording."""
     if data.get("schema_version") != 2:
@@ -467,9 +487,16 @@ def main(argv=None):
                 raise report_schema.SchemaError("verification and evidence require evidence_capture.py first; "
                                          "cite the IDs it prints")
             # A missing entry is refused, so a typo cannot leave the old text in place.
-            missing = [f"{name}: remove.{key}: {entry!r} is not recorded"
-                       for key, entries in fragment.get("remove", {}).items()
-                       for entry in entries if entry not in base.get(key, [])]
+            missing, removals = [], {}
+            for key, entries in fragment.get("remove", {}).items():
+                recorded = base.get(key, [])
+                removals[key] = [recorded_entry(entry, recorded) for entry in entries]
+                if None in removals[key]:
+                    missing += [f"{name}: remove.{key}: {entry!r} is not recorded, or starts more than one entry"
+                                for entry, found in zip(entries, removals[key]) if found is None]
+                    missing += [f"  recorded in {key}: {item!r}" for item in recorded]
+            if removals:
+                fragment = {**fragment, "remove": removals}
             if missing:
                 print("\n".join(missing), file=sys.stderr)
                 return 1
@@ -490,6 +517,12 @@ def main(argv=None):
     return 0
 
 
+def print_listing(data):
+    """The findings in recorded order, so no run has to reopen the file for IDs and locations."""
+    for f in data["findings"]:
+        print("  " + " ".join(str(f.get(k, "")) for k in ("id", "severity", "location", "title")))
+
+
 def main_renumber(path):
     try:
         original = read_regular(path)
@@ -500,6 +533,7 @@ def main_renumber(path):
         mapping = renumber_map(data["findings"])
         if all(old == new for old, new in mapping.items()):
             print(f"{path}: F-* findings already in order")
+            print_listing(data)
             return 0
         moved = renumber(copy.deepcopy(data), mapping)
         refused = renumber_problems(data, moved)
@@ -514,6 +548,7 @@ def main_renumber(path):
         return 2
     changes = ", ".join(f"{old}->{new}" for old, new in sorted(mapping.items()) if old != new)
     print(f"renumbered {path}: {changes}")
+    print_listing(moved)
     return 0
 
 

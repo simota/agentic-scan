@@ -159,7 +159,7 @@ def check(data, out_dir, pdf=True, allow=()):
     if keys != sorted(keys):
         add("F-*: number code findings in severity order (High first), then path and line")
 
-    # Severity is judged against the crown jewels (SKILL.md, Before starting).
+    # Severity is judged against the crown jewels (SKILL.md, Default run).
     # When the requester never confirmed them, each High code finding rests on
     # that assumption and goes to a person. D-* severities come from advisory
     # databases, not from that list.

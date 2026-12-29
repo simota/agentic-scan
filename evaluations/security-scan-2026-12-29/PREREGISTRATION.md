@@ -45,3 +45,13 @@ contract requires.
 - A, B and D are told which skill file to read, so these runs measure
   execution, not selection. `name` and `description` do not change, and
   selection from an ordinary request is checked separately on the final copy.
+
+## Measurement notes (added before the first adoption run)
+
+- Skill-text bytes include text that the shell tool saved to a file because it
+  was too long and that the agent then opened from there. One rule for every
+  condition.
+- Wall time runs from the request to the last event of the transcript.
+- Development runs used: 2 of 4 (one of B, one of D). Neither led to a change.
+- Answer keys, SHA-256: parcelkit `243c03ba409114bb0aa236a345556aee1e63996142eb63685e2a1bf758398696`,
+  shiftboard `b7027f4d877ab118022cb38e0f8c2ef04a78957a1add9882aae76eca0bbfff5c`.

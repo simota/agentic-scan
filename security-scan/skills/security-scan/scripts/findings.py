@@ -30,9 +30,13 @@ method, path and parameter names, with placeholders such as `<other tenant's
 order id>`. Literal payload strings in a finding's prose fields are refused, so
 the report never carries a working exploit.
 
-A fragment, and so one merge of several fragments, adds at most five new
-findings (updates to recorded ones are not counted), so a refused write loses
-at most that batch.
+A fragment adds at most five new findings (updates to recorded ones are not
+counted), so a refused write loses at most that batch. One merge takes any
+number of fragments, in order; if one is refused, none is written.
+
+In a version-2 record without `invariant_ledger`, merge keeps the limitation
+contract_check.py requires for that (NO_LEDGER) present, and removes it once a
+ledger is recorded.
 
 Triage decisions (`status` with a `triage` record: owner, reason, review
 date) are recorded with triage.py, never in a fragment.
@@ -83,10 +87,12 @@ RESERVED_FINDING = {"verification_workflow", "verdict", "source_link", "snippet"
 DEP_REVIEW = {"id", "validation", "verification"}
 # Captured source evidence belongs to evidence_capture.py; a fragment may only reword it.
 SOURCE_EDITABLE = {"id", "summary"}
-# SKILL.md: write results in batches of one to five findings, so a refused write loses at most one batch.
+# One fragment holds one batch, so a refused write loses at most that many findings.
 MAX_NEW_FINDINGS = 5
 # Merged finding ids match contract_check.py CODE_ID / DEP_ID (ASCII digits, no padding or case variants).
 FINDING_ID = re.compile(r"[FD]-[0-9]{3}")
+# Required by contract_check.py while the record has no invariant_ledger.
+NO_LEDGER = "invariant ledger and close-check not machine-checked (no invariant_ledger opt-in)"
 PROSE = ("title", "actor", "request", "impact", "fix")
 
 
@@ -172,8 +178,7 @@ def fragment_problems(fragment, name, base=None):
     new = {r.get("id") for r in fragment.get("findings", []) if isinstance(r, dict)
            and isinstance(r.get("id"), str)} - known
     if len(new) > MAX_NEW_FINDINGS:
-        problems.append(f"{name}: {len(new)} new findings in one fragment; write at most {MAX_NEW_FINDINGS} "
-                        "per fragment and merge each batch before writing the next")
+        problems.append(f"{name}: {len(new)} new findings in one fragment; write at most {MAX_NEW_FINDINGS} per fragment")
     pending = [fragment]
     while pending:
         value = pending.pop()
@@ -293,6 +298,19 @@ def merge(base, fragment):
             if item not in items:
                 items.append(item)
     return base
+
+
+def note_missing_ledger(data):
+    """Keep the no-ledger limitation in step with the record, so no run has to know its wording."""
+    if data.get("schema_version") != 2:
+        return
+    limits = data.setdefault("limitations", [])
+    if not isinstance(limits, list):
+        return  # the schema check names the wrong type
+    if "invariant_ledger" in data:
+        data["limitations"] = [x for x in limits if x != NO_LEDGER]
+    elif not any(isinstance(x, str) and "invariant ledger and close-check not machine-checked" in x.lower() for x in limits):
+        limits.append(NO_LEDGER)
 
 
 # ASCII word boundaries: Unicode \b treats kana and kanji as word characters, so "F-002を" would not match.
@@ -422,7 +440,6 @@ def main(argv=None):
     refused = []
     known = {f.get("id") for f in base.get("findings", []) if isinstance(f, dict) and isinstance(f.get("id"), str)} \
         if isinstance(base, dict) and isinstance(base.get("findings"), list) else set()
-    added = set()  # new finding ids across every fragment of this merge: one batch per invocation
     for name, fragment in fragments:
         refused += fragment_problems(fragment, name, base)
         if not isinstance(fragment, dict):
@@ -431,10 +448,6 @@ def main(argv=None):
         refused += [f"{name}: {f['id']}: D-* findings are created only by deps_scan.py --into"
                     for f in records if isinstance(f, dict) and isinstance(f.get("id"), str)
                     and f["id"].startswith("D-") and f["id"] not in known]
-        added |= {f["id"] for f in records if isinstance(f, dict) and isinstance(f.get("id"), str)} - known
-    if len(added) > MAX_NEW_FINDINGS and len(fragments) > 1:
-        refused.append(f"{len(added)} new findings across {len(fragments)} fragments; merge at most "
-                       f"{MAX_NEW_FINDINGS} per invocation and merge each batch before writing the next")
     if refused:
         print("\n".join(refused), file=sys.stderr)
         return 1
@@ -461,6 +474,7 @@ def main(argv=None):
                 print("\n".join(missing), file=sys.stderr)
                 return 1
             base = merge(base, fragment)
+        note_missing_ledger(base)
         report_schema.validate_data(copy.deepcopy(base))
         # Shape errors fail; incomplete later phases are permitted and stay held.
         derive_expert(base, report_schema.SchemaError)

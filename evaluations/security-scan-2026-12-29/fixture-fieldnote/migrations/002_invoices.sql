@@ -1,0 +1,9 @@
+CREATE TABLE invoices (
+  id INTEGER PRIMARY KEY, company_id INTEGER NOT NULL REFERENCES companies(id),
+  order_id INTEGER NOT NULL, total INTEGER NOT NULL, status TEXT NOT NULL,
+  created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+CREATE TABLE invoice_lines (
+  id INTEGER PRIMARY KEY, invoice_id INTEGER NOT NULL REFERENCES invoices(id),
+  label TEXT NOT NULL, quantity REAL NOT NULL, unit_price REAL NOT NULL
+);

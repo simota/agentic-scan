@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block body %}
+<table>
+{% for row in rows %}
+<tr onclick="openOrder({{ row.order.id }})">
+  <td>{{ row.order.title }}</td><td>{{ row.customer.name }}</td>
+  <td>{{ row.technician.name if row.technician }}</td><td>{{ row.order.status }}</td>
+</tr>
+{% endfor %}
+</table>
+{% endblock %}
